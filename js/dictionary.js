@@ -887,7 +887,7 @@ window.BornotoronDictionary = Object.freeze({
     pipe: 'পাইপ', plan: 'প্ল্যান', plot: 'প্লট', plumber: 'প্লাম্বার', putty: 'পুটি', rent: 'রেন্ট',
     roof: 'রুফ', rooftop: 'রুফটপ', security: 'সিকিউরিটি', servicecharge: 'সার্ভিস চার্জ',
     shifting: 'শিফটিং', stairs: 'স্টেয়ার্স', sublet: 'সাবলেট', tenant: 'টেন্যান্ট', tiles: 'টাইলস',
-    tolet: 'টু-লেট',
+    tolet: 'টু-লেট', fort: 'ফোর্ট', castle: 'ক্যাসল',
 
     // ---------------------------------------------------------------------------
     // 40. Literature & Writing                                               
