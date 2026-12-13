@@ -309,7 +309,8 @@ window.BornotoronDictionary = Object.freeze({
     kolkata: 'কলকাতা', kolsi: 'কলসি', milbe: 'মিলবে', namta: 'নামটা', porpor: 'পরপর',
     rajniti: 'রাজনীতি', rajnoitik: 'রাজনৈতিক', shorbot: 'শরবত', shorisha: 'সরিষা',
     sorisha: 'সরিষা', sorkar: 'সরকার', tarpor: 'তারপর', tinbar: 'তিনবার', tinjon: 'তিনজন',
-
+    kella: 'কেল্লা', durgo: 'দুর্গ', ghati: 'ঘাঁটি', porikha: 'পরিখা', buruj: 'বুরুজ',
+    fotok: 'ফটক', prachir: 'প্রাচীর',
 
     // ===========================================================================
     // PART 2 - EVERYDAY ENGLISH
@@ -1741,14 +1742,16 @@ virtualization: 'ভার্চুয়ালাইজেশন', virtualmachi
     aste: ['আসতে', 'আস্তে'],
     audio: ['অডিও', 'অডিয়ো'],
     bari: ['বাড়ি', 'বারি'],
+    bash: ['বাশ', 'বাঁশ'],
     bhor: ['ভর', 'ভোর'],
     bol: ['বল', 'বোল'],
     bon: ['বন', 'বোন'],
     din: ['দিন', 'দীন'],
     data: ['ডাটা', 'ডেটা', 'দাতা'],
     fute: ['ফুটে', 'ফুতে'],
-    gemini: ['জেমিনাই', 'জেমিনি'],
     ga: ['গা', 'গাঁ'],
+    gemini: ['জেমিনাই', 'জেমিনি'],
+    gor: ['গড়', 'গোর', 'গর']
     handle: ['হ্যান্ডেল', 'হ্যান্ডল'],
     har: ['হার', 'হাড়'],
     house: ['হাউজ', 'হাউস'],
