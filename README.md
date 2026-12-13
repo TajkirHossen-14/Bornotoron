@@ -84,7 +84,7 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 
 - ⚡ **Live conversion** – Updates as you type, with no submit button.
 - 📚 **4900+ spelling entries** – Frequent words, inflections, and common Banglish aliases; 4550+ differ from the raw phonetic fallback.
-- 🔀 **30 ambiguity groups** – Including `bon → বন / বোন`, `bhor → ভর / ভোর` and so on.
+- 🔀 **34 ambiguity groups** – Including `bon → বন / বোন`, `bhor → ভর / ভোর` and so on.
 - 🧾 **13 abbreviations** – `Dr.` → ড. / ডা., `Md.` → মো., `Engr.` → ইঞ্জি.; a known `X.` keeps its stop instead of turning into দাঁড়ি (।).
 - ✒️ **Smart punctuation & দাঁড়ি** – Sentence-ending periods (`.`) convert to দাঁড়ি (`।`), while decimals (`123.45`) and abbreviations preserve periods.
 - 🧠 **Learned corrections** – Click an output word, edit its Bangla spelling, and choose whether to remember it.
@@ -157,12 +157,12 @@ The editor arrow occupies its own grid column on desktop and its own row on mobi
 
 - **Banner:** [`Assets/Banner/Bornotoron-Banner.png`](Assets/Banner/Bornotoron-Banner.png).
 - **Logo:** [`Assets/Logo/Bornotoron_Logo.png`](Assets/Logo/Bornotoron_Logo.png) – background-removed PNG derived from the user's original artwork.
-- **Favicon:** [`Assets/Favicon/Bornotoron-Favicon-SVG.svg`](Assets/Favicon/Bornotoron-Favicon-SVG.svg) – primary scalable vector favicon; plus `Favicon.ico`, `Favicon-96x96.png`, `Apple_Touch_Icon.png`, `Web_App_Manifest-192x192.png`, `Web_App_Manifest-512x512.png`, and `site.webmanifest` for full platform coverage.
+- **Favicon:** [`Assets/Favicon/Bornotoron-Favicon-SVG.svg`](Assets/Favicon/Bornotoron-Favicon-SVG.svg) – primary SVG favicon (self-contained, with embedded PNG artwork); plus `Favicon.ico`, `Favicon-96x96.png`, `Apple_Touch_Icon.png`, `Web_App_Manifest-192x192.png`, `Web_App_Manifest-512x512.png`, and `site.webmanifest` for full platform coverage.
 - **Pattern:** tileable SVG data URI in `style.css`.
 
-The header logo frame is **41px**, balanced against the 28px Bangla wordmark. Its container has **no white fill**, and the PNG has genuine alpha transparency, including its inner triangular cutout. CSS only crops surplus transparent margins; it does not redraw the mark. The favicon retains the source artwork's transparent outer margin.
+The header logo frame is **41px** (30px on mobile), balanced against the 28px Bangla wordmark. Its container has **no white fill**, and the PNG has genuine alpha transparency, including its inner triangular cutout. CSS does not redraw the mark. The static favicon file retains the source artwork's transparent outer margin.
 
-The obsolete bridge logo has been removed from the banner. The banner is an editable typographic vector illustration, with no embedded raster images or external asset requests. Text uses system-font fallbacks, so its exact letterforms can vary by viewer. The application does not load the README banner at runtime.
+The SVG banner (`Assets/Banner/Bornotoron_Banner.svg`, shown in `tests.html`) is an editable typographic vector illustration, with no embedded raster images or external asset requests. Text uses system-font fallbacks, so its exact letterforms can vary by viewer. The application does not load the README banner at runtime.
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
 
@@ -232,7 +232,7 @@ Bornotoron/
 └── README.bn.md            # Bangla documentation
 ```
 
-Redundant quick-start/asset-only README files and temporary dark-mode/navigation preview helpers have been removed. Only application files, required brand assets, the preserved source artwork, this documentation, and the regression runner remain.
+Redundant quick-start/asset-only README files and temporary dark-mode/navigation preview helpers have been removed. The app loads only the assets listed above; a few alternate/duplicate brand files (`Bornotoron_Banner_2.svg`, `Bornotoron_Banner_3.png`, `logo.png`, and the logo-identical `Bornotoron_Favicon.png`) are retained in `Assets/` but are not loaded at runtime.
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
 
@@ -247,7 +247,7 @@ Every Latin word follows this order:
 Personal spelling → Built-in override → Homophone preview → Phonetic fallback
 ```
 
-Dictionary lookups are case-insensitive; phonetic patterns retain meaningful case (`o` and `O` differ). Homophone previews keep their alternatives available, rather than pretending to infer sentence context.
+Dictionary lookups are case-insensitive; phonetic patterns retain meaningful case (`o` and `O` differ). Homophone previews keep their alternatives available, rather than pretending to infer sentence context. Capitals-only acronyms and recognized abbreviations resolve before personal spellings (`PH` → পিএইচ, while `ph` → ফ; `Dr.` keeps its stop). Hyphenated words resolve part by part with suffix handling (`mobile-ta` → মোবাইলটা, `tumi-o` → তুমিও).
 
 `doNotOverride` is test data, **not another hidden override layer**. The original 14 regression words remain protected. Some everyday dictionary aliases deliberately agree with the fallback; all protected regression keys stay outside overrides.
 
@@ -255,7 +255,7 @@ Dictionary lookups are case-insensitive; phonetic patterns retain meaningful cas
 
 Patterns are sorted by length once: `chh` wins over `ch`, and `kh` wins over `k`. A pending-consonant state chooses an independent vowel or attached kar; consonant collisions normally insert হসন্ত (`্`).
 
-Lowercase `o` consumes the inherent vowel without inserting `ো`. Uppercase `O` explicitly adds it. A small data-driven verb-boundary rule handles future forms such as `kor + bo → করবো` without breaking genuine conjuncts such as `sorbo → সর্ব`.
+Lowercase `o` consumes the inherent vowel without inserting `ো`. Uppercase `O` explicitly adds it. A small data-driven verb-boundary rule handles future forms such as `kor + bo → করবো` without breaking genuine conjuncts such as `tri → ত্রি`.
 
 The text tokenizer distinguishes sentence periods from decimal points and abbreviations. Periods at word or sentence boundaries convert to দাঁড়ি (`।`), while decimal points between numbers (e.g. `123.45`) and stops in recognized abbreviations (e.g. `Dr.`, `Md.`) are strictly preserved.
 
@@ -316,6 +316,7 @@ engine.setPersonal({ bon: 'বোন' }); // Replace preferences and clear cache
 | `y` | য় normally; য-ফলা after a pending consonant |
 | `kkh / kSh / ksh`, `gg` | ক্ষ, জ্ঞ |
 | Backtick | Explicit হসন্ত; `t` followed by backtick gives ৎ |
+| `PH` (capitals only) | পিএইচ (`ph` alone is ফ) |
 | `.` (period) | । (দাঁড়ি); preserved in decimal numbers (e.g. `123.45`) and abbreviations (e.g. `Dr.`) |
 | `0123456789` | ০১২৩৪৫৬৭৮৯ with Bangla digits enabled |
 
@@ -345,7 +346,7 @@ No text is sent to a transliteration API. There is no server-side persistence, T
 - The service worker caches only static app-shell files. Drafts, history, learned spellings, and editor text are never placed in the app-shell cache.
 - Issue reports contain only the description you type and a timestamp when downloaded. They can be copied or prefilled into GitHub; editor text and history are never included.
 
-**External resources:** the app optionally requests Google Fonts from `fonts.googleapis.com` and `fonts.gstatic.com`. README badges separately use Shields.io; they are not part of the application. Font requests do not contain your editor text.
+**External resources:** the app optionally requests Google Fonts from `fonts.googleapis.com` and `fonts.gstatic.com`. README badges separately use Shields.io; they are not part of the application. README divider graphics separately use capsule-render.vercel.app; they are not loaded by the application. Font requests do not contain your editor text.
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
 
@@ -405,9 +406,10 @@ All listed pairs meet WCAG AA for normal text. This is not a claim of a third-pa
 | `/tests.html` | Regression suite and banner preview |
 | `/sw.js` | Service worker and offline app-shell cache |
 | `/Assets/Banner/Bornotoron-Banner.png` | Standalone 3:1 PNG banner |
+| `/Assets/Banner/Bornotoron_Banner.svg` | Editable 1500×500 SVG banner (used by `tests.html`) |
 | `/Assets/Logo/Bornotoron_Logo.png` | Transparent brand logo |
-| `/Assets/Favicon/Bornotoron-Favicon-SVG.svg` | Primary scalable vector favicon |
-| `/Assets/Favicon/Favicon.ico` | Legacy browser favicon (16×16, 32×32) |
+| `/Assets/Favicon/Bornotoron-Favicon-SVG.svg` | Primary SVG favicon (embedded PNG artwork) |
+| `/Assets/Favicon/Favicon.ico` | Legacy browser favicon (16×16, 32×32, 48×48) |
 | `/Assets/Favicon/Favicon-96x96.png` | Android/Chrome favicon |
 | `/Assets/Favicon/Apple_Touch_Icon.png` | iOS home screen icon (180×180) |
 | `/Assets/Favicon/Web_App_Manifest-192x192.png` | PWA icon (192×192) |
