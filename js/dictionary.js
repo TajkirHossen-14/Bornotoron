@@ -309,7 +309,7 @@ window.BornotoronDictionary = Object.freeze({
     kolkata: 'কলকাতা', kolsi: 'কলসি', milbe: 'মিলবে', namta: 'নামটা', porpor: 'পরপর',
     rajniti: 'রাজনীতি', rajnoitik: 'রাজনৈতিক', shorbot: 'শরবত', shorisha: 'সরিষা',
     sorisha: 'সরিষা', sorkar: 'সরকার', tarpor: 'তারপর', tinbar: 'তিনবার', tinjon: 'তিনজন',
-    kella: 'কেল্লা', durgo: 'দুর্গ', ghati: 'ঘাঁটি', porikha: 'পরিখা', buruj: 'বুরুজ',
+    kella: 'কেল্লা', durgo: 'দুর্গ', ghati: 'ঘাঁটি', porikha: 'পরিখা',
     fotok: 'ফটক', prachir: 'প্রাচীর',
 
     // ===========================================================================
