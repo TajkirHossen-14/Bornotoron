@@ -218,7 +218,7 @@ window.BornotoronDictionary = Object.freeze({
     dhire: 'ধীরে', dhireo: 'ধীরেও', druto: 'দ্রুত', dukhito: 'দুঃখিত', dukkher: 'দুঃখের',
     dukkhito: 'দুঃখিত', dukkho: 'দুঃখ', iccha: 'ইচ্ছা', icche: 'ইচ্ছে', ichchha: 'ইচ্ছা',
     ichchhe: 'ইচ্ছে', ichha: 'ইচ্ছা', ichhe: 'ইচ্ছে', khushi: 'খুশি', khushir: 'খুশির',
-    kothin: 'কঠিন', notunotto: 'নতুনত্ব', onubhob: 'অনুভব', purono: 'পুরোনো', sastho: 'স্বাস্থ্য',
+    kothin: 'কঠিন', notunotto: 'নতুনত্ব', nijossho: 'নিজস্ব', nijoshho: 'নিজস্ব', onubhob: 'অনুভব', purono: 'পুরোনো', sastho: 'স্বাস্থ্য',
     shastho: 'স্বাস্থ্য', shohoj: 'সহজ', shohoje: 'সহজে', shukh: 'সুখ', shukhi: 'সুখী',
     shundor: 'সুন্দর', shundorbhabe: 'সুন্দরভাবে', shundori: 'সুন্দরী', shustho: 'সুস্থ',
     sohoj: 'সহজ', sohoje: 'সহজে', sona: 'সোনা', sonali: 'সোনালি', sonalite: 'সোনালিতে',
