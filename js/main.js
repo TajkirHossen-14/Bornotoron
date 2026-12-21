@@ -144,8 +144,11 @@
     const run = () => {
       const offset = $('site-header').getBoundingClientRect().height + 24;
       const top = workspaceHeading.getBoundingClientRect().top;
-      if (top >= offset - 1) return; // Already visible in its comfortable spot.
-      window.scrollTo({ top: Math.max(0, scrollY + top - offset), behavior: calmMotion.matches ? 'auto' : 'smooth' });
+      // Only skip when the heading already sits in its spot under the header.
+      if (Math.abs(top - offset) <= 2) return;
+      const target = Math.max(0, Math.round(scrollY + top - offset));
+      if (Math.abs(scrollY - target) <= 2) return;
+      window.scrollTo({ top: target, behavior: calmMotion.matches ? 'auto' : 'smooth' });
     };
     requestAnimationFrame(run);
     // Mobile keyboards resize the viewport a moment after focus.
@@ -157,6 +160,7 @@
   if (inputCard) inputCard.addEventListener('click', event => {
     if (event.target.closest('button, textarea')) return;
     input.focus({ preventScroll: true });
+    alignWorkspaceHeading(false);
   });
   input.addEventListener('compositionstart', () => { composing = true; });
   input.addEventListener('compositionend', () => { composing = false; convert(); edited(); });
