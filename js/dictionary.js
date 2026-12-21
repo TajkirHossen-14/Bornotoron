@@ -422,7 +422,8 @@ window.BornotoronDictionary = Object.freeze({
     average: 'অ্যাভারেজ', billion: 'বিলিয়ন', double: 'ডাবল', half: 'হাফ', hundred: 'হান্ড্রেড',
     million: 'মিলিয়ন', minus: 'মাইনাস', number: 'নাম্বার', percent: 'পারসেন্ট', plus: 'প্লাস',
     point: 'পয়েন্ট', quadruple: 'কোয়াড্রাপল', quarter: 'কোয়ার্টার', single: 'সিঙ্গেল',
-    thousand: 'থাউজ্যান্ড', triple: 'ট্রিপল', zero: 'জিরো',
+    thousand: 'থাউজ্যান্ড', triple: 'ট্রিপল', zero: 'জিরো', sum: 'সাম',
+    count: 'কাউন্ট', counting: 'কাউন্টিং', countdown: 'কাউন্টডাউন', recount: 'রিকাউন্ট',
     // -- Units & measures (21)
     bundle: 'বান্ডিল', celsius: 'সেলসিয়াস', centimeter: 'সেন্টিমিটার', centimetre: 'সেন্টিমিটার',
     dozen: 'ডজন', feet: 'ফিট', foot: 'ফুট', gram: 'গ্রাম', height: 'হাইট', inch: 'ইঞ্চি',
