@@ -133,6 +133,31 @@
     clearTimeout(historyTimer);
     historyTimer = setTimeout(saveHistory, 1800);
   }
+  // Tapping the Banglish card scrolls the workspace heading back under the sticky
+  // header with a small gap, so the context is never cut off while writing.
+  const workspaceHeading = document.querySelector('.workspace-heading');
+  const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let alignTimer = 0;
+  function alignWorkspaceHeading(delayed) {
+    if (!workspaceHeading) return;
+    clearTimeout(alignTimer);
+    const run = () => {
+      const offset = $('site-header').getBoundingClientRect().height + 24;
+      const top = workspaceHeading.getBoundingClientRect().top;
+      if (top >= offset - 1) return; // Already visible in its comfortable spot.
+      window.scrollTo({ top: Math.max(0, scrollY + top - offset), behavior: calmMotion.matches ? 'auto' : 'smooth' });
+    };
+    requestAnimationFrame(run);
+    // Mobile keyboards resize the viewport a moment after focus.
+    if (delayed) alignTimer = setTimeout(run, 320);
+  }
+  input.addEventListener('focus', () => alignWorkspaceHeading(true));
+  input.addEventListener('click', () => alignWorkspaceHeading(false));
+  const inputCard = document.querySelector('.input-card');
+  if (inputCard) inputCard.addEventListener('click', event => {
+    if (event.target.closest('button, textarea')) return;
+    input.focus({ preventScroll: true });
+  });
   input.addEventListener('compositionstart', () => { composing = true; });
   input.addEventListener('compositionend', () => { composing = false; convert(); edited(); });
   input.addEventListener('input', () => {
