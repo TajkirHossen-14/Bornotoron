@@ -58,7 +58,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  /* Sticky header height plus breathing room, so headings never touch the bar. */
+  scroll-padding-top: 108px;
 }
 
 body {
@@ -1734,7 +1735,7 @@ code {
 
 @media (max-width: 700px) {
   html {
-    scroll-padding-top: 82px;
+    scroll-padding-top: 94px;
   }
 
   .site-header {
