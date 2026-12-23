@@ -927,7 +927,7 @@ window.BornotoronDictionary = Object.freeze({
     laptop: 'ল্যাপটপ', memorycard: 'মেমরি কার্ড', mike: 'মাইক', monitor: 'মনিটর', mouse: 'মাউস',
     pad: 'প্যাড', pendrive: 'পেনড্রাইভ', photo: 'ফটো', ping: 'পিং', plug: 'প্লাগ', port: 'পোর্ট',
     powerbank: 'পাওয়ার ব্যাংক', printer: 'প্রিন্টার', router: 'রাউটার', scanner: 'স্ক্যানার',
-    screen: 'স্ক্রিন', screenshot: 'স্ক্রিনশট', selfie: 'সেলফি', smartphone: 'স্মার্টফোন',
+    screen: 'স্ক্রিন', screens: 'স্ক্রিনস', screenshot: 'স্ক্রিনশট', selfie: 'সেলফি', smartphone: 'স্মার্টফোন',
     socket: 'সকেট', software: 'সফটওয়্যার', speaker: 'স্পিকার', tab: 'ট্যাব', touch: 'টাচ',
     touchscreen: 'টাচস্ক্রিন', usb: 'ইউএসবি', wallpaper: 'ওয়ালপেপার', website: 'ওয়েবসাইট',
     // See also (kept under the section number in brackets): cloud(63)
