@@ -290,6 +290,7 @@ window.BornotoronDictionary = Object.freeze({
     cheshtar: 'চেষ্টার', chesta: 'চেষ্টা', chhotobela: 'ছোটবেলা', chotobela: 'ছোটবেলা',
     chotobelar: 'ছোটবেলার', jibon: 'জীবন', jibone: 'জীবনে', jiboner: 'জীবনের', jogajog: 'যোগাযোগ',
     jogajoger: 'যোগাযোগের', khobor: 'খবর', khoborer: 'খবরের', obostha: 'অবস্থা',
+    obvash: 'অভ্যাস', obbhash: 'অভ্যাস', ovvash: 'অভ্যাস', ovyash: 'অভ্যাস', ovyas: 'অভ্যাস', ovvas: 'অভ্যাস',
     oshubidha: 'অসুবিধা', osubidha: 'অসুবিধা', poristhiti: 'পরিস্থিতি', proyojon: 'প্রয়োজন',
     proyojone: 'প্রয়োজনে', proyojoniyo: 'প্রয়োজনীয়', shomadhan: 'সমাধান', shomossha: 'সমস্যা',
     shongkha: 'সংখ্যা', shongkhya: 'সংখ্যা', shopne: 'স্বপ্নে', shopner: 'স্বপ্নের',
@@ -311,6 +312,20 @@ window.BornotoronDictionary = Object.freeze({
     sorisha: 'সরিষা', sorkar: 'সরকার', tarpor: 'তারপর', tinbar: 'তিনবার', tinjon: 'তিনজন',
     kella: 'কেল্লা', durgo: 'দুর্গ', ghati: 'ঘাঁটি', porikha: 'পরিখা',
     fotok: 'ফটক', prachir: 'প্রাচীর',
+
+    // যুক্তবর্ণ (conjunct) spellings: common words whose natural Banglish key is
+    // ambiguous for the phonetic fallback (য-ফলা, ণ/ঠ retroflex, সং / স্ব clusters).
+    // Each maps to its standard Bangla spelling; the engine's conjunct rules shape
+    // the rest. Keys stay lowercase and unique, and none shadows a homophone.
+    astro: 'অস্ত্র', bebohar: 'ব্যবহার', bhaggo: 'ভাগ্য', byabohar: 'ব্যবহার',
+    byakti: 'ব্যক্তি', byay: 'ব্যয়', chondro: 'চন্দ্র', griho: 'গৃহ',
+    jukti: 'যুক্তি', jukto: 'যুক্ত', kkhon: 'ক্ষণ', kontho: 'কণ্ঠ',
+    nitto: 'নিত্য', onyo: 'অন্য', proshongo: 'প্রসঙ্গ', sadhya: 'সাধ্য',
+    shondhi: 'সন্ধি', shongbad: 'সংবাদ', shongbidhan: 'সংবিধান', shongjog: 'সংযোগ',
+    shongram: 'সংগ্রাম', shongshar: 'সংসার', shongshodhon: 'সংশোধন', shongskriti: 'সংস্কৃতি',
+    songjog: 'সংযোগ', songram: 'সংগ্রাম', songshar: 'সংসার', songskriti: 'সংস্কৃতি',
+    sotto: 'সত্য', stri: 'স্ত্রী', swagoto: 'স্বাগত', swastho: 'স্বাস্থ্য',
+    vidya: 'বিদ্যা',
 
     // ===========================================================================
     // PART 2 - EVERYDAY ENGLISH
