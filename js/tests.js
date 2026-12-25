@@ -196,7 +196,7 @@
       check('browser title uses en dash', d.title, 'বর্ণতরণ – বাংলা লেখার সহজ পথ');
       check('requested light accent', w.getComputedStyle(d.documentElement).getPropertyValue('--accent').trim(), '#236340');
       check('silver background token', w.getComputedStyle(d.documentElement).getPropertyValue('--bg').trim(), '#edf0f2');
-      check('copyright footer', d.querySelector('.site-footer > p').textContent, '© 2026 Bornotoron. All Rights Reserved');
+      check('copyright footer', d.querySelector('.site-footer > p').textContent, '© 2026 Bornotoron.');
       check('larger footer type', w.getComputedStyle(d.querySelector('.site-footer')).fontSize, '12px');
       check('light theme shows sun', w.getComputedStyle(d.querySelector('.sun-icon')).opacity, '1');
       check('light theme hides moon', w.getComputedStyle(d.querySelector('.moon-icon')).opacity, '0');
