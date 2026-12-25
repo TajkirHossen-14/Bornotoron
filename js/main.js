@@ -3,6 +3,123 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
+  // MediaQueryList.addEventListener exists from Safari 14; older Safari only has addListener.
+  const onMediaChange = (mql, handler) => {
+    if (typeof mql.addEventListener === 'function') mql.addEventListener('change', handler);
+    else if (typeof mql.addListener === 'function') mql.addListener(handler);
+  };
+  // Pointer Events start at Safari 13 / iOS 13. Older engines use mouse + touch events.
+  const hasPointerEvents = typeof window.PointerEvent === 'function';
+  const onPress = (target, handler) => {
+    if (hasPointerEvents) target.addEventListener('pointerdown', handler);
+    else {
+      target.addEventListener('mousedown', handler);
+      target.addEventListener('touchstart', handler, { passive: true });
+    }
+  };
+  // replaceChildren() needs Chrome 86 / Safari 14 / Firefox 78; this works everywhere.
+  const clearChildren = element => { while (element.firstChild) element.removeChild(element.firstChild); };
+  // `inert` is native from Chrome 102, Firefox 112 and Safari 15.5. Older engines get
+  // the attribute plus a focus/click guard so collapsed or hidden controls stay unusable.
+  const nativeInert = 'inert' in HTMLElement.prototype;
+  const setInert = (element, value) => {
+    if (nativeInert) { element.inert = value; return; }
+    if (value) element.setAttribute('inert', ''); else element.removeAttribute('inert');
+  };
+  if (!nativeInert) {
+    const inertHost = target => target && target.closest ? target.closest('[inert]') : null;
+    document.addEventListener('focusin', event => {
+      const host = inertHost(event.target);
+      if (host) { if (typeof event.target.blur === 'function') event.target.blur(); }
+    }, true);
+    // Only real user clicks are blocked; native inert still lets scripts call
+    // .click() on an inert node, and tests rely on that.
+    document.addEventListener('click', event => {
+      if (event.isTrusted && inertHost(event.target)) { event.preventDefault(); event.stopPropagation(); }
+    }, true);
+    document.addEventListener('keydown', event => {
+      if (inertHost(event.target)) event.preventDefault();
+    }, true);
+  }
+  // <dialog>.showModal() arrives in Chrome 37, Firefox 98 and Safari 15.4. On older
+  // engines a small modal shim adds the same open/close, Escape, backdrop-click and
+  // focus-trap behaviour so the Privacy, About and Report dialogs keep working.
+  (function installDialogFallback() {
+    const probe = document.createElement('dialog');
+    if (probe && typeof probe.showModal === 'function') return;
+    document.documentElement.classList.add('dialog-fallback');
+    let openDialog = null, backdrop = null, lastFocus = null, previousOverflow = '';
+    const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusables = root => Array.prototype.filter.call(root.querySelectorAll(focusableSelector), element => element.offsetWidth || element.offsetHeight || element.getClientRects().length);
+    function closeDialog(dialog) {
+      if (!dialog || !dialog.hasAttribute('open')) return;
+      dialog.removeAttribute('open');
+      dialog.removeAttribute('aria-modal');
+      if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+      openDialog = null;
+      document.body.style.overflow = previousOverflow;
+      const target = lastFocus; lastFocus = null;
+      if (target && typeof target.focus === 'function' && document.contains(target)) target.focus({ preventScroll: true });
+    }
+    function openModal(dialog) {
+      if (openDialog) closeDialog(openDialog);
+      lastFocus = document.activeElement;
+      previousOverflow = document.body.style.overflow;
+      if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.className = 'dialog-fallback-backdrop';
+        backdrop.addEventListener('click', () => closeDialog(openDialog));
+      }
+      dialog.setAttribute('open', '');
+      dialog.setAttribute('role', 'dialog');
+      dialog.setAttribute('aria-modal', 'true');
+      document.body.appendChild(backdrop);
+      document.body.style.overflow = 'hidden';
+      openDialog = dialog;
+      const target = focusables(dialog)[0] || dialog;
+      if (target === dialog && !dialog.hasAttribute('tabindex')) dialog.setAttribute('tabindex', '-1');
+      target.focus();
+    }
+    document.addEventListener('keydown', event => {
+      if (!openDialog) return;
+      if (event.key === 'Escape' || event.key === 'Esc') { event.preventDefault(); closeDialog(openDialog); return; }
+      if (event.key !== 'Tab') return;
+      const items = focusables(openDialog);
+      if (!items.length) { event.preventDefault(); openDialog.focus(); return; }
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === openDialog)) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+    // <form method="dialog"> closes the dialog natively; reproduce that for the shim.
+    document.addEventListener('submit', event => {
+      const form = event.target;
+      if (openDialog && form && form.getAttribute && form.getAttribute('method') === 'dialog' && openDialog.contains(form)) {
+        event.preventDefault();
+        closeDialog(openDialog);
+      }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('dialog'), dialog => {
+      dialog.showModal = function () { openModal(dialog); };
+      dialog.close = function () { closeDialog(dialog); };
+    });
+  })();
+  // Count words without \p{…} property escapes (ES2018) on older engines.
+  const wordPattern = (() => {
+    try { return new RegExp('[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*', 'gu'); }
+    catch (_) { return /[\u0980-\u09ffA-Za-z0-9][\u0980-\u09ffA-Za-z0-9\u200c\u200d]*/g; }
+  })();
+  // Flex gap needs Chrome 84 / Safari 14.1 / Firefox 63. When it is missing, a
+  // .no-flex-gap class switches on margin fallbacks defined at the end of style.css.
+  (function detectFlexGap() {
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;display:flex;flex-direction:column;gap:1px;padding:0;border:0';
+    probe.appendChild(document.createElement('div'));
+    probe.appendChild(document.createElement('div'));
+    document.body.appendChild(probe);
+    const supported = probe.scrollHeight === 1;
+    document.body.removeChild(probe);
+    if (!supported) document.documentElement.classList.add('no-flex-gap');
+  })();
   const input = $('banglish-input');
   const output = $('bangla-output');
   const popover = $('word-popover');
@@ -81,7 +198,7 @@
     const fragment = document.createDocumentFragment();
     replacement.forEach(node => fragment.append(node));
     output.insertBefore(fragment, suffix ? nodes[end] : cursor);
-    nodes = [...nodes.slice(0, prefix), ...replacement, ...nodes.slice(end)];
+    nodes = nodes.slice(0, prefix).concat(replacement, nodes.slice(end));
     lastRendered = tokens.map(({ id, text }) => ({ id, text }));
     currentText = engine.text();
     cursor.hidden = !currentText;
@@ -94,7 +211,7 @@
   const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('bn', { granularity: 'grapheme' }) : null;
   function updateCounts() {
     const count = segmenter ? Array.from(segmenter.segment(currentText)).length : Array.from(currentText).length;
-    const words = (currentText.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu) || []).length;
+    const words = (currentText.match(wordPattern) || []).length;
     const format = n => n.toLocaleString('bn-BD');
     $('output-counter').textContent = `${format(count)} অক্ষর · ${format(words)} শব্দ`;
   }
@@ -103,7 +220,11 @@
     renderOutput();
   }
   function choices(all = false) {
-    return engine.tokens.flatMap((token, index) => token.isWord && (all || token.text !== engine.resolve(token.raw).text) ? [{ index, raw: token.raw, text: token.text }] : []);
+    const list = [];
+    engine.tokens.forEach((token, index) => {
+      if (token.isWord && (all || token.text !== engine.resolve(token.raw).text)) list.push({ index, raw: token.raw, text: token.text });
+    });
+    return list;
   }
   function restoreChoices(saved) {
     if (!Array.isArray(saved)) return;
@@ -148,7 +269,9 @@
       if (Math.abs(top - offset) <= 2) return;
       const target = Math.max(0, Math.round(scrollY + top - offset));
       if (Math.abs(scrollY - target) <= 2) return;
-      window.scrollTo({ top: target, behavior: calmMotion.matches ? 'auto' : 'smooth' });
+      // ScrollToOptions is unsupported on older engines; fall back to plain coordinates.
+      if ('scrollBehavior' in document.documentElement.style) window.scrollTo({ top: target, behavior: calmMotion.matches ? 'auto' : 'smooth' });
+      else window.scrollTo(0, target);
     };
     requestAnimationFrame(run);
     // Mobile keyboards resize the viewport a moment after focus.
@@ -258,7 +381,7 @@
     $('popover-heading').textContent = token.options ? 'আপনি কোনটি বোঝাতে চান?' : 'আপনার পছন্দের বানান';
     $('popover-source').textContent = `${token.raw} → ${token.text}`;
     $('correction-input').value = token.text;
-    $('word-options').replaceChildren();
+    clearChildren($('word-options'));
     (token.options || []).forEach(option => {
       const button = document.createElement('button');
       button.textContent = option; button.type = 'button';
@@ -272,29 +395,31 @@
   }
   function closePopover(returnFocus = false) {
     popover.classList.remove('is-visible');
-    if (returnFocus && activeAnchor?.isConnected) activeAnchor.focus({ preventScroll: true });
+    if (returnFocus && activeAnchor && activeAnchor.isConnected) activeAnchor.focus({ preventScroll: true });
     clearTimeout(popoverTimer);
     popoverTimer = setTimeout(() => { popover.hidden = true; activeToken = null; }, 150);
   }
   output.addEventListener('click', event => {
     const anchor = event.target.closest('[data-token]'); if (anchor) openPopover(anchor, true);
   });
-  output.addEventListener('pointerover', event => {
-    if (event.pointerType !== 'mouse') return;
+  function hoverPopover(event) {
+    if (event.pointerType && event.pointerType !== 'mouse') return;
     const anchor = event.target.closest('.ambiguous');
     if (anchor && popover.hidden) openPopover(anchor);
-  });
+  }
+  output.addEventListener(hasPointerEvents ? 'pointerover' : 'mouseover', hoverPopover);
   // Hover suggestions stay open while moving to them; outside click or Escape closes.
-  document.addEventListener('pointerdown', event => {
+  onPress(document, event => {
     if (!popover.hidden && !popover.contains(event.target) && !event.target.closest('[data-token]')) closePopover(false);
   });
   $('close-popover').addEventListener('click', () => closePopover(true));
   popover.addEventListener('keydown', event => {
     if (event.key === 'Escape') { event.preventDefault(); closePopover(true); }
     if ((event.key === 'ArrowRight' || event.key === 'ArrowLeft') && event.target.closest('.word-options')) {
-      const buttons = [...$('word-options').children];
+      const buttons = Array.from($('word-options').children);
       const next = (buttons.indexOf(document.activeElement) + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
-      buttons[next]?.focus(); event.preventDefault();
+      if (buttons[next]) buttons[next].focus();
+      event.preventDefault();
     }
   });
   document.addEventListener('focusin', event => {
@@ -309,7 +434,7 @@
     activeAnchor = output.querySelector(`[data-token="${id}"]`);
     $('correction-input').value = value;
     $('popover-source').textContent = `${activeToken.raw} → ${value}`;
-    [...$('word-options').children].forEach(button => button.setAttribute('aria-pressed', String(button.textContent === value)));
+    Array.from($('word-options').children).forEach(button => button.setAttribute('aria-pressed', String(button.textContent === value)));
     rememberValue = value; $('remember-prompt').hidden = false;
     positionPopover(activeAnchor); edited();
   }
@@ -324,16 +449,16 @@
     closePopover(false); edited();
     if (stored) notify(`Remembered: ${key} → ${rememberValue}`);
   });
-  window.addEventListener('resize', () => { if (!popover.hidden && activeAnchor?.isConnected) positionPopover(activeAnchor); });
+  window.addEventListener('resize', () => { if (!popover.hidden && activeAnchor && activeAnchor.isConnected) positionPopover(activeAnchor); });
   window.addEventListener('scroll', () => {
     $('site-header').classList.toggle('scrolled', scrollY > 8);
-    if (!popover.hidden && activeAnchor?.isConnected) positionPopover(activeAnchor);
+    if (!popover.hidden && activeAnchor && activeAnchor.isConnected) positionPopover(activeAnchor);
   }, { passive: true });
   output.parentElement.addEventListener('scroll', () => closePopover(false), { passive: true });
 
   function setSection(name, open) {
     const content = $(name + '-content');
-    content.classList.toggle('is-open', open); content.inert = !open;
+    content.classList.toggle('is-open', open); setInert(content, !open);
     const toggle = name === 'cheat' ? $('cheat-toggle') : $('history-section-toggle');
     toggle.setAttribute('aria-expanded', String(open));
     const navToggle = name === 'cheat' ? $('rules-link') : $('history-toggle');
@@ -353,7 +478,7 @@
   });
   function renderHistory() {
     $('history-count').textContent = `${history.length} saved`;
-    $('history-list').replaceChildren();
+    clearChildren($('history-list'));
     $('clear-history').disabled = history.length === 0;
     if (!history.length) {
       const empty = document.createElement('p'); empty.className = 'history-empty';
@@ -387,7 +512,7 @@
     const entries = category === 'vowels' ? Object.entries(BornotoronRules.vowels).map(([p, [v]]) => [p, v]) : category === 'consonants' ? Object.entries(BornotoronRules.consonants) : [
       ['kSh / kkh', 'ক্ষ'], ['gg', 'জ্ঞ'], ['nd', 'ন্দ'], ['tr', 'ত্র'], ['kr', 'ক্র'], ['ky', 'ক্য'], ['ng', 'ং'], ['H', 'ঃ'], ['^', 'ঁ'], ['`', '্'], ['R', 'ড়'], ['Rh', 'ঢ়'], ['y', 'য়'], ['rri', 'ঋ / ৃ'], ['t`', 'ৎ'], ['kO', 'কো']
     ];
-    $('mapping-grid').replaceChildren();
+    clearChildren($('mapping-grid'));
     entries.forEach(([pattern, character]) => {
       const item = document.createElement('div'); item.className = 'mapping-item';
       const key = document.createElement('span'), value = document.createElement('span');
@@ -399,7 +524,7 @@
       if (selected) $('mapping-panel').setAttribute('aria-labelledby', tab.id);
     });
   }
-  const tabs = [...document.querySelectorAll('[data-category]')];
+  const tabs = Array.from(document.querySelectorAll('[data-category]'));
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => showMappings(tab.dataset.category));
     tab.addEventListener('keydown', event => {
@@ -426,7 +551,7 @@
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন');
     navPanel.classList.toggle('is-open', open);
-    navPanel.inert = mobileNav.matches && !open;
+    setInert(navPanel, mobileNav.matches && !open);
     if (returnFocus && mobileNav.matches) menuButton.focus({ preventScroll: true });
   }
   menuButton.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
@@ -439,8 +564,8 @@
       menuButton.focus({ preventScroll: true });
     }
   }
-  mobileNav.addEventListener('change', syncNavigationViewport);
-  document.addEventListener('pointerdown', event => {
+  onMediaChange(mobileNav, syncNavigationViewport);
+  onPress(document, event => {
     if (!event.target.closest('#site-header')) setMenuOpen(false);
   });
   document.addEventListener('keydown', event => {
@@ -472,7 +597,7 @@
     try { localStorage.setItem('bornotoron.theme', theme); } catch (_) { /* Session choice still applies. */ }
     updateThemeLabel();
   });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+  onMediaChange(matchMedia('(prefers-color-scheme: dark)'), event => {
     let choice; try { choice = localStorage.getItem('bornotoron.theme'); } catch (_) { /* OS fallback */ }
     if (!choice) { document.documentElement.dataset.theme = event.matches ? 'dark' : 'light'; updateThemeLabel(); }
   });
@@ -582,7 +707,7 @@
   });
 
   function registerServiceWorker() {
-    if (!('serviceWorker' in navigator) || !window.isSecureContext || location.protocol === 'file:') return;
+    if (!('serviceWorker' in navigator) || !('caches' in window) || !window.isSecureContext || location.protocol === 'file:') return;
     const hadController = !!navigator.serviceWorker.controller;
     let updateNotified = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
