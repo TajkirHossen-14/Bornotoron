@@ -11,16 +11,18 @@
     const engine = new BornotoronEngine(personal); engine.convert(value, digits); return engine.text();
   };
   const dict = BornotoronDictionary;
+  const hasOwn = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const isInert = element => element.hasAttribute('inert');
   Object.entries(dict.doNotOverride).forEach(([key, value]) => {
     check(`regression ${key}`, BornotoronPhonetic(key), value);
-    check(`not overridden ${key}`, Object.hasOwn(dict.overrides, key), false);
+    check(`not overridden ${key}`, hasOwn(dict.overrides, key), false);
     check(`dictionary regression ${key}`, text(key), value);
   });
   Object.entries(dict.overrides).forEach(([key, value]) => {
     check(`override ${key}`, text(key), value);
     check(`case-insensitive ${key}`, text(key.toUpperCase()), value);
     check(`Latin lowercase key ${key}`, /^[a-z]+$/.test(key));
-    check(`not a shadowed homophone ${key}`, Object.hasOwn(dict.homophones, key), false);
+    check(`not a shadowed homophone ${key}`, hasOwn(dict.homophones, key), false);
   });
   check('substantially expanded dictionary', Object.keys(dict.overrides).length >= 740);
   check('at least 590 spellings differ from phonetic fallback', Object.entries(dict.overrides).filter(([key, value]) => BornotoronPhonetic(key) !== value).length >= 590);
@@ -63,6 +65,49 @@
     '': '', 'বাংলা — 💚': 'বাংলা — 💚',
   };
   Object.entries(cases).forEach(([key, value]) => check(`conversion ${key}`, text(key), value));
+
+  // ---- যুক্তবর্ণ (conjunct) regression -------------------------------------
+  // য-ফলা, র-ফলা, রেফ and হসন্ত clusters must shape correctly in the phonetic
+  // fallback, and a ফলা must still take the following vowel as a কার (kya → ক্যা,
+  // not ক্যআ; tri → ত্রি, not ত্রই). A ফলা closes the cluster, so bykti → ব্যক্তি.
+  const conjunctPhonetic = {
+    // য-ফলা (y after a consonant attaches as ্য)
+    ky: 'ক্য', kya: 'ক্যা', bya: 'ব্যা', gya: 'গ্যা', tya: 'ত্যা', dya: 'দ্যা',
+    mya: 'ম্যা', pya: 'প্যা', jya: 'জ্যা', sya: 'স্যা', bykti: 'ব্যক্তি', tyag: 'ত্যাগ',
+    // র-ফলা (r after a consonant attaches as ্র)
+    tr: 'ত্র', kr: 'ক্র', tri: 'ত্রি', pri: 'প্রি', sri: 'স্রি', kri: 'ক্রি',
+    stri: 'স্ত্রি', stry: 'স্ত্রয়', kroy: 'ক্রয়',
+    // রেফ (r before a consonant surfaces as রেফ)
+    kormo: 'কর্ম', dhormo: 'ধর্ম', sorbo: 'সর্ব',
+    // হসন্ত clusters (consonant + consonant)
+    nd: 'ন্দ', kt: 'ক্ত', cch: 'চ্ছ', nn: 'ন্ন', kk: 'ক্ক', tt: 'ত্ত', dd: 'দ্দ',
+    mm: 'ম্ম', ll: 'ল্ল', ss: 'স্স', pp: 'প্প', bb: 'ব্ব', jj: 'জ্জ',
+    sundor: 'সুন্দর', bacca: 'বাচ্চা', condro: 'চন্দ্র', sondhi: 'সন্ধি', bidya: 'বিদ্যা',
+    // single-rule conjuncts still win by longest match
+    kkh: 'ক্ষ', kSh: 'ক্ষ', gg: 'জ্ঞ', ngk: 'ঙ্ক', ngg: 'ঙ্গ',
+    // an intervening vowel (incl. inherent o) keeps the syllable open
+    kor: 'কর', kolom: 'কলম', gorom: 'গরম'
+  };
+  Object.entries(conjunctPhonetic).forEach(([key, value]) => check(`conjunct phonetic ${key}`, BornotoronPhonetic(key), value));
+  // Real conjunct words end-to-end (dictionary overrides + phonetic shaping).
+  const conjunctWords = {
+    onyo: 'অন্য', jukto: 'যুক্ত', jukti: 'যুক্তি', kontho: 'কণ্ঠ', kkhon: 'ক্ষণ',
+    byabohar: 'ব্যবহার', bebohar: 'ব্যবহার', byakti: 'ব্যক্তি', byay: 'ব্যয়',
+    vidya: 'বিদ্যা', chondro: 'চন্দ্র', shondhi: 'সন্ধি', griho: 'গৃহ', astro: 'অস্ত্র',
+    sadhya: 'সাধ্য', stri: 'স্ত্রী', sotto: 'সত্য', nitto: 'নিত্য', bhaggo: 'ভাগ্য',
+    swastho: 'স্বাস্থ্য', swagoto: 'স্বাগত', shongbad: 'সংবাদ', shongjog: 'সংযোগ',
+    shongshar: 'সংসার', shongskriti: 'সংস্কৃতি', proshongo: 'প্রসঙ্গ', shongram: 'সংগ্রাম',
+    shongbidhan: 'সংবিধান', shongshodhon: 'সংশোধন',
+    stree: 'স্ত্রী', mitro: 'মিত্র', putro: 'পুত্র', indro: 'ইন্দ্র',
+    shastro: 'শাস্ত্র', protyoy: 'প্রত্যয়', byakhya: 'ব্যাখ্যা', biggan: 'বিজ্ঞান',
+    ggan: 'জ্ঞান', ongko: 'অঙ্ক', mukti: 'মুক্তি', kormo: 'কর্ম', dhormo: 'ধর্ম',
+    shobdo: 'শব্দ', sorbo: 'সর্ব', tyag: 'ত্যাগ', kya: 'ক্যা', bykti: 'ব্যক্তি',
+    condro: 'চন্দ্র', bidya: 'বিদ্যা', sondhi: 'সন্ধি', bacca: 'বাচ্চা', byoy: 'ব্যয়',
+    ostro: 'অস্ত্র', sadhyo: 'সাধ্য', grriho: 'গৃহ', koNTho: 'কণ্ঠ', kkhoN: 'ক্ষণ', zukto: 'যুক্ত',
+    grontho: 'গ্রন্থ'
+  };
+  Object.entries(conjunctWords).forEach(([key, value]) => check(`conjunct word ${key}`, text(key), value));
+
   check('numbers off', text('2026', false), '2026');
   check('personal beats built-in', text('tomake', true, { tomake: 'তোমাকেই' }), 'তোমাকেই');
   check('personal beats homophone', text('bon', true, { bon: 'বোন' }), 'বোন');
@@ -112,6 +157,11 @@
       const loaded = new Promise((resolve, reject) => { frame.onload = resolve; setTimeout(() => reject(new Error('UI load timed out')), 15000); });
       document.getElementById('ui-test-host').append(frame); await loaded; await pause(200);
       const w = frame.contentWindow, d = frame.contentDocument, get = id => d.getElementById(id);
+      // Dispatch the event the UI listens for on this engine (Pointer Events: Safari 13+).
+      const press = target => {
+        if (typeof w.PointerEvent === 'function') target.dispatchEvent(new w.PointerEvent('pointerdown', { bubbles: true }));
+        else target.dispatchEvent(new w.MouseEvent('mousedown', { bubbles: true }));
+      };
       async function type(value) { get('banglish-input').value = value; get('banglish-input').dispatchEvent(new w.Event('input', { bubbles: true })); await pause(100); }
       check('initial sample renders', get('bangla-output').textContent, 'আমি বাংলায় লিখছি');
       check('initial input sentence', get('banglish-input').value, 'Ami banglay likhchi');
@@ -193,10 +243,10 @@
       assertArrowGap('mobile resized input');
       get('banglish-input').style.height = '';
       check('mobile menu starts collapsed', get('menu-toggle').getAttribute('aria-expanded'), 'false');
-      check('closed mobile nav inert', get('navigation').inert);
+      check('closed mobile nav inert', isInert(get('navigation')));
       get('menu-toggle').click(); await pause(350);
       check('hamburger opens', get('menu-toggle').getAttribute('aria-expanded'), 'true');
-      check('open menu accessible', get('navigation').inert, false);
+      check('open menu accessible', isInert(get('navigation')), false);
       check('mobile menu contains theme control', get('navigation').contains(get('theme-toggle')));
       check('mobile menu visibly expanded', w.getComputedStyle(get('navigation')).visibility, 'visible');
       get('theme-toggle').click();
@@ -207,10 +257,10 @@
       check('Escape closes hamburger', get('menu-toggle').getAttribute('aria-expanded'), 'false');
       check('Escape restores focus', d.activeElement.id, 'menu-toggle');
       get('menu-toggle').click();
-      d.querySelector('main').dispatchEvent(new w.PointerEvent('pointerdown', { bubbles: true }));
-      check('outside press closes hamburger', get('navigation').inert);
+      press(d.querySelector('main'));
+      check('outside press closes hamburger', isInert(get('navigation')));
       get('menu-toggle').click(); get('rules-link').click();
-      check('menu selection closes hamburger', get('navigation').inert);
+      check('menu selection closes hamburger', isInert(get('navigation')));
       get('menu-toggle').click();
       const repository = get('nav-github');
       check('Bengali mobile GitHub label', repository.querySelector('.mobile-nav-label').textContent, 'গিটহাব');
@@ -218,9 +268,9 @@
       check('repository opens safely in new tab', repository.target === '_blank' && repository.rel.includes('noopener'));
       repository.addEventListener('click', event => event.preventDefault(), { once: true });
       repository.click();
-      check('GitHub selection closes hamburger', get('navigation').inert);
+      check('GitHub selection closes hamburger', isInert(get('navigation')));
       frame.style.width = '100%'; await pause(150);
-      check('desktop nav is not inert', get('navigation').inert, false);
+      check('desktop nav is not inert', isInert(get('navigation')), false);
       get('report-button').click(); check('report dialog opens', get('report-dialog').open);
       get('report-dialog').close();
       get('clear-button').click(); check('clear output', get('bangla-output').textContent, '');
@@ -277,11 +327,11 @@
         const deadline = Date.now() + 10000;
         while (Date.now() < deadline) {
           registration = await w.navigator.serviceWorker.getRegistration();
-          if (registration?.active) break;
+          if (registration && registration.active) break;
           await pause(100);
         }
-        check('service worker active', !!registration?.active);
-        if (registration?.active) {
+        check('service worker active', !!(registration && registration.active));
+        if (registration && registration.active) {
           check('service worker scope', new w.URL(registration.scope).pathname, new w.URL('./', w.location.href).pathname);
           check('service worker script', registration.active.scriptURL.endsWith('/sw.js'));
           const cacheNames = await w.caches.keys();
@@ -316,7 +366,7 @@
       lines.push('Real UI: typing, alternatives, corrections, local learning, digits, history, tabs, themes, clipboard, report actions, PWA cache, and reload verified.');
     } catch (error) { check('UI integration suite', error.message, 'no errors'); }
     finally {
-      frame?.remove(); await pause(100);
+      if (frame) frame.remove(); await pause(100);
       if (backup) backup.forEach(([key, value]) => value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value));
     }
   } else lines.push('UI suite skipped on file://; serve statically to test same-origin iframe interactions.');
