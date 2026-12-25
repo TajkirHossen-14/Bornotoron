@@ -17,7 +17,7 @@ Banglish-এ লিখুন, মুহূর্তেই দেখুন বা
 
 **Language:** [English](README.md) | [বাংলা](README.bn.md)
 
-**4900+ spelling entries. Zero frameworks. Your words stay yours.**
+**5000+ spelling entries. Zero frameworks. Your words stay yours.**
 
 </div>
 
@@ -31,6 +31,7 @@ Banglish-এ লিখুন, মুহূর্তেই দেখুন বা
 - [🛠️ Built With](#built-with)
 - [🌗 Theming & Brand](#theming)
 - [🚀 Getting Started](#getting-started)
+- [🌐 Browser Support](#browser-support)
 - [📁 Project Structure](#project-structure)
 - [🧠 How the Engine Works](#engine)
 - [⌨️ Phonetic Quick Reference](#phonetic-reference)
@@ -83,7 +84,7 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 ### ✍🏼 Write naturally
 
 - ⚡ **Live conversion** – Updates as you type, with no submit button.
-- 📚 **4900+ spelling entries** – Frequent words, inflections, and common Banglish aliases; 4550+ differ from the raw phonetic fallback.
+- 📚 **5000+ spelling entries** – Frequent words, inflections, and common Banglish aliases; 4650+ differ from the raw phonetic fallback.
 - 🔀 **34 ambiguity groups** – Including `bon → বন / বোন`, `bhor → ভর / ভোর` and so on.
 - 🧾 **13 abbreviations** – `Dr.` → ড. / ডা., `Md.` → মো., `Engr.` → ইঞ্জি.; a known `X.` keeps its stop instead of turning into দাঁড়ি (।).
 - ✒️ **Smart punctuation & দাঁড়ি** – Sentence-ending periods (`.`) convert to দাঁড়ি (`।`), while decimals (`123.45`) and abbreviations preserve periods.
@@ -117,13 +118,13 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 
 | Layer | Technology |
 |---|---|
-| **Structure** | Semantic HTML5 and native dialogs |
-| **Styling** | CSS custom properties, Grid, Flexbox, media queries |
-| **Logic** | Vanilla JavaScript – classes, closures, event delegation |
+| **Structure** | Semantic HTML5 and native dialogs, with a modal shim for engines without `showModal` |
+| **Styling** | CSS custom properties, Grid, Flexbox, media queries, with legacy fallbacks |
+| **Logic** | Vanilla JavaScript – classes, closures, event delegation, feature-detected shims |
 | **Conversion** | Dictionary lookup, longest-match-first rules, incremental token reuse |
 | **Persistence** | `localStorage` for user data; versioned Cache Storage app shell |
-| **Offline** | Web App Manifest, service worker, network-first app-shell cache |
-| **Text measurement** | `Intl.Segmenter` with Unicode code-point fallback |
+| **Offline** | Web App Manifest, service worker, network-first app-shell cache, runtime webfont cache |
+| **Text measurement** | `Intl.Segmenter` with Unicode code-point fallback; `\p{…}`-free word counter on older engines |
 | **Export** | Clipboard API, Blob, object URLs |
 | **Motion** | CSS transitions/keyframes and Intersection Observer |
 | **Typography** | Optional Google Fonts: Inter and Hind Siliguri |
@@ -171,7 +172,7 @@ The SVG banner (`Assets/Banner/Bornotoron_Banner.svg`, shown in `tests.html`) is
 
 ### Prerequisites
 
-A current Chrome, Edge, Firefox, or Safari browser. That's it.
+A browser from about the last decade: **Chrome or Edge 55+, Firefox 52+ (Firefox ESR 91 and newer are the tested family), or Safari 10.1+ / iOS 10.3+**. Current browsers get the full experience; older engines fall back automatically — see [Browser Support](#browser-support). That's it.
 
 ### Open locally
 
@@ -199,6 +200,50 @@ Then open `http://localhost:8000`. This is optional static-file serving, not an 
 
 > Local file storage and clipboard permissions vary by browser. For predictable persistence and deployment behavior, use a static HTTP/HTTPS origin.
 
+<a id="browser-support"></a>
+## 🌐 Browser Support
+
+Bornotoron is a plain static app with **no build step and no polyfill bundle**. It is written so engines from roughly **Chrome/Edge 55+, Firefox 52+, Safari 10.1+ / iOS 10.3+** can parse and run it, while current browsers get the full animated experience. Everything below is built into `js/main.js`, `style.css` and `sw.js` — there is nothing extra to load.
+
+### What is verified
+
+- The complete regression suite gives **identical results in Chromium and Firefox** (same pass and fail totals).
+- The same UI suite is re-run with `PointerEvent`, `inert`, `HTMLDialogElement.showModal/close`, `Element.replaceChildren`, `Intl.Segmenter`, `Array.prototype.flatMap` and `Object.hasOwn` removed from the page before any script runs. Every dialog, menu, pointer and PWA check still passes, so the fallback paths are exercised, not just written.
+- Shipped scripts contain no ES2018+ syntax: no `?.`, `??`, object/array spread, `flatMap`, `\p{…}` regex literals or lookbehind, and no `Object.hasOwn`, `replaceChildren`, `replaceAll` or `matchAll` calls. `\p{…}` is built through `new RegExp` inside `try/catch` with a Bangla/Latin range fallback.
+- Real devices running iOS 12–14, Safari 14 or legacy Edge were **not** available in this environment; they remain recommended manual checks (see [Recommended development](#roadmap)).
+
+### Feature fallbacks
+
+| Feature | Native from | Fallback used here |
+|---|---|---|
+| Flex `gap` | Chrome 84 · Safari 14.1 · Firefox 63 | margins switched on by a runtime probe (`.no-flex-gap`) |
+| `min()` | Chrome 79 · Safari 11.1 · Firefox 75 | `calc()` width + `max-width` |
+| `inset`, logical `padding`/`border` | Chrome 87 · Safari 14.1 · Firefox 66 | physical longhands declared before the logical value |
+| `position: sticky` | Chrome 56 · Safari 7.1 | `-webkit-sticky` prefix |
+| `dvh` units | Chrome 108 · Safari 15.4 · Firefox 101 | `vh` value declared first |
+| `rgb(r g b / a)` colours | Chrome 65 · Safari 12.1 | legacy `rgba()` syntax |
+| `<dialog>.showModal()` | Chrome 37 · Safari 15.4 · Firefox 98 | modal shim: `open` attribute, backdrop, Escape, focus trap, `<form method="dialog">`, focus restore |
+| `inert` | Chrome 102 · Safari 15.5 · Firefox 112 | `inert` attribute + focus/click guard (synthetic `.click()` still behaves like native inert) |
+| Pointer Events | Safari 13 / iOS 13 | `mousedown` + `touchstart` for press-outside; `mouseover` for hover suggestions |
+| `replaceChildren()` | Chrome 86 · Safari 14 · Firefox 78 | `removeChild` loop |
+| `Intl.Segmenter` | Chrome 87 · Safari 14.1 · Firefox 125 | code-point counting |
+| `MediaQueryList.addEventListener` | Safari 14 | `addListener` |
+| `window.scrollTo({ behavior })` | Chrome 61 · Safari 14 | `scrollTo(0, y)` |
+| `navigator.clipboard` | Chrome 66 · Safari 13.1 · Firefox 63 | `execCommand('copy')`, then a select-and-press-Ctrl/Cmd+C message |
+| Service worker / Cache Storage | Chrome 40 · Safari 11.1 · Firefox 44 | registration skipped when unavailable; online use is unaffected |
+| `backdrop-filter`, `mask-image` | Safari 9 / 15.4 | `-webkit-` prefixes and solid backgrounds |
+| `overflow-wrap: anywhere` | Chrome 80 · Safari 15.4 · Firefox 65 | `overflow-wrap: break-word` |
+
+### Older-engine differences that remain
+
+These are cosmetic and intentional; functionality is unchanged.
+
+- Smooth scrolling becomes an instant jump (`scroll-behavior` and `scrollIntoView` options are ignored).
+- `scroll-padding-top` is ignored before Safari 14.1, so an anchor target can sit under the sticky header by the header's height.
+- Collapsible sections open without the `grid-template-rows` animation (Chrome < 107, Safari < 16).
+- `:focus-visible` rings fall back to the browser's default outline.
+- IE11 and other ES5-only engines are not supported.
+
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
 
 <a id="project-structure"></a>
@@ -209,12 +254,12 @@ Bornotoron/
 │
 ├── index.html              # App, image logo/favicon links, dialogs
 │
-├── style.css               # Themes, responsive layout, motion
+├── style.css               # Themes, responsive layout, motion, legacy fallbacks
 │
 ├── sw.js                   # App-shell cache and offline fallback
 │
 ├── js/
-│   ├── main.js             # UI, menu, local persistence and exports
+│   ├── main.js             # UI, menu, local persistence, exports and compatibility shims
 │   ├── rules.js            # Phonetic and boundary-rule data
 │   ├── dictionary.js       # Overrides, homophones, regression data
 │   ├── transliterate.js    # Pure conversion engine
@@ -232,7 +277,7 @@ Bornotoron/
 └── README.bn.md            # Bangla documentation
 ```
 
-Redundant quick-start/asset-only README files and temporary dark-mode/navigation preview helpers have been removed. The app loads only the assets listed above; a few alternate/duplicate brand files (`Bornotoron_Banner_2.svg`, `Bornotoron_Banner_3.png`, `logo.png`, and the logo-identical `Bornotoron_Favicon.png`) are retained in `Assets/` but are not loaded at runtime.
+Redundant quick-start/asset-only README files and temporary dark-mode/navigation preview helpers have been removed. The app loads only the assets listed above; a few alternate/duplicate brand files (`Bornotoron_Banner_2.svg`, `Bornotoron_Banner_3.png`, and the logo-identical `Bornotoron_Favicon.png`) are retained in `Assets/` but are not loaded at runtime.
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
 
@@ -343,7 +388,7 @@ No text is sent to a transliteration API. There is no server-side persistence, T
 - Personal corrections are limited to 100 characters each; initialization accepts up to 3,000 valid learned entries.
 - Storage errors do not break conversion. Private mode, browser quota, and file origins may prevent persistence.
 - Local data is **not encrypted**. Use **Privacy & Local Data** to clear history, forget corrections, or delete all app data after confirmation.
-- The service worker caches only static app-shell files. Drafts, history, learned spellings, and editor text are never placed in the app-shell cache.
+- The service worker caches the static app shell plus the optional Google webfonts at runtime. Drafts, history, learned spellings, and editor text are never placed in any cache.
 - Issue reports contain only the description you type and a timestamp when downloaded. They can be copied or prefilled into GitHub; editor text and history are never included.
 
 **External resources:** the app optionally requests Google Fonts from `fonts.googleapis.com` and `fonts.gstatic.com`. README badges separately use Shields.io; they are not part of the application. README divider graphics separately use capsule-render.vercel.app; they are not loaded by the application. Font requests do not contain your editor text.
@@ -367,6 +412,7 @@ Open **`tests.html`** to run the browser suite.
 - Hamburger open/close, inert closed content, theme switch inside the menu, Escape focus restoration, outside press, link selection, and desktop breakpoint recovery.
 - Issue dialog copy/download and GitHub prefill without editor text or history leakage.
 - PWA manifest, icon paths, service-worker registration, offline app-shell cache, and stale-cache cleanup.
+- Compatibility: the same suite passes with `PointerEvent`, `inert`, `showModal`/`close`, `replaceChildren`, `Intl.Segmenter`, `flatMap` and `Object.hasOwn` removed before scripts run, exercising every fallback path.
 
 Clipboard transport is stubbed for the automated UI check. Real permissions, the fallback copy path, native downloads, and assistive technology still deserve testing on supported devices.
 
@@ -447,9 +493,10 @@ Relative paths support repository subdirectories. No rewrite rules are needed. T
 - Automatic contextual disambiguation, AI translation, reverse transliteration, or speech input.
 - Rich-text output editing; corrections are word-level.
 - Cloud accounts, collaboration, encrypted local data, or cross-device sync.
-- Bundled webfonts. The PWA app shell works offline after the first visit, but Google Fonts still falls back to installed system fonts when offline.
+- Bundled webfonts. The app shell and the optional Google webfonts are cached after the first online visit, so offline keeps the Bangla typography; before a font is cached (or if it is blocked) installed system fonts are the fallback.
 - Direct authenticated issue submission inside the app. Reports can be copied, downloaded, or prefilled into GitHub; final submission happens on GitHub.
-- Legacy browser support for engines without modern JavaScript, native dialogs, or `inert`.
+- ES5-only browsers such as IE11. The scripts use `const`/`let`, arrow functions, classes and `async`/`await` without a transpiler; the practical floor is Chrome/Edge 55+, Firefox 52+, Safari 10.1+ / iOS 10.3+ (see [Browser Support](#browser-support)).
+- Older-engine polish: on those engines smooth scrolling and collapsible animations become instant, `scroll-padding-top` is ignored before Safari 14.1, and `:focus-visible` rings use the browser default. Dialogs, menus, offline caching and conversion behave the same.
 
 ### Recommended development
 
@@ -458,7 +505,7 @@ Relative paths support repository subdirectories. No rewrite rules are needed. T
 3. Test clipboard, downloads, IME input and screen readers across the supported browser/device matrix.
 4. Keep the production URL documented and confirm the repository's Issues feature remains enabled.
 5. Add versioned learned-dictionary import/export and storage migrations if needed.
-6. Consider licensed local fonts if fully offline typography becomes a requirement; app-shell offline support is already provided by the service worker.
+6. Consider licensed local fonts if you want guaranteed offline typography without a first online visit; the service worker already caches the app shell and webfonts after the first load.
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
 
