@@ -7,24 +7,25 @@
   const dictionary = window.BornotoronDictionary;
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
   // Sort once. Aspirates, diphthongs and conjunct patterns win over prefixes.
-  const patterns = Object.keys({ ...rules.vowels, ...rules.consonants, ...rules.symbols })
+  // Object.assign (not spread syntax) keeps the script parseable on older engines.
+  const patternTable = Object.assign(Object.create(null), rules.vowels, rules.consonants, rules.symbols);
+  const patterns = Object.keys(patternTable)
     .sort((a, b) => b.length - a.length);
 
-  // Conjunct patterns that should form a single grapheme (no hasant between them)
-  const conjunctPatterns = new Set(
-    Object.keys(rules.consonants).filter(k => k.length > 1)
-  );
-
-  // Check if remaining text from index i starts with a known conjunct pattern
-  function isConjunctStart(word, i) {
-    for (const cp of conjunctPatterns) {
-      if (word.startsWith(cp, i)) return true;
-    }
-    return false;
-  }
+  // যুক্তবর্ণ (conjuncts) are formed inside phonetic(): when one consonant
+  // follows another with no vowel between, they join with হসন্ত (্). Multi-letter
+  // patterns such as kkh/kSh (ক্ষ), gg (জ্ঞ), ngk (ঙ্ক) and chh (ছ) are single
+  // rules and win by longest-match before any conjunct logic runs.
 
   function phonetic(word) {
-    let output = '', consonantPending = false, prevConsonantPattern = '';
+    // Two independent states drive conjunct shaping:
+    //  consonantPending – a consonant/cluster was just written and its inherent
+    //                     vowel is still open, so the next vowel attaches as a কার.
+    //  conjunctPending  – the last consonant can still take another consonant, so
+    //                     the next consonant joins with হসন্ত to form a যুক্তবর্ণ.
+    // A ফলা (্য / ্র) keeps the vowel open but closes the cluster to further
+    // consonants: bykti → ব্যক্তি (ব্য + ক্ত), tri → ত্রি, kya → ক্যা.
+    let output = '', consonantPending = false, conjunctPending = false;
     // Verb suffixes (kor+bo → করবো, kor+te → করতে) sit on a syllable boundary,
     // not a conjunct, so they must be emitted as whole written forms.
     const verbStem = (rules.verbStems || rules.futureStems).find(stem => word.startsWith(stem) && rules.verbSuffixes.includes(word.slice(stem.length)));
@@ -33,15 +34,14 @@
         const form = rules.verbSuffixForms[word.slice(verbStem.length)];
         if (form) { output += form; i = word.length; continue; }
         consonantPending = false;
-        prevConsonantPattern = '';
+        conjunctPending = false;
       }
       const pattern = patterns.find(p => word.startsWith(p, i));
       if (!pattern) {
         const char = word[i];
         // Ordinary uppercase letters are accepted without erasing T/D/N/O/I/U.
         output += /[A-Z]/.test(char) ? phonetic(char.toLowerCase()) : char;
-        consonantPending = /[A-Z]/.test(char);
-        prevConsonantPattern = '';
+        consonantPending = conjunctPending = /[A-Z]/.test(char);
         i++;
         continue;
       }
@@ -50,35 +50,39 @@
         // o after a consonant closes its inherent vowel, without adding ো.
         output += consonantPending ? kar : independent;
         consonantPending = false;
-        prevConsonantPattern = '';
+        conjunctPending = false;
       } else if (own(rules.consonants, pattern)) {
         let letter = rules.consonants[pattern];
         if (letter === 'ং') {
           output += letter;
           consonantPending = false;
-          prevConsonantPattern = '';
+          conjunctPending = false;
+        } else if (pattern === 'rr') {
+          // রেফ/রহসন্ত: র + হসন্ত
+          output += 'র';
+          output += '্';
+          consonantPending = false;
+          conjunctPending = false;
         } else {
-          // y is য-ফলা after a consonant, and য় elsewhere.
-          if (pattern === 'y' && consonantPending) letter = 'য';
-          const repha = pattern === 'r' && consonantPending;
-          const isRR = pattern === 'rr';
-          const addHasant = consonantPending && conjunctPatterns.has(prevConsonantPattern + pattern);
-          if (isRR) {
-            // রেফ/রহসন্ত: র + হসন্ত
-            output += 'র';
-            output += '্';
-            consonantPending = false;
-            prevConsonantPattern = '';
-          } else {
-            output += ((repha || addHasant) ? '্' : '') + letter;
-            consonantPending = letter !== 'ও';
-            prevConsonantPattern = pattern;
-          }
+          // য-ফলা: y after a consonant attaches as ্য, not the independent য়.
+          const jaFola = pattern === 'y' && conjunctPending;
+          // র-ফলা: r after a consonant attaches as ্র.
+          const raFola = pattern === 'r' && conjunctPending;
+          if (jaFola) letter = 'য';
+          // A consonant directly after another consonant joins with হসন্ত to form
+          // a যুক্তবর্ণ: nd → ন্দ, kt → ক্ত, cch → চ্ছ, kormo → কর্ম (রেফ),
+          // tr → ত্র (র-ফলা), ky → ক্য (য-ফলা). An intervening vowel — including
+          // the inherent-vowel o — resets both states, so kor → কর and kolom →
+          // কলম stay open instead of collapsing into a cluster.
+          output += (conjunctPending ? '্' : '') + letter;
+          consonantPending = letter !== 'ও';
+          // A ফলা completes the cluster, so the next consonant starts fresh.
+          conjunctPending = !(jaFola || raFola);
         }
       } else {
         output += rules.symbols[pattern];
         consonantPending = false;
-        prevConsonantPattern = '';
+        conjunctPending = false;
       }
       i += pattern.length;
     }
@@ -198,7 +202,7 @@
           text: (isDecimalDot ? raw : raw.replace(/\./g, '।')).replace(bengaliDigits ? /[0-9]/g : /(?!)/g, n => rules.digits[Number(n)]),
           source: 'separator'
         };
-        return { raw, isWord, id: ++this.nextId, digits: bengaliDigits, ...result };
+        return Object.assign({ raw, isWord, id: ++this.nextId, digits: bengaliDigits }, result);
       });
       return this.tokens;
     }
