@@ -17,10 +17,10 @@
   --action-hover: #194d30;
   --control-track: #236340;
   --control-knob: #ffffff;
-  --focus-ring: rgb(35 99 64 / 9%);
-  --header: rgb(237 240 242 / 92%);
-  --shadow: 0 8px 30px rgb(36 49 59 / 6%);
-  --popover-shadow: 0 16px 50px rgb(26 36 44 / 16%);
+  --focus-ring: rgba(35, 99, 64, .09);
+  --header: rgba(237, 240, 242, .92);
+  --shadow: 0 8px 30px rgba(36, 49, 59, .06);
+  --popover-shadow: 0 16px 50px rgba(26, 36, 44, .16);
   --danger: #a23e35;
   --bangla: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
   --english: 'Inter', var(--bangla), sans-serif;
@@ -45,10 +45,10 @@
   --action-hover: #30363d;
   --control-track: #47be7a;
   --control-knob: #ffffff;
-  --focus-ring: rgb(255 255 255 / 7%);
-  --header: rgb(13 17 23 / 94%);
-  --shadow: 0 8px 30px rgb(0 0 0 / 16%);
-  --popover-shadow: 0 16px 50px rgb(0 0 0 / 40%);
+  --focus-ring: rgba(255, 255, 255, .07);
+  --header: rgba(13, 17, 23, .94);
+  --shadow: 0 8px 30px rgba(0, 0, 0, .16);
+  --popover-shadow: 0 16px 50px rgba(0, 0, 0, .4);
   --danger: #f2a397;
 }
 
@@ -58,8 +58,11 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keep iOS Safari from auto-inflating text in landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   /* Sticky header height plus breathing room, so headings never touch the bar. */
-  scroll-padding-top: 108px;
+  scroll-padding-top: 102px;
 }
 
 body {
@@ -171,13 +174,16 @@ p {
   width: 1px;
   height: 1px;
   overflow: hidden;
+  clip: rect(0 0 0 0);
   clip-path: inset(50%);
   white-space: nowrap;
 }
 
 .page-width {
-  width: min(1120px, calc(100% - 80px));
-  margin-inline: auto;
+  /* min() fallback: the calc() line is the effective width on old engines. */
+  width: calc(100% - 80px);
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
 .skip-link {
@@ -195,18 +201,20 @@ p {
 }
 
 .site-header {
+  position: -webkit-sticky;
   position: sticky;
   z-index: 30;
   top: 0;
-  height: 83px;
+  height: 78px;
   border-bottom: 1px solid var(--subtle-line);
   background: var(--header);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   animation: fade-up .55s both;
 }
 
 .site-header.scrolled {
-  box-shadow: 0 3px 20px rgb(0 0 0 / 5%);
+  box-shadow: 0 3px 20px rgba(0, 0, 0, .05);
 }
 
 .nav-container {
@@ -433,10 +441,15 @@ p {
 .hero-pattern {
   position: absolute;
   z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   opacity: .065;
   color: var(--accent);
   background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M48 30Q30 8 48 0Q66 8 48 30ZM48 66Q30 88 48 96Q66 88 48 66ZM30 48Q8 30 0 48Q8 66 30 48ZM66 48Q88 30 96 48Q88 66 66 48ZM48 36L60 48 48 60 36 48Z'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3Cpath d='m22 22 3 3m46 46 3 3m0-52-3 3M25 71l-3 3'/%3E%3C/g%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M48 30Q30 8 48 0Q66 8 48 30ZM48 66Q30 88 48 96Q66 88 48 66ZM30 48Q8 30 0 48Q8 66 30 48ZM66 48Q88 30 96 48Q88 66 66 48ZM48 36L60 48 48 60 36 48Z'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3Cpath d='m22 22 3 3m46 46 3 3m0-52-3 3M25 71l-3 3'/%3E%3C/g%3E%3C/svg%3E");
 }
 
@@ -449,6 +462,10 @@ p {
   content: '';
   position: absolute;
   z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   background: linear-gradient(to right, var(--bg), transparent 30%, transparent 70%, var(--bg)), linear-gradient(to bottom, transparent 50%, var(--bg));
 }
@@ -661,6 +678,8 @@ p {
   width: 30px;
   height: 30px;
   display: grid;
+  align-items: center;
+  justify-items: center;
   place-items: center;
   color: var(--muted);
 }
@@ -739,6 +758,7 @@ p {
 
 .bangla-output {
   white-space: pre-wrap;
+  overflow-wrap: break-word;
   overflow-wrap: anywhere;
   font: 400 29px/1.8 var(--bangla);
   color: var(--accent-text);
@@ -762,6 +782,7 @@ p {
   padding: 0;
   display: inline-block;
   max-width: 100%;
+  overflow-wrap: break-word;
   overflow-wrap: anywhere;
   vertical-align: baseline;
   text-align: left;
@@ -807,6 +828,8 @@ p {
   align-self: center;
   justify-self: center;
   display: grid;
+  align-items: center;
+  justify-items: center;
   place-items: center;
   width: 35px;
   height: 35px;
@@ -814,7 +837,7 @@ p {
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--accent-text);
-  box-shadow: 0 2px 5px rgb(0 0 0 / 2%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .02);
 }
 
 .conversion-bridge .icon {
@@ -891,7 +914,7 @@ p {
 .copy-button:hover {
   background: var(--action-hover);
   transform: translateY(-1px);
-  box-shadow: 0 3px 10px rgb(0 0 0 / 12%);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
 }
 
 .copy-tooltip {
@@ -1018,6 +1041,8 @@ kbd {
 
 .feature-icon {
   display: grid;
+  align-items: center;
+  justify-items: center;
   place-items: center;
   width: 37px;
   height: 37px;
@@ -1076,6 +1101,8 @@ kbd {
   border-radius: 8px;
   background: var(--sage);
   display: grid;
+  align-items: center;
+  justify-items: center;
   place-items: center;
 }
 
@@ -1359,6 +1386,7 @@ code {
   z-index: 50;
   width: 285px;
   max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
   max-height: calc(100dvh - 24px);
   overflow-y: auto;
   background: var(--surface);
@@ -1396,6 +1424,7 @@ code {
   font: 11px var(--english);
   color: var(--muted);
   margin-bottom: 10px;
+  overflow-wrap: break-word;
   overflow-wrap: anywhere;
 }
 
@@ -1489,13 +1518,16 @@ code {
   padding: 35px;
   background: var(--surface);
   color: var(--text);
-  width: min(480px, calc(100% - 32px));
+  width: calc(100% - 32px);
+  max-width: 480px;
+  max-height: calc(100vh - 40px);
   max-height: calc(100dvh - 40px);
   box-shadow: var(--popover-shadow);
 }
 
 .info-dialog::backdrop {
-  background: rgb(0 0 0 / 50%);
+  background: rgba(0, 0, 0, .5);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 
@@ -1528,6 +1560,8 @@ code {
 }
 
 .local-data-row {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   border-block: 1px solid var(--line);
   margin: 20px 0;
   padding: 15px 0;
@@ -1692,6 +1726,8 @@ code {
   }
 
   .nav-container {
+    padding-left: 24px;
+    padding-right: 24px;
     padding-inline: 24px;
   }
 
@@ -1700,6 +1736,8 @@ code {
   }
 
   .panel-heading {
+    padding-left: 17px;
+    padding-right: 17px;
     padding-inline: 17px;
   }
 
@@ -1713,6 +1751,8 @@ code {
 
   .benefits {
     gap: 20px;
+    padding-left: 0;
+    padding-right: 0;
     padding-inline: 0;
   }
 
@@ -1735,11 +1775,11 @@ code {
 
 @media (max-width: 700px) {
   html {
-    scroll-padding-top: 94px;
+    scroll-padding-top: 89px;
   }
 
   .site-header {
-    height: 70px;
+    height: 66px;
   }
 
   .nav-container {
@@ -1925,6 +1965,8 @@ code {
 
   .panel-heading {
     min-height: 60px;
+    padding-left: 17px;
+    padding-right: 17px;
     padding-inline: 17px;
   }
 
@@ -1941,7 +1983,12 @@ code {
     height: 156px;
     min-height: 156px;
     padding: 17px 20px;
-    font-size: 15px;
+    /* 16px+ stops iOS Safari from zooming the page when the field is focused. */
+    font-size: 16px;
+  }
+
+  #issue-details {
+    font-size: 16px;
   }
 
   .output-scroll {
@@ -2100,6 +2147,8 @@ code {
   .site-footer {
     flex-direction: column;
     gap: 13px;
+    padding-top: 23px;
+    padding-bottom: 23px;
     padding-block: 23px;
     text-align: center;
   }
@@ -2117,6 +2166,8 @@ code {
   }
 
   .closing-note {
+    padding-top: 33px;
+    padding-bottom: 33px;
     padding-block: 33px;
   }
 
@@ -2148,4 +2199,108 @@ code {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ==========================================================================
+   Compatibility fallbacks for older engines
+   Modern browsers ignore everything here. `.no-flex-gap` is added by
+   js/main.js only when flex gap is unsupported (Chrome < 84, Safari < 14.1,
+   Firefox < 63); `.dialog-fallback` only when <dialog>.showModal() is missing
+   (Safari < 15.4, Firefox < 98, Chrome < 37).
+   ========================================================================== */
+
+/* Flex gap replaced by margins: rows use the next sibling, wrapped rows and
+   icon+text pairs use the trailing edge, columns use the top edge. */
+.no-flex-gap .brand > * + * { margin-left: 5px; }
+.no-flex-gap .nav-actions > * + * { margin-left: 26px; }
+.no-flex-gap .nav-actions > .nav-divider { margin-left: 22px; margin-right: 16px; }
+.no-flex-gap .nav-actions > .icon-button { margin-left: 12px; }
+.no-flex-gap .nav-link > * + * { margin-left: 7px; }
+.no-flex-gap .eyebrow > * { margin-right: 8px; }
+.no-flex-gap .hero-flourish > * + * { margin-left: 12px; }
+.no-flex-gap .workspace-heading > * + * { margin-left: 16px; }
+.no-flex-gap .workspace-heading > p > * + * { margin-left: 8px; }
+.no-flex-gap .number-control > * + * { margin-left: 9px; }
+.no-flex-gap .panel-heading > * + * { margin-left: 12px; }
+.no-flex-gap .panel-heading > div > * + * { margin-left: 10px; }
+.no-flex-gap .live-badge > * { margin-right: 5px; }
+.no-flex-gap .panel-footer > * + * { margin-left: 10px; }
+.no-flex-gap .input-hint > * { margin-right: 7px; }
+.no-flex-gap .output-actions > * + * { margin-left: 10px; }
+.no-flex-gap .copy-button > * + * { margin-left: 7px; }
+.no-flex-gap .editor-underbar > * + * { margin-left: 15px; }
+.no-flex-gap .editor-underbar p > * { margin-right: 4px; }
+.no-flex-gap .example-row > * { margin-right: 10px; }
+.no-flex-gap .example-chip > * + * { margin-left: 12px; }
+.no-flex-gap .benefits article > * + * { margin-left: 12px; }
+.no-flex-gap .section-toggle > * + * { margin-left: 20px; }
+.no-flex-gap .section-title > * + * { margin-left: 13px; }
+.no-flex-gap .section-toggle-right > * + * { margin-left: 14px; }
+.no-flex-gap .cheat-tabs > * + * { margin-left: 8px; }
+.no-flex-gap .mapping-item > * + * { margin-left: 8px; }
+.no-flex-gap .history-toolbar > * + * { margin-left: 16px; }
+.no-flex-gap .history-item > * + * { margin-left: 20px; }
+.no-flex-gap .closing-note > * + * { margin-top: 7.5px; }
+.no-flex-gap .site-footer > * + * { margin-left: 20px; }
+.no-flex-gap .footer-links > * { margin-right: 20px; }
+.no-flex-gap .footer-links > *:last-child { margin-right: 0; }
+.no-flex-gap .footer-github > * { margin-right: 5px; }
+.no-flex-gap .word-options > * { margin-right: 7px; }
+.no-flex-gap .correction-fields > * + * { margin-left: 7px; }
+.no-flex-gap .local-data-row > * + * { margin-left: 10px; }
+.no-flex-gap .repo-placeholder > * { margin-right: 9px; }
+.no-flex-gap .report-actions > * { margin-right: 9px; }
+.no-flex-gap .report-actions > *:last-child { margin-right: 0; }
+
+@media (max-width: 700px) {
+  /* The mobile nav is a grid, so the base row margin must be neutralised. */
+  .no-flex-gap .nav-actions > * + *,
+  .no-flex-gap .nav-actions > .icon-button,
+  .no-flex-gap .nav-actions > .nav-divider { margin-left: 0; margin-right: 0; }
+  .no-flex-gap .nav-actions .nav-link > * + *,
+  .no-flex-gap .nav-actions > .icon-button > * + * { margin-left: 11px; }
+  .no-flex-gap .nav-actions > .theme-toggle > .mobile-nav-label { margin-left: 29px; }
+  .no-flex-gap .brand > * + * { margin-left: 8px; }
+  .no-flex-gap .workspace-heading > * + * { margin-left: 8px; }
+  .no-flex-gap .workspace-heading > p > * + * { margin-left: 6px; }
+  .no-flex-gap .number-control > * + * { margin-left: 6px; }
+  .no-flex-gap .editor-underbar p > * { margin-right: 3px; }
+  .no-flex-gap .example-row > * { margin-right: 8px; }
+  .no-flex-gap .example-chip > * + * { margin-left: 8px; }
+  .no-flex-gap .benefits article > * + * { margin-left: 14px; }
+  .no-flex-gap .section-toggle > * + * { margin-left: 8px; }
+  .no-flex-gap .section-title > * + * { margin-left: 10px; }
+  .no-flex-gap .section-toggle-right > * + * { margin-left: 0; }
+  .no-flex-gap .cheat-tabs > * + * { margin-left: 0; }
+  .no-flex-gap .history-item > * + * { margin-left: 8px; }
+  .no-flex-gap .site-footer > * + * { margin-left: 0; margin-top: 13px; }
+  .no-flex-gap .footer-links > * { margin-right: 14px; }
+  .no-flex-gap .footer-links > *:last-child { margin-right: 0; }
+}
+
+/* Modal <dialog> shim: centre the dialog over a fixed backdrop and keep it
+   scrollable. Native modal dialogs live in the top layer, so these rules only
+   apply when main.js adds .dialog-fallback to <html>. */
+.dialog-fallback dialog:not([open]) { display: none; }
+.dialog-fallback dialog[open] {
+  display: block;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1001;
+  margin: auto;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.dialog-fallback dialog[open]::backdrop { display: none; }
+.dialog-fallback-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, .5);
 }
