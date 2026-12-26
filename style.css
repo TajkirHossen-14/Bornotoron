@@ -62,7 +62,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   /* Sticky header height plus breathing room, so headings never touch the bar. */
-  scroll-padding-top: 102px;
+  scroll-padding-top: 106px;
 }
 
 body {
@@ -1775,7 +1775,7 @@ code {
 
 @media (max-width: 700px) {
   html {
-    scroll-padding-top: 89px;
+    scroll-padding-top: 94px;
   }
 
   .site-header {
