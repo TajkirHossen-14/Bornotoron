@@ -263,7 +263,7 @@
   let alignUntil = 0;
   let programmaticFocus = false;
   function runHeadingAlign() {
-    if (!workspaceHeading) return;
+    if (!workspaceHeading || document.documentElement.classList.contains('focus-mode')) return;
     const offset = $('site-header').getBoundingClientRect().height + HEADING_GAP;
     const top = workspaceHeading.getBoundingClientRect().top;
     // Only skip when the heading already sits in its spot under the header.
@@ -372,7 +372,51 @@
   input.addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); copyText(); }
   });
-  $('download-button').addEventListener('click', () => {
+  // One download button opens a small menu: PNG image or .txt file.
+  const downloadButton = $('download-button');
+  const downloadMenu = $('download-menu');
+  function positionDownloadMenu() {
+    const bounds = downloadButton.getBoundingClientRect();
+    const rect = downloadMenu.getBoundingClientRect();
+    const left = Math.max(12, Math.min(bounds.right - rect.width, innerWidth - rect.width - 12));
+    const above = bounds.top - rect.height - 8;
+    const top = above >= 12 ? above : Math.min(innerHeight - rect.height - 12, bounds.bottom + 8);
+    downloadMenu.style.left = `${left}px`; downloadMenu.style.top = `${top}px`;
+  }
+  function openDownloadMenu() {
+    if (downloadButton.disabled) return;
+    closePopover(false);
+    downloadButton.setAttribute('aria-expanded', 'true');
+    downloadMenu.hidden = false;
+    positionDownloadMenu();
+    requestAnimationFrame(() => downloadMenu.classList.add('is-visible'));
+    const first = downloadMenu.querySelector('.download-option');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function closeDownloadMenu(returnFocus = false) {
+    if (downloadMenu.hidden) return;
+    downloadMenu.classList.remove('is-visible');
+    downloadButton.setAttribute('aria-expanded', 'false');
+    if (returnFocus) downloadButton.focus({ preventScroll: true });
+    setTimeout(() => {
+      if (downloadButton.getAttribute('aria-expanded') !== 'true') downloadMenu.hidden = true;
+    }, 140);
+  }
+  downloadButton.addEventListener('click', () => {
+    if (downloadButton.getAttribute('aria-expanded') === 'true') closeDownloadMenu(true);
+    else openDownloadMenu();
+  });
+  downloadMenu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); closeDownloadMenu(true); return; }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    const items = Array.from(downloadMenu.querySelectorAll('.download-option'));
+    const next = (items.indexOf(document.activeElement) + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    items[next].focus({ preventScroll: true });
+  });
+  addEventListener('resize', () => closeDownloadMenu());
+  addEventListener('scroll', () => closeDownloadMenu(), { capture: true, passive: true });
+  function downloadTextFile() {
     cancelAnimationFrame(renderFrame); convert();
     if (!currentText) return;
     // UTF-8 Blob + BOM works in older desktop text editors. No server involved.
@@ -382,6 +426,196 @@
     document.body.append(anchor); anchor.click(); anchor.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     saveHistory(); notify('Your Bangla text is ready to download.');
+  }
+
+  // Output font choice. The selected family is stored locally like other preferences.
+  const FONT_OPTIONS = {
+    default: { label: 'হিন্দ শিলিগুড়ি', family: "'Hind Siliguri', 'Noto Sans Bengali', sans-serif", weight: 600 },
+    serif: { label: 'সেরিফ বাংলা', family: "'Noto Serif Bengali', 'Hind Siliguri', serif", weight: 600 },
+    tiro: { label: 'তিরো বাংলা', family: "'Tiro Bangla', 'Noto Serif Bengali', serif", weight: 400 },
+    rounded: { label: 'বলু দা ২', family: "'Baloo Da 2', 'Hind Siliguri', sans-serif", weight: 600 },
+    anek: { label: 'অনেক বাংলা', family: "'Anek Bangla', 'Hind Siliguri', sans-serif", weight: 600 }
+  };
+  const fontSelect = $('font-select');
+  let currentFont = storage.get('font', 'default');
+  if (!FONT_OPTIONS[currentFont]) currentFont = 'default';
+  function applyOutputFont() {
+    if (currentFont === 'default') delete document.documentElement.dataset.font;
+    else document.documentElement.dataset.font = currentFont;
+    if (fontSelect) fontSelect.value = currentFont;
+  }
+  if (fontSelect) {
+    applyOutputFont();
+    fontSelect.addEventListener('change', () => {
+      currentFont = FONT_OPTIONS[fontSelect.value] ? fontSelect.value : 'default';
+      storage.set('font', currentFont);
+      applyOutputFont();
+      notify(`আউটপুটের ফন্ট: ${FONT_OPTIONS[currentFont].label}`);
+    });
+  }
+
+  // Share card: drawn on a canvas in the browser, so text never leaves the device.
+  function wrapCardText(ctx, text, maxWidth) {
+    const lines = [];
+    text.replace(/\r/g, '').split('\n').forEach(paragraph => {
+      if (!paragraph.trim()) { lines.push(''); return; }
+      let line = '';
+      paragraph.trim().split(/\s+/).forEach(word => {
+        const candidate = line ? line + ' ' + word : word;
+        if (ctx.measureText(candidate).width <= maxWidth) { line = candidate; return; }
+        if (line) lines.push(line);
+        line = '';
+        if (ctx.measureText(word).width <= maxWidth) { line = word; return; }
+        // A single long word: break it by character so it never leaves the card.
+        Array.from(word).forEach(char => {
+          if (line && ctx.measureText(line + char).width > maxWidth) { lines.push(line); line = char; }
+          else line += char;
+        });
+      });
+      if (line) lines.push(line);
+    });
+    return lines;
+  }
+  let cardLogoPromise;
+  function loadCardLogo() {
+    if (!cardLogoPromise) {
+      cardLogoPromise = new Promise(resolve => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => resolve(null);
+        image.src = 'Assets/Logo/Bornotoron_Logo.png';
+      });
+    }
+    return cardLogoPromise;
+  }
+  async function createShareCardBlob() {
+    const face = FONT_OPTIONS[currentFont] || FONT_OPTIONS.default;
+    // One fixed card size, almost square with a little extra height. The text area
+    // is centered between the top edge and the footer. Little text keeps airy space;
+    // long text shrinks to fit.
+    const W = 1080, H = 1140, PAD = 96;
+    const footerH = 64;
+    const bottomPad = Math.round(PAD * .78);
+    const footerTop = H - bottomPad - footerH;
+    const bodyTop = PAD + 14;
+    const bodyBottom = footerTop - 44;
+    const bodyBoxH = bodyBottom - bodyTop;
+    const maxWidth = W - PAD * 2;
+    const MIN_SIZE = 28;
+    try {
+      if (document.fonts && document.fonts.load) await document.fonts.load(`${face.weight} 72px ${face.family}`);
+    } catch (_) { /* The card still draws with an installed fallback font. */ }
+    const logo = await loadCardLogo();
+    const measure = document.createElement('canvas').getContext('2d');
+    const text = currentText.trim();
+    let size = text.length <= 90 ? 76 : text.length <= 220 ? 64 : text.length <= 520 ? 52 : 44;
+    let lines = [], lineHeight = 0;
+    for (;;) {
+      measure.font = `${face.weight} ${size}px ${face.family}`;
+      lines = wrapCardText(measure, text, maxWidth);
+      lineHeight = Math.round(size * 1.75);
+      if (lines.length * lineHeight <= bodyBoxH || size <= MIN_SIZE) break;
+      size = Math.max(MIN_SIZE, size - 4);
+    }
+    // Extremely long text still gets cut at the smallest size, with a clean ellipsis.
+    const maxLines = Math.max(1, Math.floor(bodyBoxH / lineHeight));
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      let last = lines[lines.length - 1];
+      while (last && measure.measureText(last + '…').width > maxWidth) last = Array.from(last).slice(0, -1).join('');
+      lines[lines.length - 1] = last.trimEnd() + '…';
+    }
+    const blockTop = bodyTop + Math.max(0, Math.round((bodyBoxH - lines.length * lineHeight) / 2));
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#f9fbfa'); bg.addColorStop(1, '#e2ece6');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(35, 99, 64, .07)';
+    ctx.beginPath(); ctx.arc(W - 30, H - 20, 230, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-10, 10, 150, 0, Math.PI * 2); ctx.fill();
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.font = `${face.weight} ${size}px ${face.family}`;
+    ctx.fillStyle = '#1f2a26';
+    lines.forEach((line, index) => ctx.fillText(line, PAD, blockTop + index * lineHeight + size));
+    // Brand mark and tagline: small and faint at the bottom-left, so the text stays the focus.
+    const logoH = 58;
+    const logoW = logo && logo.naturalHeight ? Math.round(logoH * (logo.naturalWidth / logo.naturalHeight)) : 0;
+    ctx.save();
+    ctx.globalAlpha = .62;
+    if (logo) ctx.drawImage(logo, PAD, footerTop + 2, logoW, logoH);
+    const footerX = PAD + (logo ? logoW + 16 : 0);
+    ctx.font = "600 28px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
+    ctx.fillStyle = '#236340';
+    ctx.fillText('বর্ণতরণ.', footerX, footerTop + 27);
+    ctx.font = "500 21px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
+    ctx.fillStyle = '#59646b';
+    ctx.fillText('ভাবনা আপনার, অক্ষর বাংলার', footerX, footerTop + 55);
+    ctx.restore();
+    return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  }
+  function savePngFile(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url; anchor.download = name;
+    document.body.append(anchor); anchor.click(); anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  function shareCardName() {
+    return `bornotoron-${new Date().toISOString().slice(0, 10)}.png`;
+  }
+  // Download the card as PNG.
+  async function downloadImage() {
+    cancelAnimationFrame(renderFrame); convert();
+    if (!currentText.trim()) return;
+    try {
+      const blob = await createShareCardBlob();
+      if (!blob) { notify('ছবি তৈরি করা যায়নি। আবার চেষ্টা করুন।'); return; }
+      savePngFile(blob, shareCardName());
+      saveHistory();
+      notify('ছবি ডাউনলোড হয়েছে।');
+    } catch (_) {
+      notify('ছবি তৈরি করা যায়নি। আবার চেষ্টা করুন।');
+    }
+  }
+  $('download-png').addEventListener('click', () => { closeDownloadMenu(true); downloadImage(); });
+  $('download-txt').addEventListener('click', () => { closeDownloadMenu(true); downloadTextFile(); });
+
+  // Focus mode: hide the rest of the page and grow the Banglish writing card.
+  const focusButton = $('focus-button');
+  let focusReturnY = 0;
+  function setFocusMode(on, returnFocus) {
+    const root = document.documentElement;
+    if (on === root.classList.contains('focus-mode')) return;
+    closePopover(false);
+    if (on) {
+      focusReturnY = scrollY;
+      root.classList.add('focus-mode');
+      focusButton.setAttribute('aria-pressed', 'true');
+      focusButton.setAttribute('aria-label', 'Exit focus mode');
+      focusButton.title = 'Exit focus mode (Esc)';
+      focusInput({ preventScroll: true });
+      return;
+    }
+    root.classList.remove('focus-mode');
+    focusButton.setAttribute('aria-pressed', 'false');
+    focusButton.setAttribute('aria-label', 'Focus mode — show only the editor');
+    focusButton.title = 'Focus mode (Esc)';
+    requestAnimationFrame(() => {
+      const previous = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, focusReturnY);
+      root.style.scrollBehavior = previous;
+      if (returnFocus) focusButton.focus({ preventScroll: true });
+    });
+  }
+  focusButton.addEventListener('click', () => setFocusMode(!document.documentElement.classList.contains('focus-mode'), false));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.isComposing) return;
+    if (!document.documentElement.classList.contains('focus-mode') || document.querySelector('dialog[open]')) return;
+    event.preventDefault();
+    setFocusMode(false, true);
   });
 
   // A small, non-modal, keyboard-operable word editor doubles as suggestions.
@@ -396,6 +630,7 @@
     const token = engine.tokens.find(item => item.id === Number(anchor.dataset.token));
     if (!token) return;
     clearTimeout(popoverTimer);
+    closeDownloadMenu(false);
     activeToken = token; activeAnchor = anchor; rememberValue = '';
     $('remember-prompt').hidden = true;
     $('popover-heading').textContent = token.options ? 'আপনি কোনটি বোঝাতে চান?' : 'আপনার পছন্দের বানান';
@@ -431,6 +666,7 @@
   // Hover suggestions stay open while moving to them; outside click or Escape closes.
   onPress(document, event => {
     if (!popover.hidden && !popover.contains(event.target) && !event.target.closest('[data-token]')) closePopover(false);
+    if (!downloadMenu.hidden && !downloadMenu.contains(event.target) && !downloadButton.contains(event.target)) closeDownloadMenu(false);
   });
   $('close-popover').addEventListener('click', () => closePopover(true));
   popover.addEventListener('keydown', event => {
@@ -632,9 +868,9 @@
   $('clear-local').addEventListener('click', () => {
     if (!confirm('Delete your draft, history, learned spellings, and preferences from this browser?')) return;
     clearTimeout(historyTimer); cancelAnimationFrame(renderFrame); localDataDeleted = true;
-    try { ['draft', 'history', 'personal', 'digits', 'theme'].forEach(key => localStorage.removeItem('bornotoron.' + key)); } catch (_) { notify('Storage could not be cleared. Use your browser’s site-data settings.'); return; }
+    try { ['draft', 'history', 'personal', 'digits', 'theme', 'font'].forEach(key => localStorage.removeItem('bornotoron.' + key)); } catch (_) { notify('Storage could not be cleared. Use your browser’s site-data settings.'); return; }
     personal = Object.create(null); history = []; engine.setPersonal(personal);
-    input.value = ''; $('number-toggle').checked = true; closePopover(false); convert(); renderHistory();
+    input.value = ''; $('number-toggle').checked = true; currentFont = 'default'; applyOutputFont(); closePopover(false); convert(); renderHistory();
     document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     updateThemeLabel(); $('privacy-dialog').close(); notify('All Bornotoron data has been deleted from this browser.');
   });
