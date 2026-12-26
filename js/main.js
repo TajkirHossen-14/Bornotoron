@@ -259,31 +259,51 @@
   const workspaceHeading = document.querySelector('.workspace-heading');
   const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let alignTimer = 0;
-  function alignWorkspaceHeading(delayed) {
+  const HEADING_GAP = 28;
+  let alignUntil = 0;
+  let programmaticFocus = false;
+  function runHeadingAlign() {
+    if (!workspaceHeading) return;
+    const offset = $('site-header').getBoundingClientRect().height + HEADING_GAP;
+    const top = workspaceHeading.getBoundingClientRect().top;
+    // Only skip when the heading already sits in its spot under the header.
+    if (Math.abs(top - offset) <= 2) return;
+    const target = Math.max(0, Math.round(scrollY + top - offset));
+    if (Math.abs(scrollY - target) <= 2) return;
+    // ScrollToOptions is unsupported on older engines; fall back to plain coordinates.
+    if ('scrollBehavior' in document.documentElement.style) window.scrollTo({ top: target, behavior: calmMotion.matches ? 'auto' : 'smooth' });
+    else window.scrollTo(0, target);
+  }
+  function alignWorkspaceHeading() {
     if (!workspaceHeading) return;
     clearTimeout(alignTimer);
-    const run = () => {
-      const offset = $('site-header').getBoundingClientRect().height + 24;
-      const top = workspaceHeading.getBoundingClientRect().top;
-      // Only skip when the heading already sits in its spot under the header.
-      if (Math.abs(top - offset) <= 2) return;
-      const target = Math.max(0, Math.round(scrollY + top - offset));
-      if (Math.abs(scrollY - target) <= 2) return;
-      // ScrollToOptions is unsupported on older engines; fall back to plain coordinates.
-      if ('scrollBehavior' in document.documentElement.style) window.scrollTo({ top: target, behavior: calmMotion.matches ? 'auto' : 'smooth' });
-      else window.scrollTo(0, target);
-    };
-    requestAnimationFrame(run);
-    // Mobile keyboards resize the viewport a moment after focus.
-    if (delayed) alignTimer = setTimeout(run, 320);
+    requestAnimationFrame(runHeadingAlign);
+    // Mobile keyboards open a moment after focus and move the page again.
+    alignUntil = Date.now() + 1200;
+    alignTimer = setTimeout(runHeadingAlign, 320);
   }
-  input.addEventListener('focus', () => alignWorkspaceHeading(true));
-  input.addEventListener('click', () => alignWorkspaceHeading(false));
+  // Realign when the visible viewport changes (keyboard opens), but only right
+  // after a tap or focus. A later manual scroll is never pulled back.
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      if (document.activeElement !== input || Date.now() > alignUntil) return;
+      clearTimeout(alignTimer);
+      alignTimer = setTimeout(() => requestAnimationFrame(runHeadingAlign), 60);
+    });
+  }
+  // Focus from Clear, examples or history must not scroll the page on its own.
+  function focusInput(options) {
+    programmaticFocus = true;
+    try { input.focus(options); } finally { programmaticFocus = false; }
+  }
+  input.addEventListener('focus', () => {
+    if (!programmaticFocus) alignWorkspaceHeading();
+  });
   const inputCard = document.querySelector('.input-card');
   if (inputCard) inputCard.addEventListener('click', event => {
-    if (event.target.closest('button, textarea')) return;
-    input.focus({ preventScroll: true });
-    alignWorkspaceHeading(false);
+    if (event.target.closest('button')) return;
+    if (!event.target.matches('textarea')) focusInput({ preventScroll: true });
+    alignWorkspaceHeading();
   });
   input.addEventListener('compositionstart', () => { composing = true; });
   input.addEventListener('compositionend', () => { composing = false; convert(); edited(); });
@@ -302,12 +322,12 @@
   $('clear-button').addEventListener('click', () => {
     clearTimeout(historyTimer); cancelAnimationFrame(renderFrame);
     closePopover(false); input.value = ''; convert();
-    localDataDeleted = false; saveDraft(); input.focus(); notify('A fresh page. লিখুন আপনার মনের কথা।');
+    localDataDeleted = false; saveDraft(); focusInput({ preventScroll: true }); notify('A fresh page. লিখুন আপনার মনের কথা।');
   });
   document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
     if (input.value.trim() && input.value !== button.dataset.example) saveHistory();
     input.value = button.dataset.example; closePopover(false); convert(); edited();
-    input.focus(); input.setSelectionRange(input.value.length, input.value.length);
+    focusInput({ preventScroll: true }); input.setSelectionRange(input.value.length, input.value.length);
   }));
 
   async function writeClipboard(value) {
@@ -499,7 +519,7 @@
         if (typeof entry.digits === 'boolean') $('number-toggle').checked = entry.digits;
         engine.tokens = []; convert(); restoreChoices(entry.choices);
         localDataDeleted = false; saveDraft(); storage.set('digits', $('number-toggle').checked);
-        input.focus({ preventScroll: true }); $('writing-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        focusInput({ preventScroll: true }); $('writing-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
         notify('Previous words, ready for a new thought.');
       });
       $('history-list').append(button);
