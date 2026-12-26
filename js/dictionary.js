@@ -142,7 +142,7 @@ window.BornotoronDictionary = Object.freeze({
     // ---------------------------------------------------------------------------
     // 03. Conjunctions, Particles & Connectors                               
     // ---------------------------------------------------------------------------
-    abar: 'আবার', abaro: 'আবারও', ar: 'আর', aro: 'আরও', chaile: 'চাইলে', ekrokom: 'একরকম',
+    abar: 'আবার', abaro: 'আবারও', ar: 'আর', arektu: 'আরেকটু', arekTu: 'আরেকটু', aro: 'আরও', chaile: 'চাইলে', ekrokom: 'একরকম',
     ektu: 'একটু', hea: 'হ্যাঁ', hoyto: 'হয়তো', hya: 'হ্যাঁ', jekhane: 'যেখানে', jeno: 'যেন',
     jodi: 'যদি', jodio: 'যদিও', jonno: 'জন্য', kebhabe: 'কীভাবে', keno: 'কেন', kevabe: 'কীভাবে',
     kibhabe: 'কীভাবে', kivabe: 'কীভাবে', motamoti: 'মোটামুটি', moto: 'মতো', moton: 'মতন',
@@ -400,7 +400,7 @@ window.BornotoronDictionary = Object.freeze({
     // ---------------------------------------------------------------------------
     // 18. Everyday Expressions & Greetings                                   
     // ---------------------------------------------------------------------------
-    actually: 'অ্যাকচুয়ালি', age: 'এজ', anyway: 'এনিওয়ে', attitude: 'অ্যাটিটিউড',
+    actually: 'অ্যাকচুয়ালি', anyway: 'এনিওয়ে', attitude: 'অ্যাটিটিউড',
     basically: 'বেসিক্যালি', bestofluck: 'বেস্ট অব লাক', busy: 'বিজি', byebye: 'বাই-বাই',
     bytheway: 'বাই দ্য ওয়ে', cancel: 'ক্যান্সেল', cheating: 'চিটিং', confirm: 'কনফার্ম',
     congratulation: 'কনগ্র্যাচুলেশন', correct: 'কারেক্ট', date: 'ডেট', exactly: 'এক্স্যাক্টলি',
@@ -1754,6 +1754,7 @@ virtualization: 'ভার্চুয়ালাইজেশন', virtualmachi
 
   // Words that can be read in more than one way: first spelling is the preview, the rest are alternatives.
   homophones: Object.freeze({
+    age: ['আগে', 'এইজ'],
     angilock: ['এঞ্জিলক', 'অ্যাঞ্জিলক'],
     aste: ['আসতে', 'আস্তে'],
     audio: ['অডিও', 'অডিয়ো'],
@@ -1771,6 +1772,7 @@ virtualization: 'ভার্চুয়ালাইজেশন', virtualmachi
     handle: ['হ্যান্ডেল', 'হ্যান্ডল'],
     har: ['হার', 'হাড়'],
     house: ['হাউজ', 'হাউস'],
+    hok: ['হোক', 'হক'],
     jor: ['জড়', 'জোর', 'জ্বর'],
     koi: ['কই', 'কৈ'],
     ksh: ['ক্ষ', 'কষ', 'কশ'],
