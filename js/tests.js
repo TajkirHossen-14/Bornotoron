@@ -289,6 +289,7 @@
       w.URL.createObjectURL = value => { blob = value; return 'blob:test'; };
       w.HTMLAnchorElement.prototype.click = function () { filename = this.download; };
       get('download-button').click();
+      get('download-txt').click();
       check('download filename', /^bornotoron-.*\.txt$/.test(filename));
       check('download contents', (await blob.text()).replace(/^\uFEFF/, ''), 'বোনটি 123');
       get('issue-details').value = 'Menu test report';
