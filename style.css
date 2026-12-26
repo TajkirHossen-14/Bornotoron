@@ -23,7 +23,25 @@
   --popover-shadow: 0 16px 50px rgba(26, 36, 44, .16);
   --danger: #a23e35;
   --bangla: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --bangla-output: var(--bangla);
   --english: 'Inter', var(--bangla), sans-serif;
+}
+
+/* Output font choices. Only the chosen family is fetched and drawn. */
+[data-font="serif"] {
+  --bangla-output: 'Noto Serif Bengali', 'Hind Siliguri', 'Noto Sans Bengali', serif;
+}
+
+[data-font="tiro"] {
+  --bangla-output: 'Tiro Bangla', 'Noto Serif Bengali', 'Hind Siliguri', serif;
+}
+
+[data-font="rounded"] {
+  --bangla-output: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+}
+
+[data-font="anek"] {
+  --bangla-output: 'Anek Bangla', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
 }
 
 [data-theme="dark"] {
@@ -760,7 +778,7 @@ p {
   white-space: pre-wrap;
   overflow-wrap: break-word;
   overflow-wrap: anywhere;
-  font: 400 29px/1.8 var(--bangla);
+  font: 400 29px/1.8 var(--bangla-output);
   color: var(--accent-text);
   min-height: 100%;
 }
@@ -892,6 +910,91 @@ p {
   color: var(--accent-text);
   height: 34px;
   width: 34px;
+}
+
+.panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#focus-button[aria-pressed="true"] {
+  background: var(--sage-deep);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.output-heading-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.font-select {
+  font: 500 12px var(--bangla);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 7px;
+  cursor: pointer;
+  max-width: 132px;
+}
+
+.font-select:hover {
+  border-color: var(--accent);
+}
+
+.download-menu {
+  position: fixed;
+  z-index: 60;
+  min-width: 190px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--popover-shadow);
+  padding: 6px;
+  opacity: 0;
+  transform: translateY(5px) scale(.97);
+  transition: opacity .14s, transform .14s;
+}
+
+.download-menu.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.download-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font: 500 14px var(--bangla);
+  text-align: left;
+  cursor: pointer;
+}
+
+.download-option:hover,
+.download-option:focus-visible {
+  background: var(--sage);
+  color: var(--accent-text);
+}
+
+.download-option .icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.download-option small {
+  font: 10px var(--english);
+  color: var(--muted);
+  margin-left: 3px;
 }
 
 .copy-button {
@@ -1708,6 +1811,107 @@ code {
   }
 }
 
+/* Focus mode hides every other section and enlarges the writing card. */
+html.focus-mode,
+html.focus-mode body {
+  overflow: hidden;
+}
+
+html.focus-mode .site-header,
+html.focus-mode .hero,
+html.focus-mode .workspace-heading,
+html.focus-mode .output-card,
+html.focus-mode .conversion-bridge,
+html.focus-mode .editor-underbar,
+html.focus-mode .example-row,
+html.focus-mode .benefits,
+html.focus-mode .reference-section,
+html.focus-mode .closing-note,
+html.focus-mode .site-footer {
+  display: none !important;
+}
+
+html.focus-mode main {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px;
+}
+
+html.focus-mode .workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0;
+  animation: none;
+}
+
+html.focus-mode .editor-grid {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+html.focus-mode .input-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+html.focus-mode #banglish-input {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  resize: none;
+  padding: 28px 30px;
+  font-size: 20px;
+  line-height: 2;
+}
+
+html.focus-mode .panel-footer {
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  html.focus-mode main {
+    padding: 10px;
+  }
+
+  html.focus-mode #banglish-input {
+    padding: 20px 18px;
+    font-size: 18px;
+  }
+
+  .output-footer {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .output-heading-tools .live-badge {
+    display: none;
+  }
+
+  .output-actions {
+    gap: 7px;
+  }
+
+  .output-count {
+    font-size: 11px;
+  }
+
+  .font-select {
+    font-size: 11px;
+    max-width: 112px;
+    padding: 4px 5px;
+  }
+}
+
 @media (min-width: 1500px) {
   .hero {
     padding-top: 65px;
@@ -2225,8 +2429,10 @@ code {
 .no-flex-gap .panel-heading > div > * + * { margin-left: 10px; }
 .no-flex-gap .live-badge > * { margin-right: 5px; }
 .no-flex-gap .panel-footer > * + * { margin-left: 10px; }
+.no-flex-gap .panel-actions > * + * { margin-left: 6px; }
 .no-flex-gap .input-hint > * { margin-right: 7px; }
 .no-flex-gap .output-actions > * + * { margin-left: 10px; }
+.no-flex-gap .download-option > * + * { margin-left: 9px; }
 .no-flex-gap .copy-button > * + * { margin-left: 7px; }
 .no-flex-gap .editor-underbar > * + * { margin-left: 15px; }
 .no-flex-gap .editor-underbar p > * { margin-right: 4px; }
