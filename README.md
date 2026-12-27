@@ -95,10 +95,10 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 ### 🧰 Keep your flow
 
 - 📋 **Copy** – Success animation and `Ctrl/Cmd + Enter` from the input; fallback when clipboard permission is unavailable.
-- 📄 **Download** – Browser-generated UTF-8 `.txt` output. No server endpoint.
+- 📄 **Download** – One menu, three formats, all generated in the browser: a PNG share card, an **A4 PDF document**, and UTF-8 `.txt`. No server endpoint, no library.
 - 🧹 **Clear** – Reset the current input without deleting your saved history.
 - 💾 **History & drafts** – Restore the last 10 conversions and recover your draft on reload.
-- 📊 **Live counts** – Grapheme-aware character counts where supported, plus word counts.
+- 📊 **Live counts** – Letter counts by grapheme (a যুক্তবর্ণ counts once; spaces, punctuation and emoji are excluded) plus word counts; the counter's tooltip shows the full total including spaces.
 - 📖 **Phonetic guide** – Collapsible, keyboard-navigable reference tabs.
 - 📲 **Installable PWA** – Manifest, service worker, app-shell caching, and offline reopening on HTTPS or localhost.
 
@@ -125,7 +125,7 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 | **Persistence** | `localStorage` for user data; versioned Cache Storage app shell |
 | **Offline** | Web App Manifest, service worker, network-first app-shell cache, runtime webfont cache |
 | **Text measurement** | `Intl.Segmenter` with Unicode code-point fallback; `\p{…}`-free word counter on older engines |
-| **Export** | Clipboard API, Blob, object URLs |
+| **Export** | Clipboard API, Blob, object URLs, canvas share card, built-in PDF 1.4 writer |
 | **Motion** | CSS transitions/keyframes and Intersection Observer |
 | **Typography** | Optional Google Fonts: Inter and Hind Siliguri |
 | **Brand assets** | Transparent PNG logo/favicon; SVG banner and UI icons |
@@ -172,7 +172,7 @@ The SVG banner (`Assets/Banner/Bornotoron_Banner.svg`, shown in `tests.html`) is
 
 ### Prerequisites
 
-A browser from about the last decade: **Chrome or Edge 55+, Firefox 52+ (Firefox ESR 91 and newer are the tested family), or Safari 10.1+ / iOS 10.3+**. Current browsers get the full experience; older engines fall back automatically — see [Browser Support](#browser-support). That's it.
+A browser from about the last decade: **Chrome or Edge 55+, Firefox 52+ (Firefox ESR 91 and newer are the tested family), or Safari 10.1+ / iOS 10.3+**. Current browsers get the full experience; older engines fall back automatically – see [Browser Support](#browser-support). That's it.
 
 ### Open locally
 
@@ -203,7 +203,7 @@ Then open `http://localhost:8000`. This is optional static-file serving, not an 
 <a id="browser-support"></a>
 ## 🌐 Browser Support
 
-Bornotoron is a plain static app with **no build step and no polyfill bundle**. It is written so engines from roughly **Chrome/Edge 55+, Firefox 52+, Safari 10.1+ / iOS 10.3+** can parse and run it, while current browsers get the full animated experience. Everything below is built into `js/main.js`, `style.css` and `sw.js` — there is nothing extra to load.
+Bornotoron is a plain static app with **no build step and no polyfill bundle**. It is written so engines from roughly **Chrome/Edge 55+, Firefox 52+, Safari 10.1+ / iOS 10.3+** can parse and run it, while current browsers get the full animated experience. Everything below is built into `js/main.js`, `style.css` and `sw.js` – there is nothing extra to load.
 
 ### What is verified
 
@@ -226,7 +226,7 @@ Bornotoron is a plain static app with **no build step and no polyfill bundle**. 
 | `inert` | Chrome 102 · Safari 15.5 · Firefox 112 | `inert` attribute + focus/click guard (synthetic `.click()` still behaves like native inert) |
 | Pointer Events | Safari 13 / iOS 13 | `mousedown` + `touchstart` for press-outside; `mouseover` for hover suggestions |
 | `replaceChildren()` | Chrome 86 · Safari 14 · Firefox 78 | `removeChild` loop |
-| `Intl.Segmenter` | Chrome 87 · Safari 14.1 · Firefox 125 | code-point counting |
+| `Intl.Segmenter` | Chrome 87 · Safari 14.1 · Firefox 125 | letter/digit code-point counting |
 | `MediaQueryList.addEventListener` | Safari 14 | `addListener` |
 | `window.scrollTo({ behavior })` | Chrome 61 · Safari 14 | `scrollTo(0, y)` |
 | `navigator.clipboard` | Chrome 66 · Safari 13.1 · Firefox 63 | `execCommand('copy')`, then a select-and-press-Ctrl/Cmd+C message |
@@ -277,7 +277,7 @@ Bornotoron/
 └── README.bn.md            # Bangla documentation
 ```
 
-Redundant quick-start/asset-only README files and temporary dark-mode/navigation preview helpers have been removed. The app loads only the assets listed above; a few alternate/duplicate brand files (`Bornotoron_Banner_2.svg`, `Bornotoron_Banner_3.png`, and the logo-identical `Bornotoron_Favicon.png`) are retained in `Assets/` but are not loaded at runtime.
+Redundant quick-start/asset-only README files and temporary dark-mode/navigation preview helpers have been removed. The app loads only the assets listed above; alternate/duplicate brand files (`Bornotoron_Banner_2.svg`, `Bornotoron_Banner_3.png`, and the logo-identical `Bornotoron_Favicon.png`) were also removed, so every file left under `Assets/` is actually used at runtime or by the README and test banner.
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
 
@@ -406,6 +406,7 @@ Open **`tests.html`** to run the browser suite.
 - Vowels, kar, aspirates, conjuncts, special signs, digits, whitespace, emoji, and existing Bangla.
 - Override precedence, cache invalidation, stable token IDs and a **57,500-character** conversion plus append.
 - Real UI typing, word choices, learned spellings, history, guide tabs, copy state, download contents and reload persistence.
+- Download menu with image, PDF and text choices; the PDF blob is checked for the `%PDF-1.4` header, `application/pdf` type, A4 MediaBox, an embedded page image (`/DCTDecode`) and the `%%EOF` terminator.
 - Exact light accent, GitHub-dark card/button colors, theme icons, footer/title content.
 - PNG alpha checks for transparent outer background and inner cutout, retained artwork, no white logo tile, and the revised interface copy.
 - Arrow clearance on desktop, mobile, and after resizing the input; the new default sentence.
@@ -494,6 +495,7 @@ Relative paths support repository subdirectories. No rewrite rules are needed. T
 - Rich-text output editing; corrections are word-level.
 - Cloud accounts, collaboration, encrypted local data, or cross-device sync.
 - Bundled webfonts. The app shell and the optional Google webfonts are cached after the first online visit, so offline keeps the Bangla typography; before a font is cached (or if it is blocked) installed system fonts are the fallback.
+- Selectable text in the PDF. Bangla conjuncts are shaped by the browser's text engine, so each A4 page is embedded as a 150 DPI image to keep every যুক্তবর্ণ and কার exact; the PDF is print- and share-ready, but its text cannot be selected or searched. Very long texts stop at 80 pages with an ellipsis; use the `.txt` download for the complete plain text.
 - Direct authenticated issue submission inside the app. Reports can be copied, downloaded, or prefilled into GitHub; final submission happens on GitHub.
 - ES5-only browsers such as IE11. The scripts use `const`/`let`, arrow functions, classes and `async`/`await` without a transpiler; the practical floor is Chrome/Edge 55+, Firefox 52+, Safari 10.1+ / iOS 10.3+ (see [Browser Support](#browser-support)).
 - Older-engine polish: on those engines smooth scrolling and collapsible animations become instant, `scroll-padding-top` is ignored before Safari 14.1, and `:focus-visible` rings use the browser default. Dialogs, menus, offline caching and conversion behave the same.
