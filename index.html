@@ -50,6 +50,7 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7l-4-4L5 15l-1 5Z"/></symbol>
     <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
     <symbol id="i-focus" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m12-6h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"/></symbol>
   </svg>
 
@@ -94,9 +95,9 @@
         </article>
         <span class="conversion-bridge" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
         <article class="editor-card output-card">
-          <header class="panel-heading"><div><span class="language-tile bangla-tile" aria-hidden="true">অ</span><h3>বাংলায় আপনার কথা <span>Bangla</span></h3></div><div class="output-heading-tools"><label class="sr-only" for="font-select">আউটপুটের ফন্ট</label><select class="font-select" id="font-select" title="Output font"><option value="default">হিন্দ শিলিগুড়ি</option><option value="serif">সেরিফ বাংলা</option><option value="tiro">তিরো বাংলা</option><option value="rounded">বলু দা ২</option><option value="anek">অনেক বাংলা</option></select><span class="live-badge"><span class="status-dot"></span>LIVE</span></div></header>
+          <header class="panel-heading"><div><span class="language-tile bangla-tile" aria-hidden="true">অ</span><h3>বাংলায় আপনার লেখা <span>Bangla</span></h3></div><div class="output-heading-tools"><label class="sr-only" for="font-select">আউটপুটের ফন্ট</label><select class="font-select" id="font-select" title="Output font"><option value="default">হিন্দ শিলিগুড়ি</option><option value="serif">সেরিফ বাংলা</option><option value="tiro">তিরো বাংলা</option><option value="rounded">বলু দা ২</option><option value="anek">অনেক বাংলা</option></select><span class="live-badge"><span class="status-dot"></span>LIVE</span></div></header>
           <div class="output-scroll"><div id="bangla-output" class="bangla-output" role="region" aria-label="বাংলা আউটপুট। সংশোধন করতে শব্দে ক্লিক করুন।" tabindex="0"></div><span class="output-placeholder" id="output-placeholder" hidden>আপনার বাংলা লেখা এখানে ফুটে উঠবে...</span></div>
-          <footer class="panel-footer output-footer"><span class="output-count" id="output-counter">০ অক্ষর <span>·</span> ০ শব্দ</span><div class="output-actions"><button class="icon-button download-button" id="download-button" aria-label="Download Bangla text" title="Download" aria-haspopup="menu" aria-expanded="false" aria-controls="download-menu"><svg class="icon"><use href="#i-download"/></svg></button><button class="copy-button" id="copy-button"><svg class="icon"><use href="#i-copy"/></svg><span>কপি করুন</span><span class="copy-tooltip" role="tooltip">Copied!</span></button></div></footer>
+          <footer class="panel-footer output-footer"><span class="output-count" id="output-counter">০ অক্ষর <span>·</span> ০ শব্দ</span><div class="output-actions"><button class="icon-button download-button" id="download-button" aria-label="Download Bangla as image, PDF or text" title="Download" aria-haspopup="menu" aria-expanded="false" aria-controls="download-menu"><svg class="icon"><use href="#i-download"/></svg></button><button class="copy-button" id="copy-button"><svg class="icon"><use href="#i-copy"/></svg><span>কপি করুন</span><span class="copy-tooltip" role="tooltip">Copied!</span></button></div></footer>
         </article>
       </div>
       <div class="editor-underbar"><p><svg class="icon"><use href="#i-edit"/></svg> শব্দে ক্লিক করে বানান বদলান। <span class="underline-example">দাগ দেওয়া শব্দে</span> বিকল্প আছে।</p><span class="keyboard-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to copy</span></div> 
@@ -133,6 +134,7 @@
 
   <div id="download-menu" class="download-menu" role="menu" aria-labelledby="download-button" hidden>
     <button type="button" role="menuitem" class="download-option" id="download-png"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>ছবি <small>PNG image</small></span></button>
+    <button type="button" role="menuitem" class="download-option" id="download-pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>PDF ডকুমেন্ট <small>A4 · print &amp; share</small></span></button>
     <button type="button" role="menuitem" class="download-option" id="download-txt"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>টেক্সট ফাইল <small>.txt</small></span></button>
   </div>
 
