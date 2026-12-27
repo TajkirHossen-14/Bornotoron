@@ -108,6 +108,17 @@
     try { return new RegExp('[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*', 'gu'); }
     catch (_) { return /[\u0980-\u09ffA-Za-z0-9][\u0980-\u09ffA-Za-z0-9\u200c\u200d]*/g; }
   })();
+  // অক্ষর are the graphemes that carry a letter or a digit. Spaces, line breaks,
+  // punctuation and emoji are visible characters but not letters, so the counter
+  // leaves them out; the tooltip still reports the full visible total.
+  const letterPattern = (() => {
+    try { return new RegExp('[\\p{L}\\p{N}]', 'u'); }
+    catch (_) { return /[\u0980-\u09ffA-Za-z0-9]/; }
+  })();
+  const letterPatternAll = (() => {
+    try { return new RegExp('[\\p{L}\\p{M}\\p{N}]', 'gu'); }
+    catch (_) { return /[\u0980-\u09ffA-Za-z0-9]/g; }
+  })();
   // Flex gap needs Chrome 84 / Safari 14.1 / Firefox 63. When it is missing, a
   // .no-flex-gap class switches on margin fallbacks defined at the end of style.css.
   (function detectFlexGap() {
@@ -209,11 +220,27 @@
     $('clear-button').disabled = !input.value;
   }
   const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('bn', { granularity: 'grapheme' }) : null;
+  // One pass over the text: `letters` counts letter/digit graphemes (অক্ষর) and
+  // `visible` counts every grapheme, spaces and punctuation included.
+  function countCharacters(text) {
+    if (!segmenter) {
+      return { visible: Array.from(text).length, letters: (text.match(letterPatternAll) || []).length };
+    }
+    let visible = 0, letters = 0;
+    const parts = segmenter.segment(text);
+    for (const part of parts) {
+      visible++;
+      if (letterPattern.test(part.segment)) letters++;
+    }
+    return { visible, letters };
+  }
   function updateCounts() {
-    const count = segmenter ? Array.from(segmenter.segment(currentText)).length : Array.from(currentText).length;
+    const counts = countCharacters(currentText);
     const words = (currentText.match(wordPattern) || []).length;
     const format = n => n.toLocaleString('bn-BD');
-    $('output-counter').textContent = `${format(count)} অক্ষর · ${format(words)} শব্দ`;
+    const counter = $('output-counter');
+    counter.textContent = `${format(counts.letters)} অক্ষর · ${format(words)} শব্দ`;
+    counter.title = counts.visible === counts.letters ? '' : `স্পেস ও যতিচিহ্নসহ মোট ${format(counts.visible)}`;
   }
   function convert() {
     engine.convert(input.value, $('number-toggle').checked);
@@ -555,7 +582,7 @@
     ctx.restore();
     return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   }
-  function savePngFile(blob, name) {
+  function saveFile(blob, name) {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url; anchor.download = name;
@@ -572,14 +599,188 @@
     try {
       const blob = await createShareCardBlob();
       if (!blob) { notify('ছবি তৈরি করা যায়নি। আবার চেষ্টা করুন।'); return; }
-      savePngFile(blob, shareCardName());
+      saveFile(blob, shareCardName());
       saveHistory();
       notify('ছবি ডাউনলোড হয়েছে।');
     } catch (_) {
       notify('ছবি তৈরি করা যায়নি। আবার চেষ্টা করুন।');
     }
   }
+  // PDF document: A4 pages are drawn on a canvas and wrapped in a tiny PDF 1.4
+  // writer below. Every page is embedded as a high-resolution JPEG, so Bangla
+  // conjuncts and kar keep the exact shapes the browser shaped — no font
+  // embedding, no shaping library and no network request are needed.
+  const PDF_PAGE_WIDTH = 595.28, PDF_PAGE_HEIGHT = 841.89, PDF_MAX_PAGES = 80;
+  const banglaDigits = value => String(value).replace(/[0-9]/g, digit => BornotoronRules.digits[Number(digit)]);
+  // Wait for a webfont, but never let a slow or blocked font block the export.
+  function fontReady(font) {
+    return new Promise(resolve => {
+      let settled = false;
+      const finish = () => { if (!settled) { settled = true; resolve(); } };
+      try {
+        if (!document.fonts || typeof document.fonts.load !== 'function') { finish(); return; }
+        const loading = document.fonts.load(font);
+        if (loading && typeof loading.then === 'function') loading.then(finish, finish);
+        setTimeout(finish, 1500);
+      } catch (_) { finish(); }
+    });
+  }
+  function pdfDateLabel() {
+    try { return new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (_) { return new Date().toISOString().slice(0, 10); }
+  }
+  function asciiBytes(text) {
+    const bytes = new Uint8Array(text.length);
+    for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i) & 0xFF;
+    return bytes;
+  }
+  function jpegBytes(canvas) {
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+    const binary = atob(dataUrl.slice(dataUrl.indexOf(',') + 1));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+  function buildPdfBlob(images, width, height) {
+    const chunks = [];
+    let total = 0;
+    const write = chunk => { chunks.push(chunk); total += chunk.length; };
+    const writeText = text => write(asciiBytes(text));
+    const pad10 = value => ('0000000000' + value).slice(-10);
+    const pad2 = value => ('0' + value).slice(-2);
+    writeText('%PDF-1.4\n');
+    write(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+    const offsets = [];
+    const pageCount = images.length;
+    const infoNumber = 3 + pageCount * 3;
+    const kids = [];
+    for (let i = 0; i < pageCount; i++) kids.push((3 + i * 3) + ' 0 R');
+    const startObject = number => { offsets[number] = total; writeText(number + ' 0 obj\n'); };
+    const endObject = () => writeText('\nendobj\n');
+    startObject(1);
+    writeText('<< /Type /Catalog /Pages 2 0 R >>');
+    endObject();
+    startObject(2);
+    writeText('<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + pageCount + ' >>');
+    endObject();
+    for (let i = 0; i < pageCount; i++) {
+      const pageNumber = 3 + i * 3, contentNumber = pageNumber + 1, imageNumber = pageNumber + 2;
+      const content = 'q\n' + width + ' 0 0 ' + height + ' 0 0 cm\n/Im0 Do\nQ\n';
+      startObject(pageNumber);
+      writeText('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + width + ' ' + height + '] /Resources << /ProcSet [/PDF /ImageC] /XObject << /Im0 ' + imageNumber + ' 0 R >> >> /Contents ' + contentNumber + ' 0 R >>');
+      endObject();
+      startObject(contentNumber);
+      writeText('<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream');
+      endObject();
+      startObject(imageNumber);
+      writeText('<< /Type /XObject /Subtype /Image /Width ' + images[i].width + ' /Height ' + images[i].height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + images[i].bytes.length + ' >>\nstream\n');
+      write(images[i].bytes);
+      writeText('\nendstream');
+      endObject();
+    }
+    const now = new Date();
+    const stamp = 'D:' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) + pad2(now.getHours()) + pad2(now.getMinutes()) + pad2(now.getSeconds());
+    startObject(infoNumber);
+    writeText('<< /Producer (Bornotoron) /Creator (Bornotoron - client-side PDF export) /Title (Bornotoron) /CreationDate (' + stamp + ') >>');
+    endObject();
+    const xrefOffset = total;
+    writeText('xref\n0 ' + (infoNumber + 1) + '\n0000000000 65535 f \n');
+    for (let number = 1; number <= infoNumber; number++) writeText(pad10(offsets[number] || 0) + ' 00000 n \n');
+    writeText('trailer\n<< /Size ' + (infoNumber + 1) + ' /Root 1 0 R /Info ' + infoNumber + ' 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF\n');
+    return new Blob(chunks, { type: 'application/pdf' });
+  }
+  async function createPdfBlob() {
+    const face = FONT_OPTIONS[currentFont] || FONT_OPTIONS.default;
+    await fontReady('400 24px ' + face.family);
+    const logo = await loadCardLogo();
+    const W = 1240, H = 1754;
+    const marginX = 117;
+    const headerTop = 78;
+    const ruleY = 140;
+    const bodyTop = 190;
+    const bodySize = 24;
+    const lineHeight = 46;
+    const footerRuleY = H - 96;
+    const footerBaseline = H - 58;
+    const bodyBottom = footerRuleY - 18;
+    const maxWidth = W - marginX * 2;
+    const measure = document.createElement('canvas').getContext('2d');
+    measure.font = '400 ' + bodySize + 'px ' + face.family;
+    const lines = wrapCardText(measure, currentText.trim(), maxWidth);
+    const capacity = Math.max(1, Math.floor((bodyBottom - bodyTop) / lineHeight));
+    const maxLines = capacity * PDF_MAX_PAGES;
+    if (lines.length > maxLines) {
+      lines.length = maxLines;
+      lines[maxLines - 1] = lines[maxLines - 1].trimEnd() + '…';
+    }
+    const pages = [];
+    for (let i = 0; i < lines.length; i += capacity) pages.push(lines.slice(i, i + capacity));
+    if (!pages.length) pages.push([]);
+    const dateLabel = pdfDateLabel();
+    const images = [];
+    for (let p = 0; p < pages.length; p++) {
+      const canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+      // Header: logo, wordmark and date above a thin rule with a green accent.
+      const brandFont = "600 30px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
+      ctx.font = brandFont;
+      ctx.fillStyle = '#236340';
+      if (logo && logo.naturalWidth) {
+        const logoH = 40, logoW = Math.round(logoH * (logo.naturalWidth / logo.naturalHeight));
+        ctx.drawImage(logo, marginX, headerTop, logoW, logoH);
+        ctx.fillText('বর্ণতরণ.', marginX + logoW + 12, headerTop + 31);
+      } else {
+        ctx.fillText('বর্ণতরণ.', marginX, headerTop + 31);
+      }
+      ctx.font = '400 19px ' + face.family;
+      ctx.fillStyle = '#6b7680';
+      ctx.textAlign = 'right';
+      ctx.fillText(dateLabel, W - marginX, headerTop + 29);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#d2dadd';
+      ctx.fillRect(marginX, ruleY, maxWidth, 1.5);
+      ctx.fillStyle = '#236340';
+      ctx.fillRect(marginX, ruleY - 1, 56, 3);
+      // Body: the Bangla text, wrapped exactly like the share card.
+      ctx.font = '400 ' + bodySize + 'px ' + face.family;
+      ctx.fillStyle = '#1f2a26';
+      const pageLines = pages[p];
+      for (let i = 0; i < pageLines.length; i++) ctx.fillText(pageLines[i], marginX, bodyTop + i * lineHeight + bodySize);
+      // Footer: brand on the left, page number in Bangla digits on the right.
+      ctx.fillStyle = '#e3e9ec';
+      ctx.fillRect(marginX, footerRuleY, maxWidth, 1);
+      ctx.font = '400 18px ' + face.family;
+      ctx.fillStyle = '#6b7680';
+      ctx.fillText('বর্ণতরণ · Bornotoron', marginX, footerBaseline);
+      ctx.textAlign = 'right';
+      ctx.fillText(banglaDigits(p + 1) + ' / ' + banglaDigits(pages.length), W - marginX, footerBaseline);
+      ctx.textAlign = 'left';
+      images.push({ bytes: jpegBytes(canvas), width: W, height: H });
+    }
+    return buildPdfBlob(images, PDF_PAGE_WIDTH, PDF_PAGE_HEIGHT);
+  }
+  function pdfFileName() {
+    return `bornotoron-${new Date().toISOString().slice(0, 10)}.pdf`;
+  }
+  async function downloadPdf() {
+    cancelAnimationFrame(renderFrame); convert();
+    if (!currentText.trim()) return;
+    notify('PDF তৈরি হচ্ছে…');
+    try {
+      const blob = await createPdfBlob();
+      if (!blob) { notify('PDF তৈরি করা যায়নি। আবার চেষ্টা করুন।'); return; }
+      saveFile(blob, pdfFileName());
+      saveHistory();
+      notify('PDF ডাউনলোড হয়েছে।');
+    } catch (_) {
+      notify('PDF তৈরি করা যায়নি। আবার চেষ্টা করুন।');
+    }
+  }
   $('download-png').addEventListener('click', () => { closeDownloadMenu(true); downloadImage(); });
+  $('download-pdf').addEventListener('click', () => { closeDownloadMenu(true); downloadPdf(); });
   $('download-txt').addEventListener('click', () => { closeDownloadMenu(true); downloadTextFile(); });
 
   // Focus mode: hide the rest of the page and grow the Banglish writing card.
