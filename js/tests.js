@@ -163,6 +163,26 @@
         else target.dispatchEvent(new w.MouseEvent('mousedown', { bubbles: true }));
       };
       async function type(value) { get('banglish-input').value = value; get('banglish-input').dispatchEvent(new w.Event('input', { bubbles: true })); await pause(100); }
+      // The counter updates in the next animation frame; poll briefly instead of
+      // assuming a fixed delay. Without Intl.Segmenter the documented fallback counts
+      // letter/digit code points, so those engines get their own expected values.
+      const graphemeCounter = typeof w.Intl.Segmenter === 'function';
+      const counterValue = async expected => {
+        const deadline = Date.now() + 2000;
+        while (Date.now() < deadline) {
+          if (get('output-counter').textContent === expected) return expected;
+          await pause(30);
+        }
+        return get('output-counter').textContent;
+      };
+      const counterCheck = async (name, grapheme, codePoint, outputText) => {
+        const expected = graphemeCounter ? grapheme : codePoint;
+        if (outputText) {
+          const deadline = Date.now() + 2000;
+          while (get('bangla-output').textContent !== outputText && Date.now() < deadline) await pause(30);
+        }
+        check(name, await counterValue(expected), expected);
+      };
       check('initial sample renders', get('bangla-output').textContent, 'আমি বাংলায় লিখছি');
       check('initial input sentence', get('banglish-input').value, 'Ami banglay likhchi');
       check('Banglish panel label', d.querySelector('.panel-label').textContent, 'BANGLISH INPUT');
@@ -204,6 +224,8 @@
       check('issue tracker URL', get('github-issues').href, 'https://github.com/TajkirHossen-14/Bornotoron/issues/new');
       await type('amar bon bhalo ache');
       check('live output', get('bangla-output').textContent, 'আমার বন ভালো আছে');
+      await counterCheck('character counter counts letters only', '৯ অক্ষর · ৪ শব্দ', '১৩ অক্ষর · ৪ শব্দ');
+      check('counter tooltip shows visible total', get('output-counter').title, graphemeCounter ? 'স্পেস ও যতিচিহ্নসহ মোট ১২' : 'স্পেস ও যতিচিহ্নসহ মোট ১৬');
       check('ambiguous word underlined', !!get('bangla-output').querySelector('.ambiguous'));
       get('bangla-output').querySelector('.ambiguous').click(); await pause(50);
       check('popover opens', get('word-popover').hidden, false);
@@ -213,7 +235,9 @@
       get('remember-button').click(); await pause(200);
       check('personal saved', JSON.parse(localStorage.getItem('bornotoron.personal')).bon, 'বোন');
       await type('bon 123'); check('future personal conversion', get('bangla-output').textContent, 'বোন ১২৩');
+      await counterCheck('counter counts Bangla digits', '৫ অক্ষর · ২ শব্দ', '৬ অক্ষর · ২ শব্দ');
       get('number-toggle').click(); check('number toggle', get('bangla-output').textContent, 'বোন 123');
+      await counterCheck('counter follows Latin digits', '৫ অক্ষর · ২ শব্দ', '৬ অক্ষর · ২ শব্দ');
       get('bangla-output').querySelector('.output-word').click(); await pause(30);
       get('correction-input').value = 'বোনটি';
       get('correction-form').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
@@ -273,7 +297,12 @@
       check('desktop nav is not inert', isInert(get('navigation')), false);
       get('report-button').click(); check('report dialog opens', get('report-dialog').open);
       get('report-dialog').close();
+      await type('ami   banglay');
+      await counterCheck('spaces are not counted as letters', '৫ অক্ষর · ২ শব্দ', '১০ অক্ষর · ২ শব্দ', 'আমি   বাংলায়');
+      await type('ami. tumi!');
+      await counterCheck('punctuation is not counted as letters', '৪ অক্ষর · ২ শব্দ', '৭ অক্ষর · ২ শব্দ', 'আমি। তুমি!');
       get('clear-button').click(); check('clear output', get('bangla-output').textContent, '');
+      await counterCheck('counter resets on clear', '০ অক্ষর · ০ শব্দ', '০ অক্ষর · ০ শব্দ');
       check('empty copy disabled', get('copy-button').disabled);
       get('history-list').querySelector('button').click();
       check('history exact correction restored', get('bangla-output').textContent, 'বোনটি 123');
@@ -289,9 +318,21 @@
       w.URL.createObjectURL = value => { blob = value; return 'blob:test'; };
       w.HTMLAnchorElement.prototype.click = function () { filename = this.download; };
       get('download-button').click();
+      check('download menu offers image, PDF and text', get('download-menu').querySelectorAll('.download-option').length, 3);
       get('download-txt').click();
       check('download filename', /^bornotoron-.*\.txt$/.test(filename));
       check('download contents', (await blob.text()).replace(/^\uFEFF/, ''), 'বোনটি 123');
+      get('download-button').click();
+      get('download-pdf').click();
+      const pdfDeadline = Date.now() + 8000;
+      while (!/\.pdf$/.test(filename) && Date.now() < pdfDeadline) await pause(50);
+      check('pdf filename', /^bornotoron-.*\.pdf$/.test(filename));
+      check('pdf mime type', blob.type, 'application/pdf');
+      const pdfText = await blob.text();
+      check('pdf header', pdfText.slice(0, 8), '%PDF-1.4');
+      check('pdf has one page per rendered sheet', pdfText.indexOf('/Type /Page ') > 0 && pdfText.indexOf('/DCTDecode') > 0 && pdfText.indexOf('/MediaBox [0 0 595.28 841.89]') > 0);
+      check('pdf closes with EOF marker', /%%EOF\s*$/.test(pdfText));
+      check('download menu closed after choosing PDF', get('download-button').getAttribute('aria-expanded'), 'false');
       get('issue-details').value = 'Menu test report';
       get('issue-details').dispatchEvent(new w.Event('input', { bubbles: true }));
       const issueUrl = new w.URL(get('github-issues').href);
