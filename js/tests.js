@@ -140,9 +140,9 @@
     ['light green text / surface', '#04684c', '#fafcfd'],
     ['light button', '#ffffff', '#04684c'],
     ['light secondary text', '#59646b', '#e6ecee'],
-    ['dark accent / card', '#47be7a', '#161b22'],
+    ['dark accent / card', '#52cc9d', '#161b22'],
     ['dark secondary text', '#a7b0ba', '#161b22'],
-    ['dark button', '#47be7a', '#21262d']
+    ['dark button', '#52cc9d', '#21262d']
   ].forEach(([name, fg, bg]) => { const ratio = contrast(fg, bg); check(`WCAG AA ${name}`, ratio >= 4.5); lines.push(`${name}: ${ratio.toFixed(2)}:1`); });
 
   const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -265,7 +265,7 @@
       get('theme-toggle').click(); check('theme toggles', d.documentElement.dataset.theme, 'dark');
       check('theme saved', localStorage.getItem('bornotoron.theme'), 'dark');
       await pause(350);
-      check('requested dark accent', w.getComputedStyle(d.documentElement).getPropertyValue('--accent').trim(), '#47be7a');
+      check('requested dark accent', w.getComputedStyle(d.documentElement).getPropertyValue('--accent').trim(), '#52cc9d');
       check('dark theme shows moon', w.getComputedStyle(d.querySelector('.moon-icon')).opacity, '1');
       check('dark theme hides sun', w.getComputedStyle(d.querySelector('.sun-icon')).opacity, '0');
       for (const [selector, expected] of [['body', '13,17,23'], ['.input-card', '22,27,34'], ['.output-card', '22,27,34'], ['.copy-button', '33,38,45'], ['.feature-icon', '22,27,34']]) {
