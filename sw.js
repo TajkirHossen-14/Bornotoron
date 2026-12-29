@@ -7,7 +7,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'bornotoron-shell-';
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v6';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const FONT_CACHE_PREFIX = 'bornotoron-fonts-';
 const FONT_CACHE_NAME = FONT_CACHE_PREFIX + 'v1';
@@ -22,14 +22,16 @@ const APP_SHELL = [
   './js/dictionary.js',
   './js/transliterate.js',
   './js/main.js',
-  './Assets/Logo/Bornotoron_Logo.png',
-  './Assets/Favicon/Bornotoron-Favicon-SVG.svg',
-  './Assets/Favicon/Favicon-96x96.png',
-  './Assets/Favicon/Web_App_Manifest-192x192.png',
-  './Assets/Favicon/Web_App_Manifest-512x512.png',
-  './Assets/Favicon/Apple_Touch_Icon.png',
-  './Assets/Favicon/Favicon.ico',
-  './Assets/Favicon/site.webmanifest'
+  './Assets/Logos/Bornotoron-Logo.svg',
+  './Assets/Logos/Bornotoron-Logo.png',
+  './Assets/Icons/Bornotoron-Favicon-SVG.svg',
+  './Assets/Icons/Favicon-96x96.png',
+  './Assets/Icons/Web_App_Manifest-192x192.png',
+  './Assets/Icons/Web_App_Manifest-512x512.png',
+  './Assets/Icons/Web_App_Manifest-Maskable-512x512.png',
+  './Assets/Icons/Apple_Touch_Icon.png',
+  './Assets/Icons/Favicon.ico',
+  './Assets/Icons/site.webmanifest'
 ];
 const SHELL_PATHS = new Set(APP_SHELL.map(path => new URL(path, SCOPE_URL).pathname));
 
