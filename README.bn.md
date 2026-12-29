@@ -21,9 +21,9 @@
 
 </div>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
-## 📌 সূচিপত্র
+## 📌 সূচি
 
 - [📑 পরিচিতি](#overview)
 - [💡 কেন বর্ণতরণ?](#why-bornotoron)
@@ -43,7 +43,7 @@
 - [📜 লাইসেন্স](#license)
 - [⭐ সাপোর্ট](#support)
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="overview"></a>
 ## 📑 পরিচিতি
@@ -61,7 +61,7 @@ amar bon bhalo ache    →  আমার বন ভালো আছে
 
 এটি ফোনেটিক নিয়ম, সঙ্গে দেওয়া বানানের ডিকশনারি, হোমোফোনের স্পষ্ট বিকল্প এবং আপনার নিজের লার্নড করেকশন একত্র করে। এটি **Avro থেকে অনুপ্রাণিত একটি স্বতন্ত্র ইমপ্লিমেন্টেশন**–অফিসিয়াল Avro ইঞ্জিন বা ট্রান্সলেশন সার্ভিস নয়।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="why-bornotoron"></a>
 ## 💡 কেন বর্ণতরণ?
@@ -76,7 +76,7 @@ amar bon bhalo ache    →  আমার বন ভালো আছে
 | **ডিজাইন** | ফিক্সড থিম বা সংকুচিত কন্ট্রোল | সিলভার-ওয়াটার লাইট থিম, নিউট্রাল ডার্ক থিম, মোবাইল নেভিগেশন |
 | **সেটআপ** | কীবোর্ড বা অ্যাপ ইনস্টল করতে হয় | `index.html` খুললেই হয়–ইনস্টলেশন বা বিল্ড ধাপ নেই |
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="key-features"></a>
 ## ✨ ফিচারস
@@ -85,7 +85,7 @@ amar bon bhalo ache    →  আমার বন ভালো আছে
 
 - ⚡ **লাইভ কনভার্শন** – টাইপ করার সঙ্গে সঙ্গে আপডেট হয়; জমা দেওয়ার বোতাম নেই।
 - 📚 **৫০০০+ বানানের এন্ট্রি** – ব্যবহৃত শব্দ, ইনফ্লেকশন ও সাধারণ বাংলিশ অ্যালিয়াস; ৪৬৫০+টি সরাসরি ফোনেটিক ফলব্যাকের ফলাফল থেকে আলাদা।
-- 🔀 **৩৫টি অ্যাম্বিগুইটি গ্রুপ** – `bon → বন / বোন`, `bhor → ভর / ভোর` সহ অনেক।
+- 🔀 **৩৬টি অ্যাম্বিগুইটি গ্রুপ** – `bon → বন / বোন`, `bhor → ভর / ভোর` সহ অনেক।
 - 🧾 **১৩টি অ্যাব্রিভিয়েশন** – `Dr.` → ড. / ডা., `Md.` → মো., `Engr.` → ইঞ্জি.; পরিচিত `X.`-এর বিন্দু দাঁড়িতে (।) পরিণত হয় না।
 - ✒️ **স্মার্ট পাংচুয়েশন ও দাঁড়ি** – বাক্যের শেষের পূর্ণবিন্দু (`.`) দাঁড়িতে (`।`) বদলায়; দশমিক সংখ্যা (`123.45`) ও অ্যাব্রিভিয়েশনের বিন্দু অপরিবর্তিত থাকে।
 - 🧠 **লার্নড করেকশন** – আউটপুটের শব্দে ক্লিক করে বাংলা বানান করেক্ট করুন এবং মনে রাখবেন কি না তা বেছে নিন।
@@ -107,11 +107,11 @@ amar bon bhalo ache    →  আমার বন ভালো আছে
 - 🌗 **দুটি সম্পূর্ণ থিম** – লাইট মোডে সিলভার-গ্রে-এর ওপর বন গ্রিন; ডার্ক মোডে GitHub-অনুপ্রাণিত নিয়ার-ব্ল্যাক/স্লেট, সঙ্গে গ্রিন লেখা ও আইকন।
 - 📱 **রেসপনসিভ নেভিগেশন** – মোবাইলে মসৃণ অ্যানিমেশনসহ হ্যামবার্গার মেনুতে নিয়ম, ইতিহাস, গিটহাব ও থিম সুইচ থাকে।
 - ♿ **অ্যাক্সেসিবল কন্ট্রোল** – লেবেল, দৃশ্যমান ফোকাস, কিবোর্ড নেভিগেশন, বন্ধ মেনুর কনটেন্ট `inert`, Escape/বাইরে ক্লিক করলে মেনু বন্ধ হওয়া এবং রিডিউসড-মোশন সমর্থন।
-- 🌿 **ব্যবহারকারীর দেওয়া বাংলা লোগো** – মূল গ্রিন চিহ্নের সাদা ব্যাকগ্রাউন্ড সরিয়ে সত্যিকারের স্বচ্ছ PNG; নেভবার ও ফেভিকনের জন্য। সঙ্গে একটি স্বয়ংসম্পূর্ণ **১৫০০ × ৫০০ (৩:১) SVG ব্যানার**।
+- 🌿 **ব্যবহারকারীর দেওয়া বাংলা লোগো** – নেভবারের জন্য পুনর্নির্মিত সত্যিকারের ভেক্টর SVG ব্র্যান্ড চিহ্ন, PNG/PDF এক্সপোর্টের জন্য ব্যবহারকারীর আর্টওয়ার্কের স্বচ্ছ PNG এবং মিলে যাওয়া ভেক্টর ফেভিকন। সঙ্গে **৩:১ PNG ব্র্যান্ড ব্যানার** (২০০০ × ৬৬৬)।
 - 🪡 **আলপনা-প্রেরিত হালকা টেক্সচার** – রাস্টার ছবি নয়, SVG প্যাটার্ন।
 - 🐛 **ইস্যু রিপোর্টিং** – রিপোর্ট কপি/ডাউনলোড করুন অথবা GitHub-এ প্রি-ফিলড করে খুলুন; এডিটরের লেখা ও ইতিহাস বাদ থাকে।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="built-with"></a>
 ## 🛠️ টেক স্ট্যাক
@@ -128,12 +128,12 @@ amar bon bhalo ache    →  আমার বন ভালো আছে
 | **এক্সপোর্ট** | Clipboard API, Blob, অবজেক্ট URL, ক্যানভাস শেয়ার কার্ড, বিল্ট-ইন PDF 1.4 রাইটার |
 | **মোশন** | CSS ট্রানজিশন/কীফ্রেম ও Intersection Observer |
 | **টাইপোগ্রাফি** | ঐচ্ছিক Google Fonts: Inter ও Hind Siliguri |
-| **ব্র্যান্ড অ্যাসেট** | স্বচ্ছ PNG লোগো/ফেভিকন; SVG ব্যানার ও UI আইকন |
+| **ব্র্যান্ড অ্যাসেট** | স্বচ্ছ ভেক্টর/PNG লোগো, ভেক্টর ফেভিকন ও অ্যাপ আইকন, PNG ব্যানার |
 | **টেস্টিং** | ফ্রেমওয়ার্ক-মুক্ত ব্রাউজার রিগ্রেশন রানার |
 
 **React, Vue, Tailwind, Bootstrap, npm, বান্ডলার, ব্যাকএন্ড, ডেটাবেস, API কী বা অ্যানালিটিকস নেই।**
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="theming"></a>
 ## 🌗 থিমিং ও ব্র্যান্ড
@@ -145,10 +145,10 @@ amar bon bhalo ache    →  আমার বন ভালো আছে
 | **পেজ ব্যাকগ্রাউন্ড** | `#EDF0F2` – ঠান্ডা সিলভার-ওয়াটার | `#0D1117` – GitHub-অনুপ্রাণিত নিয়ার-ব্ল্যাক |
 | **সারফেস** | `#FAFCFD` | `#161B22` |
 | **আউটপুট / সেকেন্ডারি সারফেস** | `#E6ECEE` | `#161B22` |
-| **প্রাইমারি অ্যাকসেন্ট** | **`#236340`** | **`#47BE7A`** |
+| **প্রাইমারি অ্যাকসেন্ট** | **`#04684c`** | **`#52CC9D`** |
 | **টেক্সট** | `#202629` | `#E6EDF3` |
 | **মিউটেড টেক্সট** | `#59646B` | `#A7B0BA` |
-| **প্রাইমারি বোতামের ফিল** | `#236340` | `#21262D` |
+| **প্রাইমারি বোতামের ফিল** | `#04684c` | `#21262D` |
 
 ডার্ক মোডের কার্ড, ডায়ালগ, হোভার ফিল ও বোতামের ব্যাকগ্রাউন্ডে গ্রিন-টিন্টেড সারফেস নয়–**GitHub-অনুপ্রাণিত নিয়ার-ব্ল্যাক ও স্লেট** ব্যবহার করা হয়। গ্রিন রং থাকে লেখায়, আইকনে ও ছোট ইন্টারঅ্যাকশন ইন্ডিকেটরে।
 
@@ -157,15 +157,15 @@ amar bon bhalo ache    →  আমার বন ভালো আছে
 ### ব্র্যান্ড ফাইল
 
 - **ব্যানার:** [`Assets/Banner/Bornotoron-Banner.png`](Assets/Banner/Bornotoron-Banner.png)।
-- **লোগো:** [`Assets/Logo/Bornotoron_Logo.png`](Assets/Logo/Bornotoron_Logo.png) – ব্যবহারকারীর মূল আর্টওয়ার্ক থেকে তৈরি, ব্যাকগ্রাউন্ড-রিমুভড PNG।
-- **ফেভিকন:** [`Assets/Favicon/Bornotoron-Favicon-SVG.svg`](Assets/Favicon/Bornotoron-Favicon-SVG.svg) – প্রধান SVG ফেভিকন (স্বয়ংসম্পূর্ণ, এমবেড করা PNG আর্টওয়ার্কসহ); সঙ্গে `Favicon.ico`, `Favicon-96x96.png`, `Apple_Touch_Icon.png`, `Web_App_Manifest-192x192.png`, `Web_App_Manifest-512x512.png` ও `site.webmanifest` থাকছে যাতে বিভিন্ন প্ল্যাটফর্মে সম্পূর্ণ সমর্থন মেলে।
+- **লোগো:** [`Assets/Logos/Bornotoron-Logo.svg`](Assets/Logos/Bornotoron-Logo.svg) – নতুন লোগো থেকে তৈরি সত্যিকারের ভেক্টর SVG, যা হেডারে ব্র্যান্ড লোগো হিসেবে ব্যবহৃত হয়; সঙ্গে ব্যবহারকারীর দেওয়া ব্যাকগ্রাউন্ড-রিমুভড [`Assets/Logos/Bornotoron-Logo.png`](Assets/Logos/Bornotoron-Logo.png), যা PNG/PDF এক্সপোর্ট ও শেয়ার কার্ডে ব্যবহৃত হয়।
+- **ফেভিকন:** [`Assets/Icons/Bornotoron-Favicon-SVG.svg`](Assets/Icons/Bornotoron-Favicon-SVG.svg) – প্রধান ভেক্টর SVG ফেভিকন (স্বয়ংসম্পূর্ণ, কোনো এমবেড করা রাস্টার ছবি নেই), নতুন লোগোকে সাদা গোলাকার টাইলে বসিয়ে তৈরি; সঙ্গে `Favicon.ico`, `Favicon-96x96.png`, `Apple_Touch_Icon.png`, `Web_App_Manifest-192x192.png`, `Web_App_Manifest-512x512.png`, `Web_App_Manifest-Maskable-512x512.png` ও `site.webmanifest` থাকছে যাতে বিভিন্ন প্ল্যাটফর্মে সম্পূর্ণ সমর্থন মেলে।
 - **প্যাটার্ন:** `style.css`-এ টাইলেবল SVG data URI।
 
-হেডারের লোগোর ফ্রেম **৪১px** (মোবাইলে ৩০px), যা ২৮px-এর বাংলা ওয়ার্ডমার্কের সঙ্গে ভারসাম্য রাখে। এর কনটেইনারে **সাদা ফিল নেই**, এবং PNG-এ সত্যিকারের আলফা স্বচ্ছতা আছে–ভেতরের ত্রিকোণাকার কাটআউটসহ। CSS চিহ্নটি নতুন করে আঁকে না। স্থির ফেভিকন ফাইলে মূল আর্টওয়ার্কের স্বচ্ছ বাইরের মার্জিন রাখা হয়।
+হেডারের লোগোর ফ্রেম **৩৬px** (মোবাইলে ২৮px), যা ২৮px-এর বাংলা ওয়ার্ডমার্কের সঙ্গে ভারসাম্য রাখে। এর কনটেইনারে **সাদা ফিল নেই**, এবং লোগোর PNG ও SVG দুটিতেই সত্যিকারের আলফা স্বচ্ছতা আছে–ভেতরের ত্রিকোণাকার কাটআউটসহ। CSS চিহ্নটি নতুন করে আঁকে না। ফেভিকন ভ্যারিয়েন্টগুলোতে একই ভেক্টর চিহ্ন সাদা টাইলে বসানো হয়।
 
-SVG ব্যানারটি (`Assets/Banner/Bornotoron_Banner.svg`, `tests.html`-এ দেখানো) এডিটেবল টাইপোগ্রাফিক ভেক্টর অলংকরণ – এতে কোনো এমবেড করা রাস্টার ছবি বা এক্সটার্নাল অ্যাসেট রিকোয়েস্ট নেই। লেখায় সিস্টেম ফন্টের ফলব্যাক ব্যবহার করা হয়, তাই লেটারফর্ম ভিউয়ারের অনুযায়ী বদলাতে পারে। অ্যাপ্লিকেশন রানটাইমে README-এর ব্যানার লোড করে না।
+৩:১ ব্যানারটি (`Assets/Banner/Bornotoron-Banner.png`) দুই README ও রিগ্রেশন রানারে (`tests.html`) ব্যবহৃত; অ্যাপ্লিকেশন রানটাইমে এটি লোড করে না।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="getting-started"></a>
 ## 🚀 শুরু করা
@@ -207,7 +207,7 @@ python3 -m http.server 8000
 
 ### যা যাচাই করা হয়েছে
 
-- সম্পূর্ণ রিগ্রেশন স্যুট **Chromium ও Firefox-এ হুবহু একই ফল** দেয় (পাস ও ফেলের সংখ্যা একই)।
+- সম্পূর্ণ রিগ্রেশন স্যুট **Chromium ও Firefox-এ একই রকম ফল** দেয় (ডার্ক মোডে সাবপিক্সেল অপাসিটির কারণে Firefox-এ সর্বোচ্চ একটি অ্যাসার্টন ভিন্ন হতে পারে)।
 - একই UI স্যুট আবার চালানো হয় পেজ থেকে `PointerEvent`, `inert`, `HTMLDialogElement.showModal/close`, `Element.replaceChildren`, `Intl.Segmenter`, `Array.prototype.flatMap` ও `Object.hasOwn` স্ক্রিপ্ট চলার আগেই মুছে দিয়ে। প্রতিটি ডায়ালগ, মেনু, পয়েন্টার ও PWA চেক তখনও পাস করে – অর্থাৎ ফলব্যাক পথগুলো শুধু লেখা নয়, পরীক্ষিত।
 - শিপ করা স্ক্রিপ্টে ES2018+ সিনট্যাক্স নেই: `?.`, `??`, অবজেক্ট/অ্যারে স্প্রেড, `flatMap`, `\p{…}` রেজেক্স লিটারেল বা লুকবিহাইন্ড নেই; `Object.hasOwn`, `replaceChildren`, `replaceAll` বা `matchAll` কলও নেই। `\p{…}` তৈরি হয় `try/catch`-এর ভেতরে `new RegExp` দিয়ে, সঙ্গে বাংলা/ল্যাটিন রেঞ্জের ফলব্যাক।
 - iOS 12–14, Safari 14 বা পুরোনো Edge চালিত আসল ডিভাইস এই পরিবেশে **পাওয়া যায়নি**; সেগুলো ম্যানুয়াল চেকের জন্য সুপারিশ করা রইল (দেখুন [রেকমেন্ডেড ডেভেলপমেন্ট](#roadmap))।
@@ -244,7 +244,7 @@ python3 -m http.server 8000
 - `:focus-visible` রিং ব্রাউজারের ডিফল্ট আউটলাইনে নেমে আসে।
 - IE11 ও অনুরূপ ES5-ওনলি ইঞ্জিন সমর্থিত নয়।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="project-structure"></a>
 ## 📁 প্রজেক্ট স্ট্রাকচার
@@ -267,8 +267,8 @@ Bornotoron/
 │
 ├── Assets/
 │   ├── Banner/             # Brand banners (PNG & SVG)
-│   ├── Favicon/            # Brand favicons & touch icons
-│   └── Logo/               # Transparent brand logos
+│   ├── Icons/              # Brand favicon, PWA & touch icons
+│   └── Logos/              # Transparent vector & PNG brand logos
 │
 ├── tests.html
 │
@@ -279,7 +279,7 @@ Bornotoron/
 
 অপ্রয়োজনীয় কুইক-স্টার্ট/শুধু অ্যাসেটের README ফাইল এবং সাময়িক ডার্ক-মোড/নেভিগেশন প্রিভিউ সহায়ক ফাইল সরানো হয়েছে। অ্যাপ শুধু ওপরের তালিকাভুক্ত অ্যাসেটই লোড করে; বিকল্প/ডুপ্লিকেট ব্র্যান্ড ফাইল (`Bornotoron_Banner_2.svg`, `Bornotoron_Banner_3.png`, এবং লোগোর হুবহু কপি `Bornotoron_Favicon.png`) সরিয়ে দেওয়া হয়েছে, তাই `Assets/`-এর প্রতিটি ফাইলই রানটাইমে বা README ও টেস্ট ব্যানারে সত্যিই ব্যবহৃত হয়।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="engine"></a>
 ## 🧠 ইঞ্জিন যেভাবে কাজ করে
@@ -338,7 +338,7 @@ engine.setPersonal({ bon: 'বোন' }); // Replace preferences and clear cache
 - **MediaQueryList** – থিম ও নেভিগেশন সিস্টেম/ভিউপোর্ট পরিবর্তনের সাড়া দেয়।
 - **WCAG রিলেটিভ লুমিনেন্স** – দৃশ্যমান অনুমান নয়, সংখ্যার মাধ্যমে কনট্রাস্ট ভেরিফিকেশন।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="phonetic-reference"></a>
 ## ⌨️ ফোনেটিক কুইক রেফারেন্স
@@ -367,7 +367,7 @@ engine.setPersonal({ bon: 'বোন' }); // Replace preferences and clear cache
 
 আউটপুটের যেকোনো শব্দে ক্লিক করে করেক্ট করুন। আউটপুট ডিফল্টভাবে রিড-ওনলি; ওয়ার্ড-লেভেল এডিটিং সাজেশন পপওভারে হয়।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="local-storage"></a>
 ## 💾 গোপনীয়তা ও লোকাল স্টোরেজ
@@ -393,7 +393,7 @@ engine.setPersonal({ bon: 'বোন' }); // Replace preferences and clear cache
 
 **এক্সটার্নাল রিসোর্স:** অ্যাপ্লিকেশন ঐচ্ছিকভাবে `fonts.googleapis.com` ও `fonts.gstatic.com` থেকে Google Fonts নেয়। README-এর ব্যাজ আলাদাভাবে Shields.io ব্যবহার করে; এগুলো অ্যাপ্লিকেশনের অংশ নয়। README-এর ডিভাইডার গ্রাফিক আলাদাভাবে capsule-render.vercel.app ব্যবহার করে; অ্যাপ্লিকেশন এগুলো লোড করে না। ফন্টের অনুরোধে আপনার এডিটরের লেখা যায় না।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="tests"></a>
 ## 🧪 টেস্ট ও অ্যাক্সেসিবিলিটি
@@ -408,7 +408,7 @@ engine.setPersonal({ bon: 'বোন' }); // Replace preferences and clear cache
 - বাস্তব UI টাইপিং, শব্দের বাছাই, লার্নড বানান, ইতিহাস, গাইড ট্যাব, কপির অবস্থা, ডাউনলোডের কনটেন্ট ও রিলোড পার্সিস্টেন্স।
 - ডাউনলোড মেনুতে ছবি, PDF ও টেক্সট অপশন; PDF ব্লবে `%PDF-1.4` হেডার, `application/pdf` টাইপ, A4 MediaBox, এমবেডেড পেজ ইমেজ (`/DCTDecode`) ও `%%EOF` টার্মিনেটর যাচাই।
 - নির্দিষ্ট লাইট অ্যাকসেন্ট, GitHub-dark কার্ড/বোতামের রং, থিম আইকন, ফুটার/টাইটেলের কনটেন্ট।
-- PNG-এর আলফা: বাইরের ব্যাকগ্রাউন্ড ও ভেতরের কাটআউট স্বচ্ছ, মূল আর্টওয়ার্ক অক্ষুণ্ণ, সাদা লোগো টাইল নেই এবং সংশোধিত ইন্টারফেস কপি।
+- PNG ও SVG লোগোর আলফা ও গ্রিন চিহ্ন, ভেক্টর ফেভিকন (স্বচ্ছ কোণাসহ সাদা গোলাকার টাইল), হেডারে সাদা লোগো টাইল না থাকা এবং সংশোধিত ইন্টারফেস কপি।
 - ডেস্কটপ, মোবাইল ও ইনপুট রিসাইজ করার পর অ্যারোর দুই পাশের ক্লিয়ারেন্স; নতুন ডিফল্ট বাক্য।
 - হ্যামবার্গার খোলা/বন্ধ, বন্ধ কনটেন্ট `inert`, মেনুর ভেতরের থিম সুইচ, Escape-এ ফোকাস রিস্টোরেশন, বাইরে প্রেস, লিংক বাছাই ও ডেস্কটপ ব্রেকপয়েন্টে ফিরে আসা।
 - ইস্যু ডায়ালগের কপি/ডাউনলোড ও GitHub প্রি-ফিল্ড, এডিটরের লেখা বা ইতিহাস ফাঁস ছাড়াই।
@@ -425,14 +425,14 @@ engine.setPersonal({ bon: 'বোন' }); // Replace preferences and clear cache
 
 | জোড়া | কনট্রাস্ট |
 |---|:---:|
-| `#236340` / সিলভার ব্যাকগ্রাউন্ড | **৬.২৬:১** |
-| `#236340` / আউটপুট প্যানেল | **৬.০১:১** |
-| `#236340` / লাইট সারফেস | **৬.৯৬:১** |
-| সাদা / প্রাইমারি গ্রিন বোতাম | **৭.১৭:১** |
+| `#04684c` / সিলভার ব্যাকগ্রাউন্ড | **৫.৯৪:১** |
+| `#04684c` / আউটপুট প্যানেল | **৫.৭০:১** |
+| `#04684c` / লাইট সারফেস | **৬.৬১:১** |
+| সাদা / প্রাইমারি গ্রিন বোতাম | **৬.৮০:১** |
 | লাইট মিউটেড টেক্সট / আউটপুট প্যানেল | **৫.০৯:১** |
-| ডার্ক অ্যাকসেন্ট / ডার্ক কার্ড | **৭.৩৪:১** |
+| ডার্ক অ্যাকসেন্ট / ডার্ক কার্ড | **৮.৬৪:১** |
 | ডার্ক মিউটেড টেক্সট / ডার্ক কার্ড | **৭.৮৮:১** |
-| ডার্ক অ্যাকসেন্ট / নিউট্রাল বোতাম | **৬.৪৬:১** |
+| ডার্ক অ্যাকসেন্ট / নিউট্রাল বোতাম | **৭.৬০:১** |
 
 তালিকাভুক্ত সব জোড়া নরমাল টেক্সটের জন্য WCAG AA মান পূরণ করে। এটি কোনো থার্ড-পার্টি অ্যাক্সেসিবিলিটি সার্টিফিকেশনের দাবি নয়।
 
@@ -453,15 +453,16 @@ engine.setPersonal({ bon: 'বোন' }); // Replace preferences and clear cache
 | `/tests.html` | রিগ্রেশন স্যুট ও ব্যানার প্রিভিউ |
 | `/sw.js` | সার্ভিস ওয়ার্কার ও অফলাইন অ্যাপ শেল ক্যাশ |
 | `/Assets/Banner/Bornotoron-Banner.png` | স্ট্যান্ডঅ্যালোন ৩:১ PNG ব্যানার |
-| `/Assets/Banner/Bornotoron_Banner.svg` | এডিটেবল ১৫০০×৫০০ SVG ব্যানার (`tests.html`-এ ব্যবহৃত) |
-| `/Assets/Logo/Bornotoron_Logo.png` | স্বচ্ছ ব্র্যান্ড লোগো |
-| `/Assets/Favicon/Bornotoron-Favicon-SVG.svg` | প্রধান SVG ফেভিকন (এমবেড করা PNG আর্টওয়ার্ক) |
-| `/Assets/Favicon/Favicon.ico` | লেগাসি ব্রাউজারের ফেভিকন (১৬×১৬, ৩২×৩২, ৪৮×৪৮) |
-| `/Assets/Favicon/Favicon-96x96.png` | Android/Chrome ফেভিকন |
-| `/Assets/Favicon/Apple_Touch_Icon.png` | iOS হোম স্ক্রিন আইকন (১৮০×১৮০) |
-| `/Assets/Favicon/Web_App_Manifest-192x192.png` | PWA আইকন (১৯২×১৯২) |
-| `/Assets/Favicon/Web_App_Manifest-512x512.png` | PWA আইকন (৫১২×৫১২) |
-| `/Assets/Favicon/site.webmanifest` | PWA ম্যানিফেস্ট |
+| `/Assets/Logos/Bornotoron-Logo.svg` | স্বচ্ছ ভেক্টর ব্র্যান্ড লোগো (হেডার) |
+| `/Assets/Logos/Bornotoron-Logo.png` | স্বচ্ছ PNG ব্র্যান্ড আর্টওয়ার্ক (PNG/PDF এক্সপোর্ট) |
+| `/Assets/Icons/Bornotoron-Favicon-SVG.svg` | প্রধান ভেক্টর SVG ফেভিকন (এমবেড করা রাস্টার নেই) |
+| `/Assets/Icons/Favicon.ico` | লেগাসি ব্রাউজারের ফেভিকন (১৬×১৬, ৩২×৩২, ৪৮×৪৮) |
+| `/Assets/Icons/Favicon-96x96.png` | Android/Chrome ফেভিকন |
+| `/Assets/Icons/Apple_Touch_Icon.png` | iOS হোম স্ক্রিন আইকন (১৮০×১৮০) |
+| `/Assets/Icons/Web_App_Manifest-192x192.png` | PWA আইকন (১৯২×১৯২) |
+| `/Assets/Icons/Web_App_Manifest-512x512.png` | PWA আইকন (৫১২×৫১২) |
+| `/Assets/Icons/Web_App_Manifest-Maskable-512x512.png` | Android অ্যাডাপটিভ মাস্কেবল আইকন (৫১২×৫১২) |
+| `/Assets/Icons/site.webmanifest` | PWA ম্যানিফেস্ট |
 
 Privacy, About ও Report an Issue ইন-পেজ ডায়ালগ। নেভবার, মোবাইল মেনু, ফুটার ও About-এর GitHub লিংক নতুন ট্যাবে আসল রিপোজিটরি খোলে, `noopener noreferrer` সহ। রিপোর্ট ডায়ালগ রিপোর্ট কপি বা ডাউনলোড করতে পারে এবং URL দৈর্ঘ্য অনুমোদন করলে GitHub-এর নতুন-ইস্যু পেজ প্রি-ফিল্ড করতে পারে। এডিটরের লেখা ও ইতিহাস যোগ হয় না। চূড়ান্ত সাবমিশন GitHub-এ হয়–অ্যাপ্লিকেশনের ভেতর চুপচাপ নয়।
 
@@ -481,9 +482,9 @@ Privacy, About ও Report an Issue ইন-পেজ ডায়ালগ। ন
 | **Netlify** | বিল্ড কমান্ড নেই; পাবলিশ ডিরেক্টরি `.` |
 | **GitHub Pages** | ডিপ্লয়মেন্ট ব্রাঞ্চ, সোর্স `/ (root)` |
 
-রিলেটিভ পাথ রিপোজিটরির সাবডিরেক্টরিতেও কাজ করে। রিরাইট নিয়ম লাগে না। অ্যাপ্লিকেশনের জন্য `index.html`, `style.css`, `sw.js`, চারটি প্রধান JavaScript ফাইল এবং `Assets/Logo/` ও `Assets/Favicon/`-এর PNG/আইকন অ্যাসেট ও `site.webmanifest` লাগে। রিগ্রেশন রানার (`tests.html` ও `js/tests.js`) প্রোডাকশন আপলোড থেকে বাদ দেওয়া যায়।
+রিলেটিভ পাথ রিপোজিটরির সাবডিরেক্টরিতেও কাজ করে। রিরাইট নিয়ম লাগে না। অ্যাপ্লিকেশনের জন্য `index.html`, `style.css`, `sw.js`, চারটি প্রধান JavaScript ফাইল এবং `Assets/Logos/` ও `Assets/Icons/`-এর PNG/আইকন অ্যাসেট ও `site.webmanifest` লাগে। রিগ্রেশন রানার (`tests.html` ও `js/tests.js`) প্রোডাকশন আপলোড থেকে বাদ দেওয়া যায়।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="roadmap"></a>
 ## 🗺️ জানা লিমিট ও নেক্সট স্টেপ
@@ -509,7 +510,7 @@ Privacy, About ও Report an Issue ইন-পেজ ডায়ালগ। ন
 5. প্রয়োজনে ভার্সনড লার্নড-ডিকশনারি ইমপোর্ট/এক্সপোর্ট ও স্টোরেজ মাইগ্রেশন যোগ করা।
 6. প্রথম অনলাইন ভিজিট ছাড়াই নিশ্চিত অফলাইন টাইপোগ্রাফি চাইলে লাইসেন্সড লোকাল ফন্ট বিবেচনা করা; সার্ভিস ওয়ার্কার প্রথম লোডের পর অ্যাপ শেল ও ওয়েবফন্ট আগেই ক্যাশ করে।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="contributing"></a>
 ## 🤝🏼 কনট্রিবিউটিং
@@ -524,14 +525,14 @@ Privacy, About ও Report an Issue ইন-পেজ ডায়ালগ। ন
 
 প্যাচ প্রস্তাব করতে [রিপোজিটরি](https://github.com/TajkirHossen-14/Bornotoron) দেখুন, অথবা রিপ্রোডাকশন স্টেপসহ [ইস্যু খুলুন](https://github.com/TajkirHossen-14/Bornotoron/issues/new)। ফুটারের **Report an Issue** ডায়ালগ লোকাল রিপোর্ট ডাউনলোডও দেয়; অ্যাপ্লিকেশন নিজে আপনার ডেটা আপলোড করে না।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="license"></a>
 ## 📜 লাইসেন্স
 
 এই প্রকল্প [MIT License](LICENSE)-এর অধীনে প্রকাশিত।
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="support"></a>
 ## ⭐ সাপোর্ট
