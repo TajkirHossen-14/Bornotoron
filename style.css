@@ -7,17 +7,17 @@
   --sage-deep: #dce3e6;
   --text: #202629;
   --muted: #59646b;
-  --accent: #236340;
-  --accent-text: #236340;
-  --hover: #194d30;
+  --accent: #04684c;
+  --accent-text: #04684c;
+  --hover: #035139;
   --on-accent: #ffffff;
   --line: #d2dadd;
   --subtle-line: #dce3e6;
-  --action-bg: #236340;
-  --action-hover: #194d30;
-  --control-track: #236340;
+  --action-bg: #04684c;
+  --action-hover: #035139;
+  --control-track: #04684c;
   --control-knob: #ffffff;
-  --focus-ring: rgba(35, 99, 64, .09);
+  --focus-ring: rgba(4, 104, 76, .09);
   --header: rgba(237, 240, 242, .92);
   --shadow: 0 8px 30px rgba(36, 49, 59, .06);
   --popover-shadow: 0 16px 50px rgba(26, 36, 44, .16);
@@ -258,8 +258,8 @@ p {
   position: relative;
   display: flex;
   flex-shrink: 0;
-  width: 41px;
-  height: 41px;
+  width: 36px;
+  height: 36px;
   align-items: center;
   justify-content: center;
   overflow: visible;
@@ -1996,8 +1996,8 @@ html.focus-mode .panel-footer {
   }
 
   .brand-mark {
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
   }
 
   .menu-toggle {
