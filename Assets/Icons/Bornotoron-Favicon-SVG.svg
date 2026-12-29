@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500" width="500" height="500" role="img" aria-labelledby="fv-logo-title fv-logo-desc">
+  <title id="fv-logo-title">বর্ণতরণ ফেভিকন</title>
+  <desc id="fv-logo-desc">The Bornotoron ব mark in forest green on a white rounded tile.</desc>
+  <rect width="500" height="500" rx="125" fill="#FFFFFF"/>
+  <g transform="translate(49.68 37.04) scale(0.32)">
+
+  <defs>
+    <!-- Base colours -->
+    <linearGradient id="fv-bar" gradientUnits="userSpaceOnUse" x1="593.8" y1="102.6" x2="603.1" y2="249.3">
+      <stop offset="0" stop-color="#09875D"/>
+      <stop offset="1" stop-color="#036248"/>
+    </linearGradient>
+    <linearGradient id="fv-stem" gradientUnits="userSpaceOnUse" x1="766.7" y1="0" x2="928.4" y2="0">
+      <stop offset="0" stop-color="#056047"/>
+      <stop offset=".7" stop-color="#04694D"/>
+      <stop offset="1" stop-color="#03674C"/>
+    </linearGradient>
+    <linearGradient id="fv-diag1" gradientUnits="userSpaceOnUse" x1="322.8" y1="219.6" x2="539.1" y2="613">
+      <stop offset="0" stop-color="#65D6A6"/>
+      <stop offset="1" stop-color="#49C698"/>
+    </linearGradient>
+    <linearGradient id="fv-diag2" gradientUnits="userSpaceOnUse" x1="885" y1="613.6" x2="822.2" y2="1173.5">
+      <stop offset="0" stop-color="#65DBA7"/>
+      <stop offset="1" stop-color="#49C599"/>
+    </linearGradient>
+    <!-- Soft shadows: upper diagonal on the lower one -->
+    <linearGradient id="fv-shadow-diag1" gradientUnits="userSpaceOnUse" x1="500" y1="607.8" x2="708" y2="972.7">
+      <stop offset="0" stop-color="#046A4E" stop-opacity="0.95"/>
+      <stop offset="0.0556" stop-color="#046A4E" stop-opacity="0.743"/>
+      <stop offset="0.1111" stop-color="#046A4E" stop-opacity="0.581"/>
+      <stop offset="0.1667" stop-color="#046A4E" stop-opacity="0.455"/>
+      <stop offset="0.2222" stop-color="#046A4E" stop-opacity="0.356"/>
+      <stop offset="0.2778" stop-color="#046A4E" stop-opacity="0.278"/>
+      <stop offset="0.3333" stop-color="#046A4E" stop-opacity="0.218"/>
+      <stop offset="0.3889" stop-color="#046A4E" stop-opacity="0.17"/>
+      <stop offset="0.4444" stop-color="#046A4E" stop-opacity="0.133"/>
+      <stop offset="0.5" stop-color="#046A4E" stop-opacity="0.104"/>
+      <stop offset="0.5556" stop-color="#046A4E" stop-opacity="0.081"/>
+      <stop offset="0.6111" stop-color="#046A4E" stop-opacity="0.064"/>
+      <stop offset="0.6667" stop-color="#046A4E" stop-opacity="0.05"/>
+      <stop offset="0.7222" stop-color="#046A4E" stop-opacity="0.039"/>
+      <stop offset="0.7778" stop-color="#046A4E" stop-opacity="0.031"/>
+      <stop offset="0.8333" stop-color="#046A4E" stop-opacity="0.024"/>
+      <stop offset="0.8889" stop-color="#046A4E" stop-opacity="0.019"/>
+      <stop offset="0.9444" stop-color="#046A4E" stop-opacity="0.015"/>
+      <stop offset="1" stop-color="#046A4E" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Stem on the upper diagonal -->
+    <linearGradient id="fv-shadow-stem" gradientUnits="userSpaceOnUse" x1="766.7" y1="280" x2="619.6" y2="309.4">
+      <stop offset="0" stop-color="#046A4E" stop-opacity="0.32"/>
+      <stop offset="0.0769" stop-color="#046A4E" stop-opacity="0.24"/>
+      <stop offset="0.1538" stop-color="#046A4E" stop-opacity="0.18"/>
+      <stop offset="0.2308" stop-color="#046A4E" stop-opacity="0.135"/>
+      <stop offset="0.3077" stop-color="#046A4E" stop-opacity="0.101"/>
+      <stop offset="0.3846" stop-color="#046A4E" stop-opacity="0.076"/>
+      <stop offset="0.4615" stop-color="#046A4E" stop-opacity="0.057"/>
+      <stop offset="0.5385" stop-color="#046A4E" stop-opacity="0.042"/>
+      <stop offset="0.6154" stop-color="#046A4E" stop-opacity="0.032"/>
+      <stop offset="0.6923" stop-color="#046A4E" stop-opacity="0.024"/>
+      <stop offset="0.7692" stop-color="#046A4E" stop-opacity="0.018"/>
+      <stop offset="0.8462" stop-color="#046A4E" stop-opacity="0.013"/>
+      <stop offset="0.9231" stop-color="#046A4E" stop-opacity="0.01"/>
+      <stop offset="1" stop-color="#046A4E" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Bar on the upper diagonal -->
+    <linearGradient id="fv-shadow-bar" gradientUnits="userSpaceOnUse" x1="0" y1="276.5" x2="0" y2="376.5">
+      <stop offset="0" stop-color="#046A4E" stop-opacity="0.08"/>
+      <stop offset="0.1" stop-color="#046A4E" stop-opacity="0.06"/>
+      <stop offset="0.2" stop-color="#046A4E" stop-opacity="0.045"/>
+      <stop offset="0.3" stop-color="#046A4E" stop-opacity="0.034"/>
+      <stop offset="0.4" stop-color="#046A4E" stop-opacity="0.026"/>
+      <stop offset="0.5" stop-color="#046A4E" stop-opacity="0.019"/>
+      <stop offset="0.6" stop-color="#046A4E" stop-opacity="0.014"/>
+      <stop offset="0.7" stop-color="#046A4E" stop-opacity="0.011"/>
+      <stop offset="0.8" stop-color="#046A4E" stop-opacity="0.008"/>
+      <stop offset="0.9" stop-color="#046A4E" stop-opacity="0.006"/>
+      <stop offset="1" stop-color="#046A4E" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Lower diagonal on the stem -->
+    <linearGradient id="fv-shadow-diag2" gradientUnits="userSpaceOnUse" x1="860" y1="918.3" x2="1047.2" y2="634.7">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.18"/>
+      <stop offset="0.0714" stop-color="#000000" stop-opacity="0.135"/>
+      <stop offset="0.1429" stop-color="#000000" stop-opacity="0.102"/>
+      <stop offset="0.2143" stop-color="#000000" stop-opacity="0.076"/>
+      <stop offset="0.2857" stop-color="#000000" stop-opacity="0.057"/>
+      <stop offset="0.3571" stop-color="#000000" stop-opacity="0.043"/>
+      <stop offset="0.4286" stop-color="#000000" stop-opacity="0.032"/>
+      <stop offset="0.5" stop-color="#000000" stop-opacity="0.024"/>
+      <stop offset="0.5714" stop-color="#000000" stop-opacity="0.018"/>
+      <stop offset="0.6429" stop-color="#000000" stop-opacity="0.014"/>
+      <stop offset="0.7143" stop-color="#000000" stop-opacity="0.01"/>
+      <stop offset="0.7857" stop-color="#000000" stop-opacity="0.008"/>
+      <stop offset="0.8571" stop-color="#000000" stop-opacity="0.006"/>
+      <stop offset="0.9286" stop-color="#000000" stop-opacity="0.004"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Shapes -->
+    <path id="fv-upper" d="M213.4 591.4 811.4 250.9A78 78 0 0 1 888.6 386.5L290.6 727A78 78 0 0 1 213.4 591.4Z"/>
+    <path id="fv-lower" d="M300 547.9 860 918.3C985.1 1001.1 1009.4 1031.2 1010.2 1031.9A96 96 0 0 1 889.3 1180.9C871.9 1167.5 620.5 951 300 739.4L268 718Z"/>
+    <clipPath id="fv-stem-clip"><rect x="760" y="270" width="180" height="760"/></clipPath>
+  </defs>
+
+  <!-- 1 · Lower diagonal, behind everything -->
+  <use href="#fv-lower" xlink:href="#fv-lower" fill="url(#fv-diag2)"/>
+  <use href="#fv-lower" xlink:href="#fv-lower" fill="url(#fv-shadow-diag1)"/>
+
+  <!-- 2 · Upper diagonal, with the stem and bar shadows falling on it -->
+  <use href="#fv-upper" xlink:href="#fv-upper" fill="url(#fv-diag1)"/>
+  <use href="#fv-upper" xlink:href="#fv-upper" fill="url(#fv-shadow-stem)"/>
+  <use href="#fv-upper" xlink:href="#fv-upper" fill="url(#fv-shadow-bar)"/>
+
+  <!-- 3 · Top bar and vertical stem, with the lower diagonal's shadow on the stem -->
+  <rect x="142.5" y="129.5" width="966" height="147" rx="73.5" fill="url(#fv-bar)"/>
+  <rect x="766.7" y="276.5" width="161.7" height="733.5" fill="url(#fv-stem)"/>
+  <rect x="766.7" y="276.5" width="161.7" height="733.5" fill="url(#fv-shadow-diag2)"/>
+
+  <!-- 4 · Lower diagonal where it crosses in front of the stem -->
+  <g clip-path="url(#fv-stem-clip)">
+    <use href="#fv-lower" xlink:href="#fv-lower" fill="url(#fv-diag2)"/>
+    <use href="#fv-lower" xlink:href="#fv-lower" fill="url(#fv-shadow-diag1)"/>
+  </g>
+
+  </g>
+</svg>
