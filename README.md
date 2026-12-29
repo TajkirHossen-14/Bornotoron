@@ -21,7 +21,7 @@ Banglish-এ লিখুন, মুহূর্তেই দেখুন বা
 
 </div>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 ## 📌 Table of Contents
 
@@ -43,7 +43,7 @@ Banglish-এ লিখুন, মুহূর্তেই দেখুন বা
 - [📜 License](#license)
 - [⭐ Support](#support)
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="overview"></a>
 ## 📑 Overview
@@ -61,7 +61,7 @@ amar bon bhalo ache    →  আমার বন ভালো আছে
 
 It combines phonetic rules, a bundled spelling dictionary, explicit homophone choices, and your own learned corrections. This is an **independent Avro-inspired implementation**, not the official Avro engine or a translation service.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="why-bornotoron"></a>
 ## 💡 Why Bornotoron?
@@ -76,7 +76,7 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 | **Design** | Fixed theme or cramped controls | Silver-water light theme, neutral dark theme, mobile navigation |
 | **Setup** | Install a keyboard or app | Open `index.html` – no installation or build step |
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="key-features"></a>
 ## ✨ Key Features
@@ -85,7 +85,7 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 
 - ⚡ **Live conversion** – Updates as you type, with no submit button.
 - 📚 **5000+ spelling entries** – Frequent words, inflections, and common Banglish aliases; 4650+ differ from the raw phonetic fallback.
-- 🔀 **35 ambiguity groups** – Including `bon → বন / বোন`, `bhor → ভর / ভোর` and so on.
+- 🔀 **36 ambiguity groups** – Including `bon → বন / বোন`, `bhor → ভর / ভোর` and so on.
 - 🧾 **13 abbreviations** – `Dr.` → ড. / ডা., `Md.` → মো., `Engr.` → ইঞ্জি.; a known `X.` keeps its stop instead of turning into দাঁড়ি (।).
 - ✒️ **Smart punctuation & দাঁড়ি** – Sentence-ending periods (`.`) convert to দাঁড়ি (`।`), while decimals (`123.45`) and abbreviations preserve periods.
 - 🧠 **Learned corrections** – Click an output word, edit its Bangla spelling, and choose whether to remember it.
@@ -100,18 +100,18 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 - 💾 **History & drafts** – Restore the last 10 conversions and recover your draft on reload.
 - 📊 **Live counts** – Letter counts by grapheme (a যুক্তবর্ণ counts once; spaces, punctuation and emoji are excluded) plus word counts; the counter's tooltip shows the full total including spaces.
 - 📖 **Phonetic guide** – Collapsible, keyboard-navigable reference tabs.
-- 📲 **Installable PWA** – Manifest, service worker, app-shell caching, and offline reopening on HTTPS or localhost.
+- 📲 **Installable PWA** – Manifest with 192/512 and maskable icons, service worker, app-shell caching, and offline reopening on HTTPS or localhost.
 
 ### 🎨 A considered interface
 
 - 🌗 **Two complete themes** – Forest green on silver-grey in light mode; GitHub-inspired near-black/slate with green text/icons in dark mode.
 - 📱 **Responsive navigation** – A smooth animated hamburger contains নিয়ম, ইতিহাস, গিটহাব, and the theme switch on mobile.
 - ♿ **Accessible controls** – Labels, visible focus, keyboard navigation, inert closed-menu content, Escape/outside-click dismissal, and reduced-motion support.
-- 🌿 **User-supplied Bengali logo** – The original green mark, with its white background removed to real transparent PNG, for the navbar and favicon; plus a self-contained **1500 × 500 (3:1) SVG banner**.
+- 🌿 **User-supplied Bengali logo** – A reconstructed true-vector SVG brand mark for the navbar, a transparent PNG of the user-supplied artwork for PNG/PDF exports, and a matching vector favicon; plus the **3:1 PNG brand banner** (2000 × 666).
 - 🪡 **Subtle alpona-inspired texture** – SVG pattern, not a raster image.
 - 🐛 **Issue reporting** – Copy or download a prepared report, or open GitHub with it prefilled; editor text and history stay excluded.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="built-with"></a>
 ## 🛠️ Built With
@@ -128,12 +128,12 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 | **Export** | Clipboard API, Blob, object URLs, canvas share card, built-in PDF 1.4 writer |
 | **Motion** | CSS transitions/keyframes and Intersection Observer |
 | **Typography** | Optional Google Fonts: Inter and Hind Siliguri |
-| **Brand assets** | Transparent PNG logo/favicon; SVG banner and UI icons |
+| **Brand assets** | Transparent vector/PNG logos, vector favicon and app icons, PNG banner |
 | **Testing** | Framework-free browser regression runner |
 
 **No React, Vue, Tailwind, Bootstrap, npm, bundler, backend, database, API key, or analytics.**
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="theming"></a>
 ## 🌗 Theming & Brand
@@ -145,10 +145,10 @@ The active theme is read **before first paint**, defaults to `prefers-color-sche
 | **Page background** | `#EDF0F2` – cool silver-water | `#0D1117` – GitHub-inspired near-black |
 | **Surface** | `#FAFCFD` | `#161B22` |
 | **Output / secondary surface** | `#E6ECEE` | `#161B22` |
-| **Primary accent** | **`#236340`** | **`#47BE7A`** |
+| **Primary accent** | **`#04684c`** | **`#52CC9D`** |
 | **Text** | `#202629` | `#E6EDF3` |
 | **Muted text** | `#59646B` | `#A7B0BA` |
-| **Primary button fill** | `#236340` | `#21262D` |
+| **Primary button fill** | `#04684c` | `#21262D` |
 
 Dark-mode cards, dialogs, hover fills, and button backgrounds use **GitHub-inspired near-black and slate**, not green-tinted surfaces. The green remains in typography, icons, and small interaction indicators.
 
@@ -157,15 +157,15 @@ The editor arrow occupies its own grid column on desktop and its own row on mobi
 ### Brand files
 
 - **Banner:** [`Assets/Banner/Bornotoron-Banner.png`](Assets/Banner/Bornotoron-Banner.png).
-- **Logo:** [`Assets/Logo/Bornotoron_Logo.png`](Assets/Logo/Bornotoron_Logo.png) – background-removed PNG derived from the user's original artwork.
-- **Favicon:** [`Assets/Favicon/Bornotoron-Favicon-SVG.svg`](Assets/Favicon/Bornotoron-Favicon-SVG.svg) – primary SVG favicon (self-contained, with embedded PNG artwork); plus `Favicon.ico`, `Favicon-96x96.png`, `Apple_Touch_Icon.png`, `Web_App_Manifest-192x192.png`, `Web_App_Manifest-512x512.png`, and `site.webmanifest` for full platform coverage.
+- **Logo:** [`Assets/Logos/Bornotoron-Logo.svg`](Assets/Logos/Bornotoron-Logo.svg) – reconstructed true-vector brand logo used in the header, accompanied by the user's background-removed [`Assets/Logos/Bornotoron-Logo.png`](Assets/Logos/Bornotoron-Logo.png) used for PNG/PDF exports and shared-card artwork.
+- **Favicon:** [`Assets/Icons/Bornotoron-Favicon-SVG.svg`](Assets/Icons/Bornotoron-Favicon-SVG.svg) – primary vector SVG favicon (self-contained, no embedded raster image), derived from the new logo on a white rounded tile; plus `Favicon.ico`, `Favicon-96x96.png`, `Apple_Touch_Icon.png`, `Web_App_Manifest-192x192.png`, `Web_App_Manifest-512x512.png`, `Web_App_Manifest-Maskable-512x512.png`, and `site.webmanifest` for full platform coverage.
 - **Pattern:** tileable SVG data URI in `style.css`.
 
-The header logo frame is **41px** (30px on mobile), balanced against the 28px Bangla wordmark. Its container has **no white fill**, and the PNG has genuine alpha transparency, including its inner triangular cutout. CSS does not redraw the mark. The static favicon file retains the source artwork's transparent outer margin.
+The header logo frame is **36px** (28px on mobile), balanced against the 28px Bangla wordmark. Its container has **no white fill**, and both logo files have genuine alpha transparency, including the inner triangular cutout. CSS does not redraw the mark. The favicon variants place the same vector mark on a white tile.
 
-The SVG banner (`Assets/Banner/Bornotoron_Banner.svg`, shown in `tests.html`) is an editable typographic vector illustration, with no embedded raster images or external asset requests. Text uses system-font fallbacks, so its exact letterforms can vary by viewer. The application does not load the README banner at runtime.
+The 3:1 banner (`Assets/Banner/Bornotoron-Banner.png`) is used by both READMEs and the regression runner (`tests.html`); the application does not load it at runtime.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="getting-started"></a>
 ## 🚀 Getting Started
@@ -207,7 +207,7 @@ Bornotoron is a plain static app with **no build step and no polyfill bundle**. 
 
 ### What is verified
 
-- The complete regression suite gives **identical results in Chromium and Firefox** (same pass and fail totals).
+- The complete regression suite gives **matching results in Chromium and Firefox** (Firefox can differ by one subpixel opacity assertion in dark mode).
 - The same UI suite is re-run with `PointerEvent`, `inert`, `HTMLDialogElement.showModal/close`, `Element.replaceChildren`, `Intl.Segmenter`, `Array.prototype.flatMap` and `Object.hasOwn` removed from the page before any script runs. Every dialog, menu, pointer and PWA check still passes, so the fallback paths are exercised, not just written.
 - Shipped scripts contain no ES2018+ syntax: no `?.`, `??`, object/array spread, `flatMap`, `\p{…}` regex literals or lookbehind, and no `Object.hasOwn`, `replaceChildren`, `replaceAll` or `matchAll` calls. `\p{…}` is built through `new RegExp` inside `try/catch` with a Bangla/Latin range fallback.
 - Real devices running iOS 12–14, Safari 14 or legacy Edge were **not** available in this environment; they remain recommended manual checks (see [Recommended development](#roadmap)).
@@ -244,7 +244,7 @@ These are cosmetic and intentional; functionality is unchanged.
 - `:focus-visible` rings fall back to the browser's default outline.
 - IE11 and other ES5-only engines are not supported.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="project-structure"></a>
 ## 📁 Project Structure
@@ -267,8 +267,8 @@ Bornotoron/
 │
 ├── Assets/
 │   ├── Banner/             # Brand banners (PNG & SVG)
-│   ├── Favicon/            # Brand favicons & touch icons
-│   └── Logo/               # Transparent brand logos
+│   ├── Icons/              # Brand favicon, PWA & touch icons
+│   └── Logos/              # Transparent vector & PNG brand logos
 │
 ├── tests.html
 │
@@ -279,7 +279,7 @@ Bornotoron/
 
 Redundant quick-start/asset-only README files and temporary dark-mode/navigation preview helpers have been removed. The app loads only the assets listed above; alternate/duplicate brand files (`Bornotoron_Banner_2.svg`, `Bornotoron_Banner_3.png`, and the logo-identical `Bornotoron_Favicon.png`) were also removed, so every file left under `Assets/` is actually used at runtime or by the README and test banner.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="engine"></a>
 ## 🧠 How the Engine Works
@@ -338,7 +338,7 @@ engine.setPersonal({ bon: 'বোন' }); // Replace preferences and clear cache
 - **MediaQueryList** – Theme and navigation respond to system/viewport changes.
 - **WCAG relative luminance** – Numerical contrast verification, not visual guesswork.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="phonetic-reference"></a>
 ## ⌨️ Phonetic Quick Reference
@@ -367,7 +367,7 @@ engine.setPersonal({ bon: 'বোন' }); // Replace preferences and clear cache
 
 Click any output word to correct it. The output is read-only by default; word-level editing happens in the suggestion popover.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="local-storage"></a>
 ## 💾 Privacy & Local Storage
@@ -393,12 +393,12 @@ No text is sent to a transliteration API. There is no server-side persistence, T
 
 **External resources:** the app optionally requests Google Fonts from `fonts.googleapis.com` and `fonts.gstatic.com`. README badges separately use Shields.io; they are not part of the application. README divider graphics separately use capsule-render.vercel.app; they are not loaded by the application. Font requests do not contain your editor text.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="tests"></a>
 ## 🧪 Tests & Accessibility
 
-Open **`tests.html`** to run the browser suite. 
+Open **`tests.html`** to run the browser suite.
 
 ### What's covered
 
@@ -408,7 +408,7 @@ Open **`tests.html`** to run the browser suite.
 - Real UI typing, word choices, learned spellings, history, guide tabs, copy state, download contents and reload persistence.
 - Download menu with image, PDF and text choices; the PDF blob is checked for the `%PDF-1.4` header, `application/pdf` type, A4 MediaBox, an embedded page image (`/DCTDecode`) and the `%%EOF` terminator.
 - Exact light accent, GitHub-dark card/button colors, theme icons, footer/title content.
-- PNG alpha checks for transparent outer background and inner cutout, retained artwork, no white logo tile, and the revised interface copy.
+- Alpha and green-mark checks for the transparent PNG and SVG logos plus the vector favicon (rounded tile with transparent corners), no white logo tile in the header, and the revised interface copy.
 - Arrow clearance on desktop, mobile, and after resizing the input; the new default sentence.
 - Hamburger open/close, inert closed content, theme switch inside the menu, Escape focus restoration, outside press, link selection, and desktop breakpoint recovery.
 - Issue dialog copy/download and GitHub prefill without editor text or history leakage.
@@ -425,14 +425,14 @@ Visual QA checked the **real page** at desktop (1280px) and phone (390px) widths
 
 | Pair | Contrast |
 |---|:---:|
-| `#236340` / silver background | **6.26:1** |
-| `#236340` / output panel | **6.01:1** |
-| `#236340` / light surface | **6.96:1** |
-| White / primary green button | **7.17:1** |
+| `#04684c` / silver background | **5.94:1** |
+| `#04684c` / output panel | **5.70:1** |
+| `#04684c` / light surface | **6.61:1** |
+| White / primary green button | **6.80:1** |
 | Light muted text / output panel | **5.09:1** |
-| Dark accent / dark card | **7.34:1** |
+| Dark accent / dark card | **8.64:1** |
 | Dark muted text / dark card | **7.88:1** |
-| Dark accent / neutral button | **6.46:1** |
+| Dark accent / neutral button | **7.60:1** |
 
 All listed pairs meet WCAG AA for normal text. This is not a claim of a third-party accessibility certification.
 
@@ -453,15 +453,16 @@ All listed pairs meet WCAG AA for normal text. This is not a claim of a third-pa
 | `/tests.html` | Regression suite and banner preview |
 | `/sw.js` | Service worker and offline app-shell cache |
 | `/Assets/Banner/Bornotoron-Banner.png` | Standalone 3:1 PNG banner |
-| `/Assets/Banner/Bornotoron_Banner.svg` | Editable 1500×500 SVG banner (used by `tests.html`) |
-| `/Assets/Logo/Bornotoron_Logo.png` | Transparent brand logo |
-| `/Assets/Favicon/Bornotoron-Favicon-SVG.svg` | Primary SVG favicon (embedded PNG artwork) |
-| `/Assets/Favicon/Favicon.ico` | Legacy browser favicon (16×16, 32×32, 48×48) |
-| `/Assets/Favicon/Favicon-96x96.png` | Android/Chrome favicon |
-| `/Assets/Favicon/Apple_Touch_Icon.png` | iOS home screen icon (180×180) |
-| `/Assets/Favicon/Web_App_Manifest-192x192.png` | PWA icon (192×192) |
-| `/Assets/Favicon/Web_App_Manifest-512x512.png` | PWA icon (512×512) |
-| `/Assets/Favicon/site.webmanifest` | PWA manifest |
+| `/Assets/Logos/Bornotoron-Logo.svg` | Transparent vector brand logo (header) |
+| `/Assets/Logos/Bornotoron-Logo.png` | Transparent PNG brand artwork (PNG/PDF exports) |
+| `/Assets/Icons/Bornotoron-Favicon-SVG.svg` | Primary vector SVG favicon (no embedded raster) |
+| `/Assets/Icons/Favicon.ico` | Legacy browser favicon (16×16, 32×32, 48×48) |
+| `/Assets/Icons/Favicon-96x96.png` | Android/Chrome favicon |
+| `/Assets/Icons/Apple_Touch_Icon.png` | iOS home screen icon (180×180) |
+| `/Assets/Icons/Web_App_Manifest-192x192.png` | PWA icon (192×192) |
+| `/Assets/Icons/Web_App_Manifest-512x512.png` | PWA icon (512×512) |
+| `/Assets/Icons/Web_App_Manifest-Maskable-512x512.png` | Maskable Android adaptive icon (512×512) |
+| `/Assets/Icons/site.webmanifest` | PWA manifest |
 
 Privacy, About, and Report an Issue are in-page dialogs. Navbar, mobile-menu, footer, and About GitHub links open the actual repository in a new tab with `noopener noreferrer`. The report dialog can copy or download a prepared report and can prefill GitHub's new-issue page when the URL length allows. Editor text and history are never included. Final submission happens on GitHub, not silently inside this app.
 
@@ -481,9 +482,9 @@ Privacy, About, and Report an Issue are in-page dialogs. Navbar, mobile-menu, fo
 | **Netlify** | No build command; publish directory `.` |
 | **GitHub Pages** | Deployment branch, source `/ (root)` |
 
-Relative paths support repository subdirectories. No rewrite rules are needed. The app needs `index.html`, `style.css`, `sw.js`, its four primary JavaScript files, and the PNG/icon assets plus `site.webmanifest` in `Assets/Logo/` and `Assets/Favicon/`. The regression runner (`tests.html` and `js/tests.js`) may be excluded from a production upload.
+Relative paths support repository subdirectories. No rewrite rules are needed. The app needs `index.html`, `style.css`, `sw.js`, its four primary JavaScript files, and the PNG/icon assets plus `site.webmanifest` in `Assets/Logos/` and `Assets/Icons/`. The regression runner (`tests.html` and `js/tests.js`) may be excluded from a production upload.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="roadmap"></a>
 ## 🗺️ Known Limits & Next Steps
@@ -509,7 +510,7 @@ Relative paths support repository subdirectories. No rewrite rules are needed. T
 5. Add versioned learned-dictionary import/export and storage migrations if needed.
 6. Consider licensed local fonts if you want guaranteed offline typography without a first online visit; the service worker already caches the app shell and webfonts after the first load.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="contributing"></a>
 ## 🤝🏼 Contributing
@@ -524,7 +525,7 @@ Have a better spelling, a reproducible bug, or an accessibility improvement?
 
 Visit the [repository](https://github.com/TajkirHossen-14/Bornotoron) to propose a patch, or [open an issue](https://github.com/TajkirHossen-14/Bornotoron/issues/new) with reproduction steps. The footer's **Report an Issue** dialog also offers a local report download; the app itself does not upload your data.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 
 <a id="license"></a>
@@ -532,7 +533,7 @@ Visit the [repository](https://github.com/TajkirHossen-14/Bornotoron) to propose
 
 This project is licensed under the [MIT License](LICENSE).
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=236340&height=2&section=header"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="support"></a>
 ## ⭐ Support
