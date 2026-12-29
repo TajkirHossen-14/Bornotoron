@@ -135,10 +135,10 @@
   }
   function contrast(a, b) { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
   [
-    ['light accent / silver', '#236340', '#edf0f2'],
-    ['light accent / panel', '#236340', '#e6ecee'],
-    ['light green text / surface', '#236340', '#fafcfd'],
-    ['light button', '#ffffff', '#236340'],
+    ['light accent / silver', '#04684c', '#edf0f2'],
+    ['light accent / panel', '#04684c', '#e6ecee'],
+    ['light green text / surface', '#04684c', '#fafcfd'],
+    ['light button', '#ffffff', '#04684c'],
     ['light secondary text', '#59646b', '#e6ecee'],
     ['dark accent / card', '#47be7a', '#161b22'],
     ['dark secondary text', '#a7b0ba', '#161b22'],
@@ -191,18 +191,31 @@
       check('Report title case', get('report-button').textContent, 'Report an Issue');
       check('updated feature heading', d.querySelector('.benefits h3').textContent, 'লিখলেই ফুটে উঠুক বাংলা');
       check('logo tile is transparent', w.getComputedStyle(d.querySelector('.brand-mark')).backgroundColor, 'rgba(0, 0, 0, 0)');
-      check('balanced desktop logo size', w.getComputedStyle(d.querySelector('.brand-mark')).width, '32px');
-      check('logo asset path', d.querySelector('.brand-mark img').getAttribute('src'), 'Assets/Logo/Bornotoron_Logo.png');
-      check('favicon asset path', d.querySelector('link[rel="icon"]').getAttribute('href'), 'Assets/Favicon/Bornotoron-Favicon-SVG.svg');
+      check('balanced desktop logo size', w.getComputedStyle(d.querySelector('.brand-mark')).width, '36px');
+      check('logo asset path', d.querySelector('.brand-mark img').getAttribute('src'), 'Assets/Logos/Bornotoron-Logo.svg');
+      // The enhanced favicon is a runtime PNG Blob; data-source holds the static SVG.
+      check('favicon asset path', d.querySelector('#site-favicon').dataset.source, 'Assets/Icons/Bornotoron-Favicon-SVG.svg');
       // Inspect real alpha values, not a white checkerboard or a CSS trick.
-      for (const path of ['Assets/Logo/Bornotoron_Logo.png', 'Assets/Favicon/Bornotoron-Favicon-SVG.svg']) {
+      for (const path of ['Assets/Logos/Bornotoron-Logo.png', 'Assets/Logos/Bornotoron-Logo.svg']) {
         const image = new w.Image(); image.src = path; await image.decode();
         const canvas = d.createElement('canvas'); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
         const context = canvas.getContext('2d', { willReadFrequently: true }); context.drawImage(image, 0, 0);
-        const alpha = (x, y) => context.getImageData(Math.floor(x * canvas.width), Math.floor(y * canvas.height), 1, 1).data[3];
-        check(`${path} transparent outer background`, alpha(.02, .02) <= 5);
-        check(`${path} transparent inner cutout`, alpha(.52, .52) <= 5);
-        check(`${path} original green mark retained`, alpha(.4, .3) >= 250);
+        const pixel = (x, y) => context.getImageData(Math.floor(x * canvas.width), Math.floor(y * canvas.height), 1, 1).data;
+        check(`${path} transparent outer background`, pixel(.02, .02)[3] <= 5);
+        check(`${path} transparent inner cutout`, pixel(.52, .52)[3] <= 5);
+        const green = pixel(.25, .5);
+        check(`${path} green mark retained`, green[3] >= 250 && green[1] > green[0] && green[1] > green[2]);
+      }
+      {
+        const path = 'Assets/Icons/Bornotoron-Favicon-SVG.svg';
+        const image = new w.Image(); image.src = path; await image.decode();
+        const canvas = d.createElement('canvas'); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+        const context = canvas.getContext('2d', { willReadFrequently: true }); context.drawImage(image, 0, 0);
+        const pixel = (x, y) => context.getImageData(Math.floor(x * canvas.width), Math.floor(y * canvas.height), 1, 1).data;
+        check(`${path} rounded corner alpha`, pixel(.02, .02)[3] <= 5);
+        check(`${path} white rounded tile`, pixel(.4, .3)[0] >= 250 && pixel(.4, .3)[1] >= 250 && pixel(.4, .3)[2] >= 250 && pixel(.4, .3)[3] >= 250);
+        const green = pixel(.3, .5);
+        check(`${path} vector green mark`, green[3] >= 250 && green[1] > green[0] && green[1] > green[2]);
       }
       function assertArrowGap(label) {
         const a = d.querySelector('.input-card').getBoundingClientRect();
@@ -214,7 +227,7 @@
       }
       assertArrowGap('desktop');
       check('browser title uses en dash', d.title, 'বর্ণতরণ – বাংলা লেখার সহজ পথ');
-      check('requested light accent', w.getComputedStyle(d.documentElement).getPropertyValue('--accent').trim(), '#236340');
+      check('requested light accent', w.getComputedStyle(d.documentElement).getPropertyValue('--accent').trim(), '#04684c');
       check('silver background token', w.getComputedStyle(d.documentElement).getPropertyValue('--bg').trim(), '#edf0f2');
       check('copyright footer', d.querySelector('.site-footer > p').textContent, '© 2026 Bornotoron.');
       check('larger footer type', w.getComputedStyle(d.querySelector('.site-footer')).fontSize, '12px');
@@ -352,16 +365,20 @@
       check('long issue fallback explained', get('issue-link-status').textContent.includes('too long'));
       get('issue-details').value = '';
 
-      const manifestUrl = new w.URL('Assets/Favicon/site.webmanifest', w.location.href);
+      const manifestUrl = new w.URL('Assets/Icons/site.webmanifest', w.location.href);
       const manifestResponse = await w.fetch(manifestUrl.href);
       check('PWA manifest loads', manifestResponse.ok);
       const manifest = await manifestResponse.json();
       check('PWA manifest name', manifest.name, 'Bornotoron');
+      check('PWA manifest display', manifest.display, 'standalone');
+      check('PWA manifest theme color', manifest.theme_color, '#04684c');
       check('PWA manifest start URL', new w.URL(manifest.start_url, manifestUrl.href).pathname, new w.URL('./', w.location.href).pathname);
       check('PWA manifest scope', new w.URL(manifest.scope, manifestUrl.href).pathname, new w.URL('./', w.location.href).pathname);
+      check('PWA manifest id', new w.URL(manifest.id, manifestUrl.href).pathname, new w.URL('./', w.location.href).pathname);
+      check('PWA maskable icon', manifest.icons.some(icon => icon.purpose === 'maskable' && icon.sizes === '512x512'));
       for (const icon of manifest.icons) {
         const iconResponse = await w.fetch(new w.URL(icon.src, manifestUrl.href).href);
-        check(`PWA icon ${icon.sizes}`, iconResponse.ok);
+        check(`PWA icon ${icon.sizes} ${icon.purpose}`, iconResponse.ok);
       }
 
       if ('serviceWorker' in w.navigator && 'caches' in w) {
@@ -381,7 +398,7 @@
           check('versioned app shell cache', !!shellCacheName);
           if (shellCacheName) {
             const shellCache = await w.caches.open(shellCacheName);
-            for (const path of ['./', 'index.html', 'style.css', 'js/main.js', 'Assets/Favicon/site.webmanifest']) {
+            for (const path of ['./', 'index.html', 'style.css', 'js/main.js', 'Assets/Icons/site.webmanifest']) {
               const cached = await shellCache.match(new w.URL(path, w.location.href).href);
               check(`offline cache ${path}`, !!cached);
             }
