@@ -1996,12 +1996,39 @@ html.focus-mode .panel-footer {
   }
 
   .brand-mark {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
   }
 
   .menu-toggle {
     display: inline-flex;
+    width: 32px;
+    height: 32px;
+  }
+
+  .hamburger-lines {
+    width: 17px;
+    height: 14px;
+  }
+
+  .hamburger-lines span {
+    width: 17px;
+  }
+
+  .hamburger-lines span:nth-child(2) {
+    top: 6px;
+  }
+
+  .hamburger-lines span:nth-child(3) {
+    top: 12.5px;
+  }
+
+  .menu-toggle[aria-expanded="true"] .hamburger-lines span:nth-child(1) {
+    top: 6px;
+  }
+
+  .menu-toggle[aria-expanded="true"] .hamburger-lines span:nth-child(3) {
+    top: 6px;
   }
 
   .nav-panel {
