@@ -510,7 +510,7 @@
         const image = new Image();
         image.onload = () => resolve(image);
         image.onerror = () => resolve(null);
-        image.src = 'Assets/Logo/Bornotoron_Logo.png';
+        image.src = 'Assets/Logos/Bornotoron-Logo.png';
       });
     }
     return cardLogoPromise;
@@ -559,7 +559,7 @@
     const bg = ctx.createLinearGradient(0, 0, W, H);
     bg.addColorStop(0, '#f9fbfa'); bg.addColorStop(1, '#e2ece6');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(35, 99, 64, .07)';
+    ctx.fillStyle = 'rgba(4, 104, 76, .07)';
     ctx.beginPath(); ctx.arc(W - 30, H - 20, 230, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(-10, 10, 150, 0, Math.PI * 2); ctx.fill();
     ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
@@ -574,7 +574,7 @@
     if (logo) ctx.drawImage(logo, PAD, footerTop + 2, logoW, logoH);
     const footerX = PAD + (logo ? logoW + 16 : 0);
     ctx.font = "600 28px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
-    ctx.fillStyle = '#236340';
+    ctx.fillStyle = '#04684c';
     ctx.fillText('বর্ণতরণ.', footerX, footerTop + 27);
     ctx.font = "500 21px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
     ctx.fillStyle = '#59646b';
@@ -727,7 +727,7 @@
       // Header: logo, wordmark and date above a thin rule with a green accent.
       const brandFont = "600 30px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif";
       ctx.font = brandFont;
-      ctx.fillStyle = '#236340';
+      ctx.fillStyle = '#04684c';
       if (logo && logo.naturalWidth) {
         const logoH = 40, logoW = Math.round(logoH * (logo.naturalWidth / logo.naturalHeight));
         ctx.drawImage(logo, marginX, headerTop, logoW, logoH);
@@ -742,7 +742,7 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#d2dadd';
       ctx.fillRect(marginX, ruleY, maxWidth, 1.5);
-      ctx.fillStyle = '#236340';
+      ctx.fillStyle = '#04684c';
       ctx.fillRect(marginX, ruleY - 1, 56, 3);
       // Body: the Bangla text, wrapped exactly like the share card.
       ctx.font = '400 ' + bodySize + 'px ' + face.family;
