@@ -80,7 +80,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   /* Sticky header height plus breathing room, so headings never touch the bar. */
-  scroll-padding-top: 106px;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -223,7 +223,7 @@ p {
   position: sticky;
   z-index: 30;
   top: 0;
-  height: 78px;
+  height: 72px;
   border-bottom: 1px solid var(--subtle-line);
   background: var(--header);
   -webkit-backdrop-filter: blur(16px);
@@ -1979,11 +1979,11 @@ html.focus-mode .panel-footer {
 
 @media (max-width: 700px) {
   html {
-    scroll-padding-top: 94px;
+    scroll-padding-top: 90px;
   }
 
   .site-header {
-    height: 66px;
+    height: 62px;
   }
 
   .nav-container {
