@@ -32,6 +32,7 @@ Banglish-এ লিখুন, মুহূর্তেই দেখুন বা
 - [🌗 Theming & Brand](#theming)
 - [🚀 Getting Started](#getting-started)
 - [🌐 Browser Support](#browser-support)
+- [🧩 Browser extension](#browser-extension)
 - [📁 Project Structure](#project-structure)
 - [🧠 How the Engine Works](#engine)
 - [⌨️ Phonetic Quick Reference](#phonetic-reference)
@@ -243,6 +244,38 @@ These are cosmetic and intentional; functionality is unchanged.
 - Collapsible sections open without the `grid-template-rows` animation (Chrome < 107, Safari < 16).
 - `:focus-visible` rings fall back to the browser's default outline.
 - IE11 and other ES5-only engines are not supported.
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
+
+<a id="browser-extension"></a>
+## 🧩 Browser extension
+
+Bornotoron is also a Manifest V3 browser extension for **Firefox, Microsoft Edge, Opera, Chrome and Brave**. Clicking the toolbar icon opens a compact popup; the full app stays one click away with the popup's **open full page** button.
+
+- **Shared local data** – the popup and the full page share the same draft, history, learned spellings, number toggle and theme.
+- **Published on** Microsoft Edge Add-ons, Firefox Add-ons (AMO) and Opera add-ons. Chrome and Brave users install the Chromium zip from [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases).
+- **No extra permissions** – the extension requests no permissions and no host permissions.
+
+### Chromium zip: Chrome, Brave, Edge or Opera
+
+1. Download `bornotoron-chromium-1.0.0.zip` from the [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases) page.
+2. Extract the zip to a folder you keep.
+3. Open the extensions page (`chrome://extensions`, `brave://extensions`, `edge://extensions` or `opera://extensions`).
+4. Turn on **Developer mode**.
+5. Click **Load unpacked** and select the extracted folder (the one that contains `manifest.json`).
+
+> A build loaded this way does **not** auto-update. Download the new zip and load it again after each release.
+
+### Build from source
+
+```bash
+pip install pillow
+python build_extension.py
+```
+
+The script writes the unpacked extension to `extension/` and creates `bornotoron-chromium-<version>.zip` and `bornotoron-firefox-<version>.zip`. `extension/` and the zips are generated and ignored by git. The popup source lives in `extension-src/`. The extension reuses the website's `js/rules.js`, `js/dictionary.js` and `js/transliterate.js`; the engine and dictionary are not copied or forked.
+
+Privacy details: [PRIVACY.md](PRIVACY.md).
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 

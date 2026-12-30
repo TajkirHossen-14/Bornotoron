@@ -32,6 +32,7 @@
 - [🌗 থিমিং ও ব্র্যান্ড](#theming)
 - [🚀 শুরু করা](#getting-started)
 - [🌐 ব্রাউজার সাপোর্ট](#browser-support)
+- [🧩 ব্রাউজার এক্সটেনশন](#browser-extension)
 - [📁 প্রজেক্ট স্ট্রাকচার](#project-structure)
 - [🧠 ইঞ্জিন যেভাবে কাজ করে](#engine)
 - [⌨️ ফোনেটিক কুইক রেফারেন্স](#phonetic-reference)
@@ -243,6 +244,38 @@ python3 -m http.server 8000
 - Chrome < 107 ও Safari < 16-এ কলাপসিবল সেকশন `grid-template-rows` অ্যানিমেশন ছাড়াই খোলে।
 - `:focus-visible` রিং ব্রাউজারের ডিফল্ট আউটলাইনে নেমে আসে।
 - IE11 ও অনুরূপ ES5-ওনলি ইঞ্জিন সমর্থিত নয়।
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
+
+<a id="browser-extension"></a>
+## 🧩 ব্রাউজার এক্সটেনশন
+
+বর্ণতরণ এখন একটি Manifest V3 ব্রাউজার এক্সটেনশন হিসেবেও পাওয়া যায় — **Firefox, Microsoft Edge, Opera, Chrome ও Brave**-এর জন্য। টুলবারের আইকনে ক্লিক করলে একটি ছোট পপআপ খোলে; পপআপের **open full page** বোতামে পুরো অ্যাপটি ট্যাবে খোলে।
+
+- **একই লোকাল ডেটা** – পপআপ ও পুরো পেজ একই খসড়া, ইতিহাস, শেখা বানান, বাংলা সংখ্যার টগল ও থিম শেয়ার করে।
+- **প্রকাশিত** Microsoft Edge Add-ons, Firefox Add-ons (AMO) ও Opera add-ons-এ। Chrome ও Brave ব্যবহারকারীরা [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases) থেকে Chromium zip ইনস্টল করবেন।
+- **অতিরিক্ত অনুমতি নেই** – এক্সটেনশন কোনো permission বা host permission চায় না।
+
+### Chromium zip: Chrome, Brave, Edge বা Opera
+
+1. [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases) পেজ থেকে `bornotoron-chromium-1.0.0.zip` ডাউনলোড করুন।
+2. zip ফাইলটি একটি স্থায়ী ফোল্ডারে এক্সট্র্যাক্ট করুন।
+3. ব্রাউজারের এক্সটেনশন পেজ খুলুন (`chrome://extensions`, `brave://extensions`, `edge://extensions` বা `opera://extensions`)।
+4. **Developer mode** চালু করুন।
+5. **Load unpacked**-এ ক্লিক করে এক্সট্র্যাক্ট করা ফোল্ডারটি (যেটিতে `manifest.json` আছে) বেছে নিন।
+
+> এভাবে লোড করা বিল্ড **নিজে থেকে আপডেট হয় না**। নতুন রিলিজের পর নতুন zip ডাউনলোড করে আবার লোড করতে হবে।
+
+### সোর্স থেকে বিল্ড
+
+```bash
+pip install pillow
+python build_extension.py
+```
+
+স্ক্রিপ্টটি আনপ্যাকড এক্সটেনশন `extension/` ফোল্ডারে এবং `bornotoron-chromium-<version>.zip` ও `bornotoron-firefox-<version>.zip` তৈরি করে। `extension/` ও zip ফাইলগুলো জেনারেটেড, git এগুলো ট্র্যাক করে না। পপআপের সোর্স আছে `extension-src/`-এ। এক্সটেনশনটি ওয়েবসাইটেরই `js/rules.js`, `js/dictionary.js` ও `js/transliterate.js` ব্যবহার করে; ইঞ্জিন বা ডিকশনারি কপি বা ফর্ক করা হয়নি।
+
+গোপনীয়তা: [PRIVACY.md](PRIVACY.md)।
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
