@@ -278,6 +278,8 @@
   }
   function edited() {
     localDataDeleted = false;
+    // Save the draft at once, so the extension popup opened next reads the latest text.
+    saveDraft();
     clearTimeout(historyTimer);
     historyTimer = setTimeout(saveHistory, 1800);
   }
@@ -1157,6 +1159,37 @@
     }), { threshold: .05 });
     document.querySelectorAll('.reveal').forEach(section => { section.classList.add('will-reveal'); observer.observe(section); });
   }
+  // The extension popup and this tab share localStorage. Adopt edits saved by the
+  // other surface, so an open tab never rewrites newer text with old state.
+  window.addEventListener('storage', event => {
+    if (event.storageArea !== localStorage || !event.key || event.key.indexOf('bornotoron.') !== 0) return;
+    const key = event.key.slice('bornotoron.'.length);
+    if (key === 'draft') {
+      let draft; try { draft = event.newValue ? JSON.parse(event.newValue) : null; } catch (_) { return; }
+      if (!draft || typeof draft.input !== 'string') return;
+      clearTimeout(historyTimer); cancelAnimationFrame(renderFrame);
+      if (draft.input === input.value && JSON.stringify(draft.choices || []) === JSON.stringify(choices())) return;
+      closePopover(false);
+      input.value = draft.input;
+      engine.tokens = []; convert(); restoreChoices(draft.choices);
+      localDataDeleted = false;
+      return;
+    }
+    if (key === 'digits') {
+      let value; try { value = JSON.parse(event.newValue); } catch (_) { return; }
+      if (typeof value !== 'boolean' || $('number-toggle').checked === value) return;
+      const savedChoices = choices();
+      $('number-toggle').checked = value;
+      engine.tokens = []; convert(); restoreChoices(savedChoices);
+      return;
+    }
+    if (key === 'history') {
+      let value; try { value = JSON.parse(event.newValue || '[]'); } catch (_) { return; }
+      if (!Array.isArray(value)) return;
+      history = value.filter(item => item && typeof item.input === 'string' && typeof item.output === 'string' && Number.isFinite(item.time)).slice(0, 10);
+      renderHistory();
+    }
+  });
   // Do not add an untouched demo to history. Save user work on pause/export.
   window.addEventListener('pagehide', () => {
     cancelAnimationFrame(renderFrame); convert();
@@ -1164,7 +1197,8 @@
   });
 
   function registerServiceWorker() {
-    if (!('serviceWorker' in navigator) || !('caches' in window) || !window.isSecureContext || location.protocol === 'file:') return;
+    // Only the website has sw.js; browser extension pages have no service worker.
+    if (!('serviceWorker' in navigator) || !('caches' in window) || !window.isSecureContext || location.protocol === 'file:' || location.protocol.endsWith('-extension:')) return;
     const hadController = !!navigator.serviceWorker.controller;
     let updateNotified = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
