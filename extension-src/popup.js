@@ -48,7 +48,8 @@
   const clearChildren = element => { while (element.firstChild) element.removeChild(element.firstChild); };
 
   let composing = false, currentText = '', copiedTimer = 0, toastTimer = 0, popoverTimer = 0;
-  let activeAnchor = null, lastDraftRaw = null;
+  let activeAnchor = null, lastDraftRaw = null, demoUntouched = false;
+  const DEMO_TEXT = 'Ami banglay likhchi';
 
   function formatBn(value) {
     try { return Number(value).toLocaleString('bn-BD'); }
@@ -114,6 +115,7 @@
   // Storage: same keys and shapes as main.js. A popup closes without warning,
   // so the draft is saved on every change.
   function saveDraft() {
+    if (demoUntouched) return;
     storage.set('draft', { input: input.value, choices: choices() });
     lastDraftRaw = storage.raw('draft');
   }
@@ -224,6 +226,7 @@
     if (returnFocus && anchor && anchor.isConnected) anchor.focus({ preventScroll: true });
   }
   function applyChoice(id, value) {
+    demoUntouched = false;
     engine.choose(id, value);
     renderOutput();
     saveDraft();
@@ -234,9 +237,10 @@
 
   // Events.
   input.addEventListener('compositionstart', () => { composing = true; });
-  input.addEventListener('compositionend', () => { composing = false; convert(); saveDraft(); });
+  input.addEventListener('compositionend', () => { composing = false; demoUntouched = false; convert(); saveDraft(); });
   input.addEventListener('input', () => {
     if (composing) return;
+    demoUntouched = false;
     closePopover(false);
     convert();
     saveDraft();
@@ -246,6 +250,7 @@
   });
   copyButton.addEventListener('click', copyText);
   clearButton.addEventListener('click', () => {
+    demoUntouched = false;
     closePopover(false);
     input.value = '';
     convert();
@@ -337,6 +342,7 @@
       if (event.newValue === null || event.newValue === lastDraftRaw) return;
       let draft; try { draft = JSON.parse(event.newValue); } catch (_) { return; }
       if (!draft || typeof draft.input !== 'string') return;
+      demoUntouched = false;
       closePopover(false);
       input.value = draft.input;
       engine.tokens = [];
@@ -368,6 +374,7 @@
   const draft = storage.get('draft', null);
   const hasDraft = draft && typeof draft.input === 'string';
   if (hasDraft) input.value = draft.input;
+  else { input.value = DEMO_TEXT; demoUntouched = true; }
   const savedDigits = storage.get('digits', true);
   numberToggle.checked = typeof savedDigits === 'boolean' ? savedDigits : true;
   convert();

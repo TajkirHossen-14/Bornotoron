@@ -5,6 +5,7 @@
   --output: #E6ECEE;
   --accent: #236340;
   --accent-hover: #1B4F33;
+  --brand: #04684C;
   --on-accent: #FFFFFF;
   --text: #202629;
   --muted: #59646B;
@@ -26,6 +27,7 @@
   --output: #161B22;
   --accent: #47BE7A;
   --accent-hover: #6BD195;
+  --brand: #52CC9D;
   --on-accent: #0D1117;
   --text: #E6EDF3;
   --muted: #A7B0BA;
@@ -149,8 +151,8 @@ button:focus-visible {
 }
 
 .brand-mark {
-  width: 28px;
-  height: 30px;
+  width: 24px;
+  height: 26px;
   display: grid;
   place-items: center;
   flex: none;
@@ -169,12 +171,12 @@ button:focus-visible {
   font-size: 21px;
   font-weight: 600;
   line-height: 1.1;
-  color: var(--text);
+  color: var(--brand);
   white-space: nowrap;
 }
 
 .brand-dot {
-  color: var(--accent);
+  color: var(--brand);
 }
 
 .header-actions {
