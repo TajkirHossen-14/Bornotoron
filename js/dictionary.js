@@ -142,7 +142,7 @@ window.BornotoronDictionary = Object.freeze({
     // ---------------------------------------------------------------------------
     // 03. Conjunctions, Particles & Connectors                               
     // ---------------------------------------------------------------------------
-    abar: 'আবার', abaro: 'আবারও', ar: 'আর', arektu: 'আরেকটু', arekTu: 'আরেকটু', aro: 'আরও', chaile: 'চাইলে', ekrokom: 'একরকম',
+    abar: 'আবার', abaro: 'আবারও', ar: 'আর', arektu: 'আরেকটু', aro: 'আরও', chaile: 'চাইলে', ekrokom: 'একরকম',
     ektu: 'একটু', hea: 'হ্যাঁ', hoyto: 'হয়তো', hya: 'হ্যাঁ', jekhane: 'যেখানে', jeno: 'যেন',
     jodi: 'যদি', jodio: 'যদিও', jonno: 'জন্য', kebhabe: 'কীভাবে', keno: 'কেন', kevabe: 'কীভাবে',
     kibhabe: 'কীভাবে', kivabe: 'কীভাবে', motamoti: 'মোটামুটি', moto: 'মতো', moton: 'মতন',
@@ -395,6 +395,23 @@ window.BornotoronDictionary = Object.freeze({
     active: 'অ্যাক্টিভ', external: 'এক্সটার্নাল', global: 'গ্লোবাল',
     internal: 'ইন্টারনাল', international: 'ইন্টারন্যাশনাল', national: 'ন্যাশনাল',
     partial: 'পার্শিয়াল', passive: 'প্যাসিভ', major: 'মেজর', minor: 'মাইনর',
+    absolute: 'অ্যাবসোলিউট', absolutely: 'অ্যাবসোলিউটলি', abstract: 'অ্যাবস্ট্রাক্ট',
+    accurate: 'অ্যাকিউরেট', adequate: 'অ্যাডিকুয়েট', analytical: 'অ্যানালিটিক্যাল',
+    appropriate: 'অ্যাপ্রোপ্রিয়েট', approximately: 'অ্যাপ্রক্সিমেটলি', authentic: 'অথেনটিক',
+    central: 'সেন্ট্রাল', classical: 'ক্লাসিক্যাল', common: 'কমন',
+    comprehensive: 'কম্প্রিহেনসিভ', conceptual: 'কনসেপচুয়াল', concrete: 'কনক্রিট',
+    consistent: 'কনসিস্টেন্ট', continuous: 'কন্টিনিউয়াস', conventional: 'কনভেনশনাল',
+    core: 'কোর', creative: 'ক্রিয়েটিভ', critical: 'ক্রিটিক্যাল', crucial: 'ক্রুশাল',
+    definitely: 'ডেফিনিটলি', dynamic: 'ডায়নামিক', effective: 'ইফেক্টিভ',
+    effectively: 'ইফেক্টিভলি', efficient: 'এফিশিয়েন্ট', efficiently: 'এফিশিয়েন্টলি',
+    empirical: 'এম্পিরিক্যাল', entire: 'এন্টায়ার', especially: 'এস্পেশালি',
+    essential: 'এসেনশিয়াল', essentially: 'এসেনশিয়ালি', evident: 'এভিডেন্ট',
+    exact: 'এক্স্যাক্ট', explicit: 'এক্সপ্লিসিট', extreme: 'এক্সট্রিম',
+    feasible: 'ফিজিবল', flexible: 'ফ্লেক্সিবল', foundational: 'ফাউন্ডেশনাল',
+    frequent: 'ফ্রিকোয়েন্ট', fundamental: 'ফান্ডামেন্টাল', fundamentally: 'ফান্ডামেন্টালি',
+    generally: 'জেনারেলি', genuine: 'জেনুইন', gradual: 'গ্র্যাজুয়াল',
+    implicit: 'ইমপ্লিসিট', inherent: 'ইনহেরেন্ট', innovative: 'ইনোভেটিভ',
+    intrinsic: 'ইনট্রিনসিক', irrelevant: 'ইররিলেভ্যান্ট', logical: 'লজিক্যাল',
     // See also (kept under the section number in brackets): first(21), right(22)
 
     // ---------------------------------------------------------------------------
@@ -1064,7 +1081,7 @@ window.BornotoronDictionary = Object.freeze({
     // ---------------------------------------------------------------------------
     // 49. Programming Languages & Code                                       
     // ---------------------------------------------------------------------------
-    bash: 'ব্যাশ', c: 'সি', code: 'কোড', coding: 'কোডিং', cpp: 'সি প্লাস প্লাস', csharp: 'সি শার্প',
+    c: 'সি', code: 'কোড', coding: 'কোডিং', cpp: 'সি প্লাস প্লাস', csharp: 'সি শার্প',
     css: 'সিএসএস', dart: 'ডার্ট', golang: 'গোল্যাং', html: 'এইচটিএমএল', java: 'জাভা',
     javascript: 'জাভাস্ক্রিপ্ট', json: 'জেসন', kotlin: 'কটলিন', lua: 'লুয়া', markdown: 'মার্কডাউন',
     matlab: 'ম্যাটল্যাব', perl: 'পার্ল', php: 'পিএইচপি', powershell: 'পাওয়ারশেল',
@@ -1759,7 +1776,7 @@ virtualization: 'ভার্চুয়ালাইজেশন', virtualmachi
     aste: ['আসতে', 'আস্তে'],
     audio: ['অডিও', 'অডিয়ো'],
     bari: ['বাড়ি', 'বারি'],
-    bash: ['বাশ', 'বাঁশ'],
+    bash: ['বাশ', 'বাঁশ', 'ব্যাশ'],
     bhor: ['ভর', 'ভোর'],
     bol: ['বল', 'বোল'],
     bon: ['বন', 'বোন'],
