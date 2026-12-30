@@ -412,6 +412,23 @@ window.BornotoronDictionary = Object.freeze({
     generally: 'জেনারেলি', genuine: 'জেনুইন', gradual: 'গ্র্যাজুয়াল',
     implicit: 'ইমপ্লিসিট', inherent: 'ইনহেরেন্ট', innovative: 'ইনোভেটিভ',
     intrinsic: 'ইনট্রিনসিক', irrelevant: 'ইররিলেভ্যান্ট', logical: 'লজিক্যাল',
+    massive: 'ম্যাসিভ', maximum: 'ম্যাক্সিমাম', minimal: 'মিনিমাল', minimum: 'মিনিমাম',
+    moderate: 'মডারেট', mutual: 'মিউচুয়াল', necessary: 'নেসেসারি', negative: 'নেগেটিভ',
+    neutral: 'নিউট্রাল', objective: 'অবজেক্টিভ', obvious: 'অবভিয়াস', optimal: 'অপ্টিমাল',
+    overall: 'ওভারঅল', particular: 'পার্টিকুলার', particularly: 'পার্টিকুলারলি',
+    positive: 'পজিটিভ', potential: 'পটেনশিয়াল', potentially: 'পটেনশিয়ালি',
+    precise: 'প্রিসাইজ', productive: 'প্রোডাক্টিভ', purely: 'পিওরলি', rare: 'রেয়ার',
+    rational: 'র‍্যাশনাল', relatively: 'রিলেটিভলি', relevant: 'রিলেভ্যান্ট',
+    reliable: 'রিলায়েবল', rigid: 'রিজিড', roughly: 'রাফলি', rudimentary: 'রুডিমেন্টারি',
+    significant: 'সিগনিফিক্যান্ট', significantly: 'সিগনিফিক্যান্টলি', simply: 'সিম্পলি',
+    sophisticated: 'সফিসটিকেটেড', specifically: 'স্পেসিফিক্যালি', static: 'স্ট্যাটিক',
+    strictly: 'স্ট্রিক্টলি', subjective: 'সাবজেক্টিভ', substantial: 'সাবস্ট্যানশিয়াল',
+    subtle: 'সাটল', sudden: 'সাডেন', sufficient: 'সাফিশিয়েন্ট', systematic: 'সিস্টেম্যাটিক',
+    technical: 'টেকনিক্যাল', theoretical: 'থিওরেটিক্যাল', thorough: 'থরো',
+    traditional: 'ট্র্যাডিশনাল', trivial: 'ট্রিভিয়াল', typical: 'টিপিক্যাল',
+    unique: 'ইউনিক', universal: 'ইউনিভার্সাল', universally: 'ইউনিভার্সালি',
+    usual: 'ইউজুয়াল', usually: 'ইউজুয়ালি', valid: 'ভ্যালিড', versatile: 'ভার্সাটাইল',
+    viable: 'ভায়াবল', vital: 'ভাইটাল',
     // See also (kept under the section number in brackets): first(21), right(22)
 
     // ---------------------------------------------------------------------------
