@@ -1,0 +1,3 @@
+# Generated extension build output (see build_extension.py)
+extension/
+*.zip

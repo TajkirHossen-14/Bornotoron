@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>বর্ণতরণ</title>
+  <script src="js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&family=Baloo+Da+2:wght@400;500;600;700&family=Anek+Bangla:wght@400;500;600;700&family=Inter:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="js/rules.js"></script>
+  <script defer src="js/dictionary.js"></script>
+  <script defer src="js/transliterate.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><img src="Assets/Logos/Bornotoron-Logo.svg" alt="" width="1215" height="1295"></span>
+        <h1 class="brand-name">বর্ণতরণ<span class="brand-dot">.</span></h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-button" id="theme-toggle" aria-label="ডার্ক থিমে যান" aria-pressed="false" title="থিম বদলান">
+          <svg class="icon moon-icon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon sun-icon" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button type="button" class="icon-button" id="open-full" aria-label="পূর্ণ পেজে খুলুন" title="পূর্ণ পেজে খুলুন">
+          <svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="field">
+        <label class="field-label" for="banglish-input">Banglish-এ লিখুন</label>
+        <textarea id="banglish-input" class="textarea" lang="en" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="এখানে Banglish এ লিখুন..." autofocus></textarea>
+      </section>
+
+      <section class="field field-output">
+        <div class="label-row">
+          <span class="field-label" id="output-label">বাংলায়</span>
+          <span class="live-badge" aria-hidden="true"><span class="status-dot"></span>LIVE</span>
+        </div>
+        <div class="output-wrap">
+          <div id="bangla-output" class="output" role="region" aria-labelledby="output-label" tabindex="0" lang="bn"></div>
+          <p id="output-placeholder" class="placeholder" hidden>আপনার বাংলা লেখা এখানে ফুটে উঠবে...</p>
+        </div>
+      </section>
+
+      <div class="meta-row">
+        <span id="word-count" class="word-count">০ শব্দ</span>
+        <label class="number-control" for="number-toggle">
+          <span>বাংলা সংখ্যা</span>
+          <input type="checkbox" id="number-toggle" checked>
+          <span class="switch" aria-hidden="true"></span>
+          <span class="number-preview" aria-hidden="true">১২৩</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary-button" id="copy-button" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+          <span>কপি করুন</span>
+        </button>
+        <button type="button" class="secondary-button" id="clear-button" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
+          <span>মুছুন</span>
+        </button>
+      </div>
+    </main>
+
+    <div id="word-popover" class="word-popover" role="dialog" aria-labelledby="popover-heading" hidden>
+      <header class="popover-header">
+        <span id="popover-heading">শব্দ বেছে নিন</span>
+        <button type="button" class="icon-button small" id="close-popover" aria-label="বিকল্প বন্ধ করুন" title="বন্ধ করুন">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <p id="popover-source" class="popover-source"></p>
+      <div id="word-options" class="word-options"></div>
+    </div>
+
+    <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+    <span id="status-message" class="sr-only" role="status" aria-live="polite"></span>
+  </div>
+</body>
+</html>
