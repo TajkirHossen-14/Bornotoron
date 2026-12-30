@@ -250,10 +250,11 @@ These are cosmetic and intentional; functionality is unchanged.
 <a id="browser-extension"></a>
 ## 🧩 Browser extension
 
-Bornotoron is also a Manifest V3 browser extension for **Firefox, Microsoft Edge, Opera, Chrome and Brave**. Clicking the toolbar icon opens a compact popup; the full app stays one click away with the popup's **open full page** button.
+Bornotoron is also a Manifest V3 browser extension for **Firefox, Microsoft Edge, Opera, Chrome and Brave**. Clicking the toolbar icon opens a compact popup; the full app stays one click away with the popup's full-page button (top-right).
 
+- **Default example** – a new popup opens with **“Ami banglay likhchi” → “আমি বাংলায় লিখছি”**. It is not saved as a draft until you edit.
 - **Shared local data** – the popup and the full page share the same draft, history, learned spellings, number toggle and theme.
-- **Published on** Microsoft Edge Add-ons, Firefox Add-ons (AMO) and Opera add-ons. Chrome and Brave users install the Chromium zip from [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases).
+- **Store listings** – Microsoft Edge Add-ons, Firefox Add-ons (AMO) and Opera add-ons. Chrome and Brave users install the Chromium zip from [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases). Store links will be added here when each listing is live.
 - **No extra permissions** – the extension requests no permissions and no host permissions.
 
 ### Chromium zip: Chrome, Brave, Edge or Opera
@@ -291,6 +292,10 @@ Bornotoron/
 │
 ├── sw.js                   # App-shell cache and offline fallback
 │
+├── build_extension.py      # Builds extension/ and the Chromium/Firefox zips
+│
+├── extension-src/          # Popup source (popup.html, popup.css, popup.js)
+│
 ├── js/
 │   ├── main.js             # UI, menu, local persistence, exports and compatibility shims
 │   ├── rules.js            # Phonetic and boundary-rule data
@@ -304,6 +309,8 @@ Bornotoron/
 │   └── Logos/              # Transparent vector & PNG brand logos
 │
 ├── tests.html
+│
+├── PRIVACY.md              # Privacy policy for the web app and extension
 │
 ├── LICENSE
 ├── README.md               # English documentation

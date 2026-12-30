@@ -250,10 +250,11 @@ python3 -m http.server 8000
 <a id="browser-extension"></a>
 ## 🧩 ব্রাউজার এক্সটেনশন
 
-বর্ণতরণ এখন একটি Manifest V3 ব্রাউজার এক্সটেনশন হিসেবেও পাওয়া যায় — **Firefox, Microsoft Edge, Opera, Chrome ও Brave**-এর জন্য। টুলবারের আইকনে ক্লিক করলে একটি ছোট পপআপ খোলে; পপআপের **open full page** বোতামে পুরো অ্যাপটি ট্যাবে খোলে।
+বর্ণতরণ এখন একটি Manifest V3 ব্রাউজার এক্সটেনশন হিসেবেও পাওয়া যায় — **Firefox, Microsoft Edge, Opera, Chrome ও Brave**-এর জন্য। টুলবারের আইকনে ক্লিক করলে একটি ছোট পপআপ খোলে; পপআপের **পূর্ণ পেজে খুলুন** বোতামে (উপরের ডান কোণে) পুরো অ্যাপটি ট্যাবে খোলে।
 
+- **ডিফল্ট উদাহরণ** – নতুন পপআপে **“Ami banglay likhchi” → “আমি বাংলায় লিখছি”** দেখা যায়। আপনি এডিট না করলে এটি খসড়া হিসেবে সেভ হয় না।
 - **একই লোকাল ডেটা** – পপআপ ও পুরো পেজ একই খসড়া, ইতিহাস, শেখা বানান, বাংলা সংখ্যার টগল ও থিম শেয়ার করে।
-- **প্রকাশিত** Microsoft Edge Add-ons, Firefox Add-ons (AMO) ও Opera add-ons-এ। Chrome ও Brave ব্যবহারকারীরা [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases) থেকে Chromium zip ইনস্টল করবেন।
+- **স্টোর লিস্টিং** – Microsoft Edge Add-ons, Firefox Add-ons (AMO) ও Opera add-ons। Chrome ও Brave ব্যবহারকারীরা [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases) থেকে Chromium zip ইনস্টল করবেন। প্রতিটি লিস্টিং লাইভ হলে লিংক এখানে যোগ করা হবে।
 - **অতিরিক্ত অনুমতি নেই** – এক্সটেনশন কোনো permission বা host permission চায় না।
 
 ### Chromium zip: Chrome, Brave, Edge বা Opera
@@ -291,6 +292,10 @@ Bornotoron/
 │
 ├── sw.js                   # App-shell cache and offline fallback
 │
+├── build_extension.py      # Builds extension/ and the Chromium/Firefox zips
+│
+├── extension-src/          # Popup source (popup.html, popup.css, popup.js)
+│
 ├── js/
 │   ├── main.js             # UI, menu, local persistence, exports and compatibility shims
 │   ├── rules.js            # Phonetic and boundary-rule data
@@ -304,6 +309,8 @@ Bornotoron/
 │   └── Logos/              # Transparent vector & PNG brand logos
 │
 ├── tests.html
+│
+├── PRIVACY.md              # Privacy policy for the web app and extension
 │
 ├── LICENSE
 ├── README.md               # English documentation

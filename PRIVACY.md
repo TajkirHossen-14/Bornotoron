@@ -12,7 +12,7 @@ Bornotoron converts Banglish (Roman letters) to Bangla. It is a static web app a
 
 ## Google Fonts
 
-The pages request web fonts from `fonts.googleapis.com` and `fonts.gstatic.com`. This is a normal font request: the browser sends your IP address and basic request details to Google. The text you type is never part of that request. If you are offline, Bornotoron falls back to system fonts and keeps working.
+The pages and the extension popup request web fonts from `fonts.googleapis.com` and `fonts.gstatic.com`. This is a normal font request: the browser sends your IP address and basic request details to Google. The text you type is never part of that request. If you are offline, Bornotoron falls back to system fonts and keeps working.
 
 ## Downloads
 
