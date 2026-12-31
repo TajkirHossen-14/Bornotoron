@@ -96,6 +96,8 @@ All screenshots are real captures of the built extension (extension full page) i
 | `store-assets/light-612x408.png` | 612×408 | Opera (light) |
 | `store-assets/dark-612x408.png` | 612×408 | Opera (dark) |
 | `store-assets/icon-300x300.png` | 300×300 | Edge extension logo |
+| `store-assets/popup-light.png` | 760×1120 | README popup image (light); not for stores |
+| `store-assets/popup-dark.png` | 760×1120 | README popup image (dark); not for stores |
 
 ## Upload checklist – Microsoft Edge Add-ons
 

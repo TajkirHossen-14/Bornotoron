@@ -97,7 +97,7 @@ amar bon bhalo ache    →  আমার বন ভালো আছে
 
 - 📋 **কপি** – সফল হলে অ্যানিমেশন দেখায় এবং ইনপুট থেকে `Ctrl/Cmd + Enter` ব্যবহার করা যায়; ক্লিপবোর্ড পারমিশন না থাকলে ফলব্যাক আছে।
 - 📄 **ডাউনলোড** – একটাই মেনু, তিনটি ফরম্যাট, সবই ব্রাউজারে তৈরি: PNG শেয়ার কার্ড, **A4 PDF ডকুমেন্ট** ও UTF-8 `.txt`। কোনো সার্ভার এন্ডপয়েন্ট নেই, কোনো লাইব্রেরি নেই।
-- 🧹 **সাফ করুন** – বর্তমান ইনপুট মুছে যায়, সংরক্ষিত ইতিহাস মুছে দেয় না।
+- 🧹 **ক্লিয়ার করুন** – বর্তমান ইনপুট মুছে যায়, সংরক্ষিত ইতিহাস মুছে দেয় না।
 - 💾 **ইতিহাস ও খসড়া** – শেষ ১০টি কনভার্শন রিস্টোর করুন এবং রিলোডের পর আগের খসড়া ফিরে পান।
 - 📊 **লাইভ কাউন্ট** – গ্রাফিম-ভিত্তিক অক্ষর গণনা (যুক্তবর্ণ ১টি; স্পেস, যতিচিহ্ন ও ইমোজি বাদ) সঙ্গে শব্দ কাউন্ট; কাউন্টারের টুলটিপে স্পেসসহ মোট সংখ্যা।
 - 📖 **ফোনেটিক গাইড** – খুলে-বন্ধ করা যায়, কিবোর্ডে ঘোরানো যায় এমন রেফারেন্স ট্যাব।
@@ -252,9 +252,15 @@ python3 -m http.server 8000
 
 বর্ণতরণ এখন একটি Manifest V3 ব্রাউজার এক্সটেনশন হিসেবেও পাওয়া যায় — **Firefox, Microsoft Edge, Opera, Chrome ও Brave**-এর জন্য। টুলবারের আইকনে ক্লিক করলে একটি ছোট পপআপ খোলে; পপআপের **পূর্ণ পেজে খুলুন** বোতামে (উপরের ডান কোণে) পুরো অ্যাপটি ট্যাবে খোলে।
 
+<p align="center">
+  <img src="store-assets/popup-light.png" alt="লাইট মোডে বর্ণতরণ পপআপ: Ami banglay likhchi লিখলে আমি বাংলায় লিখছি হয়" width="290">
+  <img src="store-assets/popup-dark.png" alt="ডার্ক মোডে বর্ণতরণ পপআপ: Ami banglay likhchi লিখলে আমি বাংলায় লিখছি হয়" width="290">
+</p>
+
 - **ডিফল্ট উদাহরণ** – নতুন পপআপে **“Ami banglay likhchi” → “আমি বাংলায় লিখছি”** দেখা যায়। আপনি এডিট না করলে এটি খসড়া হিসেবে সেভ হয় না।
 - **একই লোকাল ডেটা** – পপআপ ও পুরো পেজ একই খসড়া, ইতিহাস, শেখা বানান, বাংলা সংখ্যার টগল ও থিম শেয়ার করে।
 - **স্টোর লিস্টিং** – Microsoft Edge Add-ons, Firefox Add-ons (AMO) ও Opera add-ons। Chrome ও Brave ব্যবহারকারীরা [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases) থেকে Chromium zip ইনস্টল করবেন। প্রতিটি লিস্টিং লাইভ হলে লিংক এখানে যোগ করা হবে।
+- **স্টোর আপলোড গাইড** – [UPLOAD_GUIDE.md](UPLOAD_GUIDE.md)-এ আছে কোন ফাইল কোথায় আপলোড করবেন আর সাবমিটের আগে কী কী চেক করবেন।
 - **অতিরিক্ত অনুমতি নেই** – এক্সটেনশন কোনো permission বা host permission চায় না।
 
 ### Chromium zip: Chrome, Brave, Edge বা Opera
@@ -309,6 +315,12 @@ Bornotoron/
 │   └── Logos/              # Transparent vector & PNG brand logos
 │
 ├── tests.html
+│
+├── store-assets/           # Store screenshots, popup images and 300x300 icon
+│
+├── STORE_LISTING.md        # Store listing copy, search terms and checklists
+│
+├── UPLOAD_GUIDE.md         # Upload steps and self-check guide (Bangla)
 │
 ├── PRIVACY.md              # Privacy policy for the web app and extension
 │

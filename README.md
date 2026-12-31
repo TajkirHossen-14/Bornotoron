@@ -252,9 +252,15 @@ These are cosmetic and intentional; functionality is unchanged.
 
 Bornotoron is also a Manifest V3 browser extension for **Firefox, Microsoft Edge, Opera, Chrome and Brave**. Clicking the toolbar icon opens a compact popup; the full app stays one click away with the popup's full-page button (top-right).
 
+<p align="center">
+  <img src="store-assets/popup-light.png" alt="Bornotoron popup in light mode: Ami banglay likhchi becomes আমি বাংলায় লিখছি" width="290">
+  <img src="store-assets/popup-dark.png" alt="Bornotoron popup in dark mode: Ami banglay likhchi becomes আমি বাংলায় লিখছি" width="290">
+</p>
+
 - **Default example** – a new popup opens with **“Ami banglay likhchi” → “আমি বাংলায় লিখছি”**. It is not saved as a draft until you edit.
 - **Shared local data** – the popup and the full page share the same draft, history, learned spellings, number toggle and theme.
 - **Store listings** – Microsoft Edge Add-ons, Firefox Add-ons (AMO) and Opera add-ons. Chrome and Brave users install the Chromium zip from [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases). Store links will be added here when each listing is live.
+- **Store upload guide** – [UPLOAD_GUIDE.md](UPLOAD_GUIDE.md) lists which file goes to which store and the checks to run before submitting.
 - **No extra permissions** – the extension requests no permissions and no host permissions.
 
 ### Chromium zip: Chrome, Brave, Edge or Opera
@@ -309,6 +315,12 @@ Bornotoron/
 │   └── Logos/              # Transparent vector & PNG brand logos
 │
 ├── tests.html
+│
+├── store-assets/           # Store screenshots, popup images and 300x300 icon
+│
+├── STORE_LISTING.md        # Store listing copy, search terms and checklists
+│
+├── UPLOAD_GUIDE.md         # Upload steps and self-check guide (Bangla)
 │
 ├── PRIVACY.md              # Privacy policy for the web app and extension
 │
