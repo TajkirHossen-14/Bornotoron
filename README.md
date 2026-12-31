@@ -32,7 +32,7 @@ Banglish-এ লিখুন, মুহূর্তেই দেখুন বা
 - [🌗 Theming & Brand](#theming)
 - [🚀 Getting Started](#getting-started)
 - [🌐 Browser Support](#browser-support)
-- [🧩 Browser extension](#browser-extension)
+- [🧩 Browser Extension](#browser-extension)
 - [📁 Project Structure](#project-structure)
 - [🧠 How the Engine Works](#engine)
 - [⌨️ Phonetic Quick Reference](#phonetic-reference)
@@ -250,7 +250,7 @@ These are cosmetic and intentional; functionality is unchanged.
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
 <a id="browser-extension"></a>
-## 🧩 Browser extension
+## 🧩 Browser Extension
 
 The Manifest V3 browser extension (Firefox, Microsoft Edge, Opera, Chrome and Brave) lives in the **`Extension`** branch of this repository. That branch has `extension-src/`, `build_extension.py`, `store-assets/`, `STORE_LISTING.md`, `UPLOAD_GUIDE.md` and the full extension docs. This `Main` branch holds the website only.
 
