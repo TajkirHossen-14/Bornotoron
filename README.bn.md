@@ -494,7 +494,7 @@ Privacy, About ও Report an Issue ইন-পেজ ডায়ালগ। ন
 | **Netlify** | বিল্ড কমান্ড নেই; পাবলিশ ডিরেক্টরি `.` |
 | **GitHub Pages** | ডিপ্লয়মেন্ট ব্রাঞ্চ, সোর্স `/ (root)` |
 
-রিলেটিভ পাথ রিপোজিটরির সাবডিরেক্টরিতেও কাজ করে। রিরাইট নিয়ম লাগে না। অ্যাপ্লিকেশনের জন্য `index.html`, `style.css`, `sw.js`, চারটি প্রধান JavaScript ফাইল এবং `Assets/Logos/` ও `Assets/Icons/`-এর PNG/আইকন অ্যাসেট ও `site.webmanifest` লাগে। রিগ্রেশন রানার (`tests.html` ও `js/tests.js`) প্রোডাকশন আপলোড থেকে বাদ দেওয়া যায়।
+রিলেটিভ পাথ রিপোজিটরির সাবডিরেক্টরিতেও কাজ করে। রিরাইট নিয়ম লাগে না। অ্যাপ্লিকেশনের জন্য `index.html`, `style.css`, `sw.js`, চারটি প্রধান JavaScript ফাইল এবং `Assets/Logos/` ও `Assets/Icons/`-এর PNG/আইকন অ্যাসেট এবং `Assets/Icons/site.webmanifest` লাগে। রিগ্রেশন রানার (`tests.html` ও `js/tests.js`) প্রোডাকশন আপলোড থেকে বাদ দেওয়া যায়।
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
