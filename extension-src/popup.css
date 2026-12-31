@@ -156,6 +156,8 @@ button:focus-visible {
   display: grid;
   place-items: center;
   flex: none;
+  /* Bangla ink sits above the line box; lift the mark so both look centred. */
+  transform: translateY(-4.5px);
 }
 
 .brand-mark img {
@@ -208,8 +210,8 @@ button:focus-visible {
   min-width: 44px;
 }
 
-[data-theme="light"] .sun-icon,
-[data-theme="dark"] .moon-icon {
+[data-theme="light"] .moon-icon,
+[data-theme="dark"] .sun-icon {
   display: none;
 }
 
