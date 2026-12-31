@@ -534,7 +534,7 @@ Privacy, About, and Report an Issue are in-page dialogs. Navbar, mobile-menu, fo
 | **Netlify** | No build command; publish directory `.` |
 | **GitHub Pages** | Deployment branch, source `/ (root)` |
 
-Relative paths support repository subdirectories. No rewrite rules are needed. The app needs `index.html`, `style.css`, `sw.js`, its four primary JavaScript files, and the PNG/icon assets plus `site.webmanifest` in `Assets/Logos/` and `Assets/Icons/`. The regression runner (`tests.html` and `js/tests.js`) may be excluded from a production upload.
+Relative paths support repository subdirectories. No rewrite rules are needed. The app needs `index.html`, `style.css`, `sw.js`, its four primary JavaScript files, and the PNG/icon assets in `Assets/Logos/` and `Assets/Icons/`, plus `Assets/Icons/site.webmanifest`. The regression runner (`tests.html` and `js/tests.js`) may be excluded from a production upload.
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=04684c&height=2&section=header"/>
 
