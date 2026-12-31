@@ -250,37 +250,7 @@ python3 -m http.server 8000
 <a id="browser-extension"></a>
 ## 🧩 ব্রাউজার এক্সটেনশন
 
-বর্ণতরণ এখন একটি Manifest V3 ব্রাউজার এক্সটেনশন হিসেবেও পাওয়া যায় — **Firefox, Microsoft Edge, Opera, Chrome ও Brave**-এর জন্য। টুলবারের আইকনে ক্লিক করলে একটি ছোট পপআপ খোলে; পপআপের **পূর্ণ পেজে খুলুন** বোতামে (উপরের ডান কোণে) পুরো অ্যাপটি ট্যাবে খোলে।
-
-<p align="center">
-  <img src="store-assets/popup-light.png" alt="লাইট মোডে বর্ণতরণ পপআপ: Ami banglay likhchi লিখলে আমি বাংলায় লিখছি হয়" width="290">
-  <img src="store-assets/popup-dark.png" alt="ডার্ক মোডে বর্ণতরণ পপআপ: Ami banglay likhchi লিখলে আমি বাংলায় লিখছি হয়" width="290">
-</p>
-
-- **ডিফল্ট উদাহরণ** – নতুন পপআপে **“Ami banglay likhchi” → “আমি বাংলায় লিখছি”** দেখা যায়। আপনি এডিট না করলে এটি খসড়া হিসেবে সেভ হয় না।
-- **একই লোকাল ডেটা** – পপআপ ও পুরো পেজ একই খসড়া, ইতিহাস, শেখা বানান, বাংলা সংখ্যার টগল ও থিম শেয়ার করে।
-- **স্টোর লিস্টিং** – Microsoft Edge Add-ons, Firefox Add-ons (AMO) ও Opera add-ons। Chrome ও Brave ব্যবহারকারীরা [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases) থেকে Chromium zip ইনস্টল করবেন। প্রতিটি লিস্টিং লাইভ হলে লিংক এখানে যোগ করা হবে।
-- **স্টোর আপলোড গাইড** – [UPLOAD_GUIDE.md](UPLOAD_GUIDE.md)-এ আছে কোন ফাইল কোথায় আপলোড করবেন আর সাবমিটের আগে কী কী চেক করবেন।
-- **অতিরিক্ত অনুমতি নেই** – এক্সটেনশন কোনো permission বা host permission চায় না।
-
-### Chromium zip: Chrome, Brave, Edge বা Opera
-
-1. [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases) পেজ থেকে `bornotoron-chromium-1.0.0.zip` ডাউনলোড করুন।
-2. zip ফাইলটি একটি স্থায়ী ফোল্ডারে এক্সট্র্যাক্ট করুন।
-3. ব্রাউজারের এক্সটেনশন পেজ খুলুন (`chrome://extensions`, `brave://extensions`, `edge://extensions` বা `opera://extensions`)।
-4. **Developer mode** চালু করুন।
-5. **Load unpacked**-এ ক্লিক করে এক্সট্র্যাক্ট করা ফোল্ডারটি (যেটিতে `manifest.json` আছে) বেছে নিন।
-
-> এভাবে লোড করা বিল্ড **নিজে থেকে আপডেট হয় না**। নতুন রিলিজের পর নতুন zip ডাউনলোড করে আবার লোড করতে হবে।
-
-### সোর্স থেকে বিল্ড
-
-```bash
-pip install pillow
-python build_extension.py
-```
-
-স্ক্রিপ্টটি আনপ্যাকড এক্সটেনশন `extension/` ফোল্ডারে এবং `bornotoron-chromium-<version>.zip` ও `bornotoron-firefox-<version>.zip` তৈরি করে। `extension/` ও zip ফাইলগুলো জেনারেটেড, git এগুলো ট্র্যাক করে না। পপআপের সোর্স আছে `extension-src/`-এ। এক্সটেনশনটি ওয়েবসাইটেরই `js/rules.js`, `js/dictionary.js` ও `js/transliterate.js` ব্যবহার করে; ইঞ্জিন বা ডিকশনারি কপি বা ফর্ক করা হয়নি।
+Manifest V3 ব্রাউজার এক্সটেনশনটি (Firefox, Microsoft Edge, Opera, Chrome ও Brave) এই রিপোর **`Extension`** ব্রাঞ্চে আছে। সেই ব্রাঞ্চে `extension-src/`, `build_extension.py`, `store-assets/`, `STORE_LISTING.md`, `UPLOAD_GUIDE.md` আর এক্সটেনশনের সম্পূর্ণ ডকুমেন্টেশন আছে। এই `Main` ব্রাঞ্চে শুধু ওয়েবসাইট থাকে।
 
 গোপনীয়তা: [PRIVACY.md](PRIVACY.md)।
 
@@ -298,10 +268,6 @@ Bornotoron/
 │
 ├── sw.js                   # App-shell cache and offline fallback
 │
-├── build_extension.py      # Builds extension/ and the Chromium/Firefox zips
-│
-├── extension-src/          # Popup source (popup.html, popup.css, popup.js)
-│
 ├── js/
 │   ├── main.js             # UI, menu, local persistence, exports and compatibility shims
 │   ├── rules.js            # Phonetic and boundary-rule data
@@ -316,13 +282,7 @@ Bornotoron/
 │
 ├── tests.html
 │
-├── store-assets/           # Store screenshots, popup images and 300x300 icon
-│
-├── STORE_LISTING.md        # Store listing copy, search terms and checklists
-│
-├── UPLOAD_GUIDE.md         # Upload steps and self-check guide (Bangla)
-│
-├── PRIVACY.md              # Privacy policy for the web app and extension
+├── PRIVACY.md              # Privacy policy for the web app
 │
 ├── LICENSE
 ├── README.md               # English documentation

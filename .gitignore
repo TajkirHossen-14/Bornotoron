@@ -1,3 +1,3 @@
-# Generated extension build output (see build_extension.py)
+# Ignore local extension build output
 extension/
 *.zip

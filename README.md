@@ -250,37 +250,7 @@ These are cosmetic and intentional; functionality is unchanged.
 <a id="browser-extension"></a>
 ## 🧩 Browser extension
 
-Bornotoron is also a Manifest V3 browser extension for **Firefox, Microsoft Edge, Opera, Chrome and Brave**. Clicking the toolbar icon opens a compact popup; the full app stays one click away with the popup's full-page button (top-right).
-
-<p align="center">
-  <img src="store-assets/popup-light.png" alt="Bornotoron popup in light mode: Ami banglay likhchi becomes আমি বাংলায় লিখছি" width="290">
-  <img src="store-assets/popup-dark.png" alt="Bornotoron popup in dark mode: Ami banglay likhchi becomes আমি বাংলায় লিখছি" width="290">
-</p>
-
-- **Default example** – a new popup opens with **“Ami banglay likhchi” → “আমি বাংলায় লিখছি”**. It is not saved as a draft until you edit.
-- **Shared local data** – the popup and the full page share the same draft, history, learned spellings, number toggle and theme.
-- **Store listings** – Microsoft Edge Add-ons, Firefox Add-ons (AMO) and Opera add-ons. Chrome and Brave users install the Chromium zip from [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases). Store links will be added here when each listing is live.
-- **Store upload guide** – [UPLOAD_GUIDE.md](UPLOAD_GUIDE.md) lists which file goes to which store and the checks to run before submitting.
-- **No extra permissions** – the extension requests no permissions and no host permissions.
-
-### Chromium zip: Chrome, Brave, Edge or Opera
-
-1. Download `bornotoron-chromium-1.0.0.zip` from the [GitHub Releases](https://github.com/TajkirHossen-14/Bornotoron/releases) page.
-2. Extract the zip to a folder you keep.
-3. Open the extensions page (`chrome://extensions`, `brave://extensions`, `edge://extensions` or `opera://extensions`).
-4. Turn on **Developer mode**.
-5. Click **Load unpacked** and select the extracted folder (the one that contains `manifest.json`).
-
-> A build loaded this way does **not** auto-update. Download the new zip and load it again after each release.
-
-### Build from source
-
-```bash
-pip install pillow
-python build_extension.py
-```
-
-The script writes the unpacked extension to `extension/` and creates `bornotoron-chromium-<version>.zip` and `bornotoron-firefox-<version>.zip`. `extension/` and the zips are generated and ignored by git. The popup source lives in `extension-src/`. The extension reuses the website's `js/rules.js`, `js/dictionary.js` and `js/transliterate.js`; the engine and dictionary are not copied or forked.
+The Manifest V3 browser extension (Firefox, Microsoft Edge, Opera, Chrome and Brave) lives in the **`Extension`** branch of this repository. That branch has `extension-src/`, `build_extension.py`, `store-assets/`, `STORE_LISTING.md`, `UPLOAD_GUIDE.md` and the full extension docs. This `Main` branch holds the website only.
 
 Privacy details: [PRIVACY.md](PRIVACY.md).
 
@@ -298,10 +268,6 @@ Bornotoron/
 │
 ├── sw.js                   # App-shell cache and offline fallback
 │
-├── build_extension.py      # Builds extension/ and the Chromium/Firefox zips
-│
-├── extension-src/          # Popup source (popup.html, popup.css, popup.js)
-│
 ├── js/
 │   ├── main.js             # UI, menu, local persistence, exports and compatibility shims
 │   ├── rules.js            # Phonetic and boundary-rule data
@@ -316,13 +282,7 @@ Bornotoron/
 │
 ├── tests.html
 │
-├── store-assets/           # Store screenshots, popup images and 300x300 icon
-│
-├── STORE_LISTING.md        # Store listing copy, search terms and checklists
-│
-├── UPLOAD_GUIDE.md         # Upload steps and self-check guide (Bangla)
-│
-├── PRIVACY.md              # Privacy policy for the web app and extension
+├── PRIVACY.md              # Privacy policy for the web app
 │
 ├── LICENSE
 ├── README.md               # English documentation
