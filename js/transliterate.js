@@ -89,39 +89,115 @@
     return output;
   }
 
-  function resolveSuffix(word) {
-    const suffixRules = [
-      { suffix: 'gulote', replacement: 'গুলোতে' },
-      { suffix: 'guloke', replacement: 'গুলোকে' },
-      { suffix: 'gulor', replacement: 'গুলোর' },
-      { suffix: 'gulai', replacement: 'গুলোই' },
-      { suffix: 'gulo', replacement: 'গুলো' },
-      { suffix: 'take', replacement: 'টাকে' },
-      { suffix: 'toke', replacement: 'টাকে' },
-      { suffix: 'tate', replacement: 'টাতে' },
-      { suffix: 'tote', replacement: 'টোতে' },
-      { suffix: 'tar', replacement: 'টার' },
-      { suffix: 'ter', replacement: 'টির' },
-      { suffix: 'ta', replacement: 'টা' },
-      { suffix: 'ti', replacement: 'টি' },
-      { suffix: 'ke', replacement: 'কে' },
-      { suffix: 'e', replacement: 'ে' },
-      { suffix: 'er', replacement: 'ের' },
-      { suffix: 'ar', replacement: 'ার' },
-      { suffix: 'or', replacement: 'োর' },
-      // X-o → Xও ("tumi-o" → তুমিও). Kept last so every longer suffix,
-      // including -or and -e, still wins when both could match.
-      { suffix: 'o', replacement: 'ও' },
-    ];
-    for (const rule of suffixRules) {
-      if (word.length > rule.suffix.length && word.endsWith(rule.suffix)) {
-        let base = word.slice(0, -rule.suffix.length).replace(/-$/, '');
-        if (own(dictionary.overrides, base)) {
-          return { text: dictionary.overrides[base] + rule.replacement, source: 'dictionary' };
-        }
-      }
+  const BANGLA_VOWEL_END = /[\u0985-\u0994\u09BE-\u09CC\u09D7]$/;
+  const BANGLA_I_END = /[\u0987\u0988\u09BF\u09C0]$/;
+  const BANGLA_SIBILANT_END = /[\u099A\u099B\u099C\u09B6\u09B7\u09B8]$/;
+  const SUFFIX_RULES = [
+    { suffix: 'gulote', replacement: 'গুলোতে' },
+    { suffix: 'guloke', replacement: 'গুলোকে' },
+    { suffix: 'gulor', replacement: 'গুলোর' },
+    { suffix: 'gulai', replacement: 'গুলোই' },
+    { suffix: 'gulo', replacement: 'গুলো' },
+    { suffix: 'take', replacement: 'টাকে' },
+    { suffix: 'toke', replacement: 'টাকে' },
+    { suffix: 'tate', replacement: 'টাতে' },
+    { suffix: 'tote', replacement: 'টোতে' },
+    { suffix: 'tar', replacement: 'টার' },
+    { suffix: 'ter', replacement: 'টির' },
+    { suffix: 'ta', replacement: 'টা' },
+    { suffix: 'ti', replacement: 'টি' },
+    { suffix: 'ke', replacement: 'কে' },
+    { suffix: 'e', replacement: 'ে' },
+    { suffix: 'er', replacement: 'ের' },
+    { suffix: 'ar', replacement: 'ার' },
+    { suffix: 'or', replacement: 'োর' },
+    // X-o → Xও ("tumi-o" → তুমিও). Kept last so every longer suffix,
+    // including -or and -e, still wins when both could match.
+    { suffix: 'o', replacement: 'ও' },
+  ];
+
+  function lookupBase(personal, base) {
+    if (own(personal, base)) return { text: personal[base], source: 'personal' };
+    if (own(dictionary.overrides, base)) return { text: dictionary.overrides[base], source: 'dictionary' };
+    if (own(dictionary.homophones, base)) {
+      const options = dictionary.homophones[base];
+      return { text: options[0], source: 'ambiguous', options };
     }
     return null;
+  }
+
+  function appendSuffix(resolved, suffix) {
+    if (resolved.options) {
+      const options = resolved.options.map(option => option + suffix);
+      return { text: options[0], source: 'ambiguous', options };
+    }
+    return { text: resolved.text + suffix, source: resolved.source };
+  }
+
+  function resolvePlural(personal, word) {
+    if (word.length >= 5 && word.endsWith('ies')) {
+      const hit = lookupBase(personal, word.slice(0, -3).replace(/-$/, '') + 'y');
+      if (hit && BANGLA_I_END.test(hit.text)) return appendSuffix(hit, 'জ');
+    }
+    if (word.length >= 5 && word.endsWith('es')) {
+      const base = word.slice(0, -2).replace(/-$/, '');
+      if (/(?:s|x|z|ch|sh)$/.test(base)) {
+        const hit = lookupBase(personal, base);
+        if (hit && !BANGLA_VOWEL_END.test(hit.text)) return appendSuffix(hit, 'েস');
+      }
+    }
+    if (word.length >= 4 && word.endsWith('s')) {
+      const base = word.slice(0, -1).replace(/-$/, '');
+      if (base.length < 3) return null;
+      const hit = lookupBase(personal, base);
+      if (!hit) return null;
+      if (/(?:ce|ge|se|ze|che|she)$/.test(base)) {
+        if (hit.options) {
+          const filtered = [];
+          for (const option of hit.options) {
+            if (BANGLA_SIBILANT_END.test(option)) filtered.push(option + 'েস');
+            else if (!BANGLA_VOWEL_END.test(option)) filtered.push(option + 'স');
+          }
+          if (!filtered.length) return null;
+          return filtered.length > 1
+            ? { text: filtered[0], source: 'ambiguous', options: filtered }
+            : { text: filtered[0], source: 'dictionary' };
+        }
+        if (BANGLA_SIBILANT_END.test(hit.text)) return appendSuffix(hit, 'েস');
+        if (BANGLA_VOWEL_END.test(hit.text)) return null;
+      }
+      return appendSuffix(hit, 'স');
+    }
+    return null;
+  }
+
+  function resolveSuffix(personal, word) {
+    for (const rule of SUFFIX_RULES) {
+      if (word.length > rule.suffix.length && word.endsWith(rule.suffix)) {
+        const base = word.slice(0, -rule.suffix.length).replace(/-$/, '');
+        const hit = lookupBase(personal, base);
+        if (hit) return appendSuffix(hit, rule.replacement);
+        // Silent-e English bases + Banglish -er (filer → ফাইলের, mobiler → মোবাইলের).
+        // Skip doubled consonants (matte/matter) and vowel-ending Bangla outputs.
+        if (rule.suffix === 'er' && !word.includes('-') && base.length >= 3 && !/([a-z])\1$/.test(base)) {
+          const silentEHit = lookupBase(personal, base + 'e');
+          if (silentEHit && !BANGLA_VOWEL_END.test(silentEHit.text)) return appendSuffix(silentEHit, rule.replacement);
+        }
+        // Stacked plural + Banglish suffix (fundamentals-er → ফান্ডামেন্টালসের).
+        const pluralHit = resolvePlural(personal, base);
+        if (pluralHit) return appendSuffix(pluralHit, rule.replacement);
+      }
+    }
+    // Vowel-ending bases take Banglish -r directly (photor → ফটোর, videor → ভিডিওর).
+    // Guard short 1-2 char words and cha (চা-এর is chayer, while char means চার/ছাড়).
+    if (!word.includes('-') && word.length >= 4 && word.endsWith('r')) {
+      const base = word.slice(0, -1);
+      if (base !== 'cha') {
+        const hit = lookupBase(personal, base);
+        if (hit && BANGLA_VOWEL_END.test(hit.text)) return appendSuffix(hit, 'র');
+      }
+    }
+    return resolvePlural(personal, word);
   }
 
   class BornotoronEngine {
@@ -154,7 +230,7 @@
       else if (own(dictionary.homophones, key)) {
         result = { text: dictionary.homophones[key][0], source: 'ambiguous', options: dictionary.homophones[key] };
       } else {
-        const suffixed = resolveSuffix(key);
+        const suffixed = resolveSuffix(this.personal, key);
         if (suffixed) result = suffixed;
         // A hyphen that matches no suffix rule is a soft join: resolve each
         // part on its own and concatenate. phonetic() would otherwise copy the

@@ -62,6 +62,18 @@
     'shunte': 'শুনতে', 'jante': 'জানতে', 'bujhte': 'বুঝতে', 'nambe': 'নামবে',
     // Vowels and ফ are covered by the rows above; these lock the hyphen join.
     'tumi-o': 'তুমিও', 'ami-o': 'আমিও',
+    // English plurals (-s, -es, -ies), Banglish -r / silent-e -er, and stacked suffixes.
+    'fundamentals': 'ফান্ডামেন্টালস', 'fundamental-s': 'ফান্ডামেন্টালস',
+    'fundamentals-er': 'ফান্ডামেন্টালসের', 'fundamentalser': 'ফান্ডামেন্টালসের',
+    'fundamentalsgulo': 'ফান্ডামেন্টালসগুলো',
+    'models': 'মডেলস', 'computers': 'কম্পিউটারস', 'servers': 'সার্ভারস',
+    'caches': 'ক্যাশেস', 'pages': 'পেজেস', 'services': 'সার্ভিসেস', 'houses': 'হাউজেস',
+    'boxes': 'বক্সেস', 'classes': 'ক্লাসেস',
+    'stories': 'স্টোরিজ', 'companies': 'কোম্পানিজ', 'countries': 'কান্ট্রিজ',
+    'videos': 'ভিডিওস', 'videor': 'ভিডিওর', 'photor': 'ফটোর', 'shondhar': 'সন্ধ্যার',
+    'rutir': 'রুটির', 'barir': 'বাড়ির', 'boner': 'বনের',
+    'filer': 'ফাইলের', 'mobiler': 'মোবাইলের', 'tabler': 'টেবিলের', 'pager': 'পেজের',
+    'ages': 'এইজেস', 'char': 'ছার',
     '': '', 'বাংলা — 💚': 'বাংলা — 💚',
   };
   Object.entries(cases).forEach(([key, value]) => check(`conversion ${key}`, text(key), value));
@@ -111,6 +123,14 @@
   check('numbers off', text('2026', false), '2026');
   check('personal beats built-in', text('tomake', true, { tomake: 'তোমাকেই' }), 'তোমাকেই');
   check('personal beats homophone', text('bon', true, { bon: 'বোন' }), 'বোন');
+  check('personal with plural suffix', text('gadgets', true, { gadget: 'গ্যাজেট' }), 'গ্যাজেটস');
+  check('personal beats homophone with suffix', text('boner', true, { bon: 'বোন' }), 'বোনের');
+  {
+    const hEngine = new BornotoronEngine();
+    const hTokens = hEngine.convert('boner');
+    check('homophone suffix stays ambiguous', hTokens[0].source, 'ambiguous');
+    check('homophone suffix options', JSON.stringify(hTokens[0].options), JSON.stringify(['বনের', 'বোনের']));
+  }
   check('prototype names are safe', typeof text('constructor toString __proto__'), 'string');
   const e = new BornotoronEngine();
   e.convert('ami bon bhalo');
