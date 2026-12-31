@@ -17,7 +17,7 @@ Banglish-এ লিখুন, মুহূর্তেই দেখুন বা
 
 **Language:** [English](README.md) | [বাংলা](README.bn.md)
 
-**5000+ spelling entries. Zero frameworks. Your words stay yours.**
+**5100+ spelling entries. Zero frameworks. Your words stay yours.**
 
 </div>
 
@@ -85,7 +85,7 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 ### ✍🏼 Write naturally
 
 - ⚡ **Live conversion** – Updates as you type, with no submit button.
-- 📚 **5000+ spelling entries** – Frequent words, inflections, and common Banglish aliases; 4650+ differ from the raw phonetic fallback.
+- 📚 **5100+ spelling entries** – Frequent words, inflections, and common Banglish aliases; 4770+ differ from the raw phonetic fallback.
 - 🔀 **36 ambiguity groups** – Including `bon → বন / বোন`, `bhor → ভর / ভোর` and so on.
 - 🧾 **13 abbreviations** – `Dr.` → ড. / ডা., `Md.` → মো., `Engr.` → ইঞ্জি.; a known `X.` keeps its stop instead of turning into দাঁড়ি (।).
 - ✒️ **Smart punctuation & দাঁড়ি** – Sentence-ending periods (`.`) convert to দাঁড়ি (`।`), while decimals (`123.45`) and abbreviations preserve periods.
@@ -100,6 +100,8 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 - 🧹 **Clear** – Reset the current input without deleting your saved history.
 - 💾 **History & drafts** – Restore the last 10 conversions and recover your draft on reload.
 - 📊 **Live counts** – Letter counts by grapheme (a যুক্তবর্ণ counts once; spaces, punctuation and emoji are excluded) plus word counts; the counter's tooltip shows the full total including spaces.
+- 🔤 **Output font selector** – Choose from 5 Bangla typefaces (Hind Siliguri, Noto Serif Bengali, Tiro Bangla, Baloo Da 2, and Anek Bangla); applies to the live output, PNG card, and A4 PDF export, with a saved preference.
+- 🎯 **Focus mode** – Hide surrounding UI to expand only the Banglish writing card, with `Esc` to return.
 - 📖 **Phonetic guide** – Collapsible, keyboard-navigable reference tabs.
 - 📲 **Installable PWA** – Manifest with 192/512 and maskable icons, service worker, app-shell caching, and offline reopening on HTTPS or localhost.
 
@@ -108,7 +110,7 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 - 🌗 **Two complete themes** – Forest green on silver-grey in light mode; GitHub-inspired near-black/slate with green text/icons in dark mode.
 - 📱 **Responsive navigation** – A smooth animated hamburger contains নিয়ম, ইতিহাস, গিটহাব, and the theme switch on mobile.
 - ♿ **Accessible controls** – Labels, visible focus, keyboard navigation, inert closed-menu content, Escape/outside-click dismissal, and reduced-motion support.
-- 🌿 **User-supplied Bengali logo** – A reconstructed true-vector SVG brand mark for the navbar, a transparent PNG of the user-supplied artwork for PNG/PDF exports, and a matching vector favicon; plus the **3:1 PNG brand banner** (2000 × 666).
+- 🌿 **User-supplied Bengali logo** – A reconstructed true-vector SVG brand mark for the navbar, a transparent PNG of the user-supplied artwork for PNG/PDF exports, and a matching vector favicon; plus the **3:1 PNG brand banner** (2172 × 724).
 - 🪡 **Subtle alpona-inspired texture** – SVG pattern, not a raster image.
 - 🐛 **Issue reporting** – Copy or download a prepared report, or open GitHub with it prefilled; editor text and history stay excluded.
 
@@ -128,7 +130,7 @@ It combines phonetic rules, a bundled spelling dictionary, explicit homophone ch
 | **Text measurement** | `Intl.Segmenter` with Unicode code-point fallback; `\p{…}`-free word counter on older engines |
 | **Export** | Clipboard API, Blob, object URLs, canvas share card, built-in PDF 1.4 writer |
 | **Motion** | CSS transitions/keyframes and Intersection Observer |
-| **Typography** | Optional Google Fonts: Inter and Hind Siliguri |
+| **Typography** | Optional Google Fonts: Inter, Hind Siliguri, Noto Serif Bengali, Tiro Bangla, Baloo Da 2, and Anek Bangla |
 | **Brand assets** | Transparent vector/PNG logos, vector favicon and app icons, PNG banner |
 | **Testing** | Framework-free browser regression runner |
 
@@ -276,7 +278,7 @@ Bornotoron/
 │   └── tests.js            # Engine/UI/contrast regression suite
 │
 ├── Assets/
-│   ├── Banner/             # Brand banners (PNG & SVG)
+│   ├── Banner/             # Brand banner (PNG)
 │   ├── Icons/              # Brand favicon, PWA & touch icons
 │   └── Logos/              # Transparent vector & PNG brand logos
 │
@@ -312,7 +314,7 @@ Dictionary lookups are case-insensitive; phonetic patterns retain meaningful cas
 
 Patterns are sorted by length once: `chh` wins over `ch`, and `kh` wins over `k`. A pending-consonant state chooses an independent vowel or attached kar; consonant collisions normally insert হসন্ত (`্`).
 
-Lowercase `o` consumes the inherent vowel without inserting `ো`. Uppercase `O` explicitly adds it. A small data-driven verb-boundary rule handles future forms such as `kor + bo → করবো` without breaking genuine conjuncts such as `tri → ত্রি`.
+Lowercase `o` consumes the inherent vowel without inserting `ো`. Uppercase `O` explicitly adds it. A small data-driven verb-boundary rule handles verb forms such as `kor + bo → করবো`, `kor + te → করতে`, `kor + lam → করলাম`, and `kor + chi → করছি` without breaking genuine conjuncts such as `tri → ত্রি`.
 
 The text tokenizer distinguishes sentence periods from decimal points and abbreviations. Periods at word or sentence boundaries convert to দাঁড়ি (`।`), while decimal points between numbers (e.g. `123.45`) and stops in recognized abbreviations (e.g. `Dr.`, `Md.`) are strictly preserved.
 
@@ -390,6 +392,7 @@ No text is sent to a transliteration API. There is no server-side persistence, T
 |---|---|
 | `bornotoron.theme` | Raw `light` / `dark` string |
 | `bornotoron.digits` | JSON boolean |
+| `bornotoron.font` | JSON string (`default` / `serif` / `tiro` / `rounded` / `anek`) |
 | `bornotoron.personal` | `{ lowercaseBanglish: banglaSpelling }` |
 | `bornotoron.draft` | `{ input, choices: [{ index, raw, text }] }` |
 | `bornotoron.history` | Up to 10 `{ input, output, choices, digits, time }` records |
