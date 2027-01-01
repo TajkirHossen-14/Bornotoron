@@ -1248,6 +1248,7 @@
     }
   }
   enhanceFavicon();
+  $('year').textContent = new Date().getFullYear();
   convert(); if (draft) restoreChoices(draft.choices);
   renderHistory(); showMappings('vowels'); updateThemeLabel();
   if (location.hash === '#cheat-sheet') setSection('cheat', true);
